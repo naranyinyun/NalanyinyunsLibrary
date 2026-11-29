@@ -15,17 +15,19 @@ _**不要调戏正在看书的图书委员**_
 如需验证本站归属或确认本站发布的声明未经篡改，可通过以下公开信息自行验证：
 
 - **站长 / 维护者**：Nalanyinyun (`Nalanyinyun Gakuen Library Iinkai`)
-- **GitHub**：[naranyinyun](https://github.com/naranyinyun)`
+- **GitHub**：[naranyinyun](https://github.com/naranyinyun)
 - **PGP 指纹**：`AD48 2703 94E6 0D63 87D5 A637 446A FB6D C069 8192`
 - **公钥文件**：[public.asc](/.well-known/public.asc)
 - **签名声明**：[ownership.txt](/.well-known/ownership.txt)
 
-### 命令行快速验签
+你可以通过此 PGP 指纹在 openpgp 服务获取此公钥，或在 Keyoxide 查询此密钥指纹。
+
+### 验签
 
 ```bash
 # 导入公钥（可直接从 keys.openpgp.org 获取）
 curl -fsSL https://nalanyinyun.work/.well-known/public.asc | gpg --import
 
-# 验证站点归属声明
+# 验签
 curl -fsSL https://nalanyinyun.work/.well-known/ownership.txt | gpg --verify
 ```
