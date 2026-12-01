@@ -2,10 +2,7 @@
 
 @layer components {
     .card-base {
-        @apply rounded-[var(--radius-large)] overflow-hidden bg-[var(--card-bg)] transition;
-    }
-    h1, h2, h3, h4, h5, h6, p, a, span, li, ul, ol, blockquote, code, pre, table, th, td, strong {
-        @apply transition;
+        @apply rounded-[var(--radius-large)] overflow-hidden bg-[var(--card-bg)] transition-colors;
     }
     .card-shadow {
         @apply drop-shadow-[0_2px_4px_rgba(0,0,0,0.005)]
@@ -14,7 +11,7 @@
         @apply rounded-full overflow-visible transform-gpu
         bg-white/60 dark:bg-[oklch(0.20_0.015_var(--hue)_/_0.65)]
         md:bg-white/50 md:dark:bg-[oklch(0.20_0.015_var(--hue)_/_0.55)]
-        backdrop-blur-[10px] md:backdrop-blur-xl backdrop-saturate-150
+        backdrop-blur-md backdrop-saturate-150
         border border-white/40 dark:border-white/[0.14]
         shadow-[0_4px_24px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_28px_rgba(0,0,0,0.35)]
         transition-[background-color,border-color,box-shadow] duration-200;
@@ -37,7 +34,7 @@
     }
     .float-panel-glass {
         @apply bg-white/80 dark:bg-[oklch(0.20_0.015_var(--hue)_/_0.82)]
-        backdrop-blur-md backdrop-saturate-150
+        backdrop-blur-sm backdrop-saturate-150
         border border-white/40 dark:border-white/[0.12]
         shadow-[0_10px_32px_rgba(0,0,0,0.12)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)];
     }
@@ -187,7 +184,7 @@
 }
 
 .custom-md spoiler {
-  @apply bg-[var(--codeblock-bg)] hover:bg-transparent px-1 py-0.5 overflow-hidden rounded-md transition-all duration-150;
+  @apply bg-[var(--codeblock-bg)] hover:bg-transparent px-1 py-0.5 overflow-hidden rounded-md transition-colors duration-150;
 
   &:not(:hover) {
     color: var(--codeblock-bg);

@@ -12,6 +12,7 @@ let isSearching = false;
 let pagefindLoaded = false;
 let initialized = false;
 let searchInput: HTMLInputElement | undefined;
+let searchTimer: ReturnType<typeof setTimeout> | undefined;
 
 const fakeResult: SearchResult[] = [
 	{
@@ -37,6 +38,9 @@ const togglePanel = () => {
 	const willOpen = panel.classList.contains("float-panel-closed");
 	panel.classList.toggle("float-panel-closed");
 	if (willOpen) {
+		if (import.meta.env.PROD && !pagefindLoaded) {
+			(window as unknown as { loadPagefind?: () => Promise<void> }).loadPagefind?.();
+		}
 		setTimeout(() => searchInput?.focus(), 50);
 	}
 };
@@ -59,13 +63,12 @@ const search = async (kw: string): Promise<void> => {
 		if (import.meta.env.PROD && pagefindLoaded && window.pagefind) {
 			const response = await window.pagefind.search(kw);
 			searchResults = await Promise.all(
-				response.results.map((item) => item.data()),
+				response.results.slice(0, 10).map((item) => item.data()),
 			);
 		} else if (import.meta.env.DEV) {
 			searchResults = fakeResult;
 		} else {
 			searchResults = [];
-			console.error("Pagefind is not available in production environment.");
 		}
 
 		result = searchResults;
@@ -100,39 +103,32 @@ onMount(() => {
 	window.addEventListener("keydown", handleKeydown);
 
 	if (import.meta.env.DEV) {
-		console.log(
-			"Pagefind is not available in development mode. Using mock data.",
-		);
 		initializeSearch();
 	} else {
-		document.addEventListener("pagefindready", () => {
-			console.log("Pagefind ready event received.");
+		document.addEventListener("pagefindready", initializeSearch);
+		document.addEventListener("pagefindloaderror", initializeSearch);
+		if (window.pagefind) {
 			initializeSearch();
-		});
-		document.addEventListener("pagefindloaderror", () => {
-			console.warn(
-				"Pagefind load error event received. Search functionality will be limited.",
-			);
-			initializeSearch(); // Initialize with pagefindLoaded as false
-		});
-
-		// Fallback in case events are not caught or pagefind is already loaded by the time this script runs
-		setTimeout(() => {
-			if (!initialized) {
-				console.log("Fallback: Initializing search after timeout.");
-				initializeSearch();
-			}
-		}, 2000); // Adjust timeout as needed
+		}
 	}
 	return () => {
 		window.removeEventListener("keydown", handleKeydown);
+		document.removeEventListener("pagefindready", initializeSearch);
+		document.removeEventListener("pagefindloaderror", initializeSearch);
+		if (searchTimer) clearTimeout(searchTimer);
 	};
 });
 
 $: if (initialized) {
-	(async () => {
-		await search(keyword);
-	})();
+	if (searchTimer) clearTimeout(searchTimer);
+	const currentKeyword = keyword;
+	if (!currentKeyword) {
+		result = [];
+	} else {
+		searchTimer = setTimeout(() => {
+			void search(currentKeyword);
+		}, 180);
+	}
 }
 </script>
 

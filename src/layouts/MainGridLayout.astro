@@ -40,10 +40,10 @@ const hasBannerLink = !!siteConfig.banner.credit.url;
 
 const images = import.meta.glob<ImageMetadata>("../assets/**/*", {
 	import: "default",
-	eager: true,
 });
-const bannerImage = images[`../${siteConfig.banner.src}`];
-const bannerWidths = [640, 960, 1280, 1920, 2560, 3840];
+const bannerImageLoader = images[`../${siteConfig.banner.src}`];
+const bannerImage = bannerImageLoader ? await bannerImageLoader() : undefined;
+const bannerWidths = [640, 960, 1280, 1920];
 const bannerPreload = bannerImage
 	? await getImage({ src: bannerImage, widths: bannerWidths, format: "webp" })
 	: undefined;

@@ -175,27 +175,6 @@ const bannerOffset =
 	<body class=" min-h-screen transition " class:list={[{"lg:is-home": isHomePage, "enable-banner": enableBanner}]}
 		  data-overlayscrollbars-initialize
 	>
-		<div id="initial-loader" role="status" aria-label="正在加载页面">
-			<div class="loader-stage">
-				<div class="loader-seal" aria-hidden="true">
-					<svg class="loader-ring" viewBox="0 0 72 72" fill="none">
-						<circle class="loader-ring-track" cx="36" cy="36" r="32" stroke-width="2" />
-						<circle class="loader-ring-arc" cx="36" cy="36" r="32" stroke-width="2.25" stroke-linecap="round" />
-					</svg>
-					<div class="loader-emblem">
-						<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-							<path d="M12 6.5c-2.2-1.5-5-2-8-1.5v13c3-.5 5.8 0 8 1.5" />
-							<path d="M12 6.5c2.2-1.5 5-2 8-1.5v13c-3-.5-5.8 0-8 1.5" />
-							<path d="M12 6.5v13" />
-						</svg>
-					</div>
-				</div>
-				<div class="loader-brand">
-					<span class="loader-title">{siteConfig.title}</span>
-					<span class="loader-subtitle">{siteConfig.subtitle}</span>
-				</div>
-			</div>
-		</div>
 		<div id="m3-nav-progress" aria-hidden="true">
 			<span class="m3-nav-progress-bar"></span>
 		</div>
@@ -238,22 +217,6 @@ const bannerOffset =
 <script>
 	import { registerSW } from "virtual:pwa-register";
 
-	const loader = document.getElementById("initial-loader");
-	let loaderHidden = false;
-	const hideLoader = () => {
-		if (loaderHidden || !loader) return;
-		loaderHidden = true;
-		loader.classList.add("is-hidden");
-		window.setTimeout(() => loader.remove(), 460);
-	};
-
-	if (document.readyState === "complete") {
-		hideLoader();
-	} else {
-		window.addEventListener("load", hideLoader, { once: true });
-		window.setTimeout(hideLoader, 8000);
-	}
-
 	const updateToast = document.getElementById("pwa-update-toast");
 	const updateButton = document.getElementById("pwa-update-button");
 	const dismissButton = document.getElementById("pwa-update-dismiss");
@@ -292,111 +255,6 @@ const bannerOffset =
 	'banner-height-home': `${BANNER_HEIGHT_HOME}vh`,
 	'banner-height': `${BANNER_HEIGHT}vh`,
 }}>
-html:has(#initial-loader:not(.is-hidden)) {
-	background: var(--page-bg, #f8f7fa);
-}
-#initial-loader {
-	--_bg: var(--md-sys-color-surface, var(--page-bg, #f8f7fa));
-	--_on-surface: var(--md-sys-color-on-surface, #1d1b20);
-	--_primary: var(--md-sys-color-primary, var(--primary, #6750a4));
-	--_primary-container: var(--md-sys-color-primary-container, var(--btn-regular-bg, #eaddff));
-	--_on-primary-container: var(--md-sys-color-on-primary-container, var(--btn-content, #21005d));
-	--_outline: var(--md-sys-color-outline-variant, var(--line-divider, rgb(0 0 0 / 10%)));
-	position: fixed;
-	inset: 0;
-	z-index: 10000;
-	display: grid;
-	place-items: center;
-	background: var(--_bg);
-	opacity: 1;
-	transition: opacity 420ms cubic-bezier(.2, .8, .2, 1), backdrop-filter 420ms cubic-bezier(.2, .8, .2, 1);
-}
-:root.dark #initial-loader {
-	--_on-surface: var(--md-sys-color-on-surface, #e6e0e9);
-}
-#initial-loader.is-hidden {
-	opacity: 0;
-	backdrop-filter: blur(8px);
-	pointer-events: none;
-}
-.loader-stage {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 1.125rem;
-	animation: loader-stage-enter 400ms cubic-bezier(.05, .7, .1, 1) both;
-	transition: transform 380ms cubic-bezier(.2, .8, .2, 1), opacity 320ms ease;
-}
-#initial-loader.is-hidden .loader-stage {
-	opacity: 0;
-	transform: translateY(-10px) scale(1.04);
-}
-.loader-seal {
-	position: relative;
-	display: grid;
-	place-items: center;
-	width: 72px;
-	height: 72px;
-}
-.loader-ring {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	animation: loader-ring-spin 2.2s linear infinite;
-}
-.loader-ring-track {
-	stroke: color-mix(in srgb, var(--_outline) 70%, transparent);
-}
-.loader-ring-arc {
-	stroke: var(--_primary);
-	stroke-dasharray: 70 201;
-	animation: loader-arc-breathe 1.6s cubic-bezier(.4, 0, .2, 1) infinite;
-}
-.loader-emblem {
-	display: grid;
-	place-items: center;
-	width: 48px;
-	height: 48px;
-	border-radius: 1rem;
-	background: var(--_primary-container);
-	color: var(--_on-primary-container);
-	box-shadow: 0 2px 10px color-mix(in srgb, var(--_primary) 14%, transparent);
-	animation: loader-emblem-float 2.4s ease-in-out infinite;
-}
-.loader-brand {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: .25rem;
-	text-align: center;
-}
-.loader-title {
-	color: var(--_on-surface);
-	font-size: .9375rem;
-	font-weight: 600;
-	letter-spacing: .04em;
-}
-.loader-subtitle {
-	color: color-mix(in srgb, var(--_on-surface) 60%, transparent);
-	font-size: .75rem;
-	letter-spacing: .12em;
-}
-@keyframes loader-stage-enter {
-	from { opacity: 0; transform: translateY(8px) scale(.97); }
-	to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes loader-ring-spin {
-	to { transform: rotate(360deg); }
-}
-@keyframes loader-arc-breathe {
-	0%, 100% { stroke-dasharray: 46 201; stroke-dashoffset: 0; }
-	50% { stroke-dasharray: 112 201; stroke-dashoffset: -36; }
-}
-@keyframes loader-emblem-float {
-	0%, 100% { transform: scale(1); }
-	50% { transform: scale(1.04); }
-}
 #m3-nav-progress {
 	--_primary: var(--md-sys-color-primary, var(--primary, #6750a4));
 	--_tertiary: var(--md-sys-color-tertiary, var(--_primary));
@@ -572,10 +430,6 @@ html:has(#initial-loader:not(.is-hidden)) {
 	.pwa-update-copy { flex: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-	.loader-stage,
-	.loader-ring,
-	.loader-ring-arc,
-	.loader-emblem,
 	.m3-nav-progress-bar,
 	#pwa-update-toast {
 		animation: none;
@@ -687,24 +541,28 @@ function disableAnimation() {
 
 const bannerEnabled = !!document.getElementById('banner-wrapper')
 
-function setClickOutsideToClose(panel: string, ignores: string[]) {
-	document.addEventListener("click", event => {
-		let panelDom = document.getElementById(panel);
-		let tDom = event.target;
-		if (!(tDom instanceof Node)) return;		// Ensure the event target is an HTML Node
-		for (let ig of ignores) {
-			let ie = document.getElementById(ig)
-			if (ie == tDom || (ie?.contains(tDom))) {
-				return;
-			}
+const clickOutsidePanels: Array<{ panel: string; ignores: string[] }> = [
+	{ panel: "display-setting", ignores: ["display-setting", "display-settings-switch"] },
+	{ panel: "nav-menu-panel", ignores: ["nav-menu-panel", "nav-menu-switch"] },
+	{ panel: "nav-more-panel", ignores: ["nav-more-panel", "nav-more-switch"] },
+	{ panel: "search-panel", ignores: ["search-panel", "search-switch"] },
+];
+
+document.addEventListener("click", (event) => {
+	const tDom = event.target;
+	if (!(tDom instanceof Node)) return;
+	for (const { panel, ignores } of clickOutsidePanels) {
+		const panelDom = document.getElementById(panel);
+		if (!panelDom || panelDom.classList.contains("float-panel-closed")) continue;
+		const clickedIgnored = ignores.some((ig) => {
+			const ie = document.getElementById(ig);
+			return ie === tDom || ie?.contains(tDom);
+		});
+		if (!clickedIgnored) {
+			panelDom.classList.add("float-panel-closed");
 		}
-		panelDom?.classList.add("float-panel-closed");
-	});
-}
-setClickOutsideToClose("display-setting", ["display-setting", "display-settings-switch"])
-setClickOutsideToClose("nav-menu-panel", ["nav-menu-panel", "nav-menu-switch"])
-setClickOutsideToClose("nav-more-panel", ["nav-more-panel", "nav-more-switch"])
-setClickOutsideToClose("search-panel", ["search-panel", "search-switch"])
+	}
+});
 
 
 function loadTheme() {
@@ -716,7 +574,7 @@ function loadHue() {
 	setHue(getHue())
 }
 
-async function initCustomScrollbar() {
+function initBodyScrollbar() {
 	const bodyElement = document.querySelector('body');
 	if (!bodyElement) return;
 	OverlayScrollbars(
@@ -735,11 +593,12 @@ async function initCustomScrollbar() {
 			autoHideSuspend: false,
 		},
 	});
+}
 
+async function initKatexScrollbars() {
 	const katexElements = document.querySelectorAll('.katex-display') as NodeListOf<HTMLElement>;
-	if (katexElements.length > 0) {
-		await import("katex/dist/katex.css");
-	}
+	if (katexElements.length === 0) return;
+	await import("katex/dist/katex.css");
 
 	const katexObserverOptions = {
 		root: null,
@@ -800,7 +659,8 @@ function init() {
 	// disableAnimation()()		// TODO
 	loadTheme();
 	loadHue();
-	initCustomScrollbar();
+	initBodyScrollbar();
+	initKatexScrollbars();
 	showBanner();
 }
 
@@ -854,7 +714,7 @@ const setup = () => {
 		}, 380);
 	};
 
-	window.swup.hooks.on('content:replace', initCustomScrollbar)
+	window.swup.hooks.on('content:replace', initKatexScrollbars)
 	window.swup.hooks.on('visit:start', (visit: {to: {url: string}}) => {
 		startNavProgress();
 		// change banner height immediately when a link is clicked
@@ -875,13 +735,6 @@ const setup = () => {
 		let toc = document.getElementById('toc-wrapper');
 		if (toc) {
 			toc.classList.add('toc-not-ready')
-		}
-	});
-	window.swup.hooks.on('page:view', () => {
-		// hide the temp high element when the transition is done
-		const heightExtend = document.getElementById('page-height-extend')
-		if (heightExtend) {
-			heightExtend.classList.remove('hidden')
 		}
 	});
 	window.swup.hooks.on('visit:end', (_visit: {to: {url: string}}) => {
@@ -945,14 +798,28 @@ function scrollFunction() {
 		}
 	}
 }
-window.onscroll = scrollFunction
+let scrollTicking = false;
+window.addEventListener('scroll', () => {
+	if (scrollTicking) return;
+	scrollTicking = true;
+	requestAnimationFrame(() => {
+		scrollTicking = false;
+		scrollFunction();
+	});
+}, { passive: true });
 
-window.onresize = () => {
-	// calculate the --banner-height-extend, which needs to be a multiple of 4 to avoid blurry text
-	let offset = Math.floor(window.innerHeight * (BANNER_HEIGHT_EXTEND / 100));
-	offset = offset - offset % 4;
-	document.documentElement.style.setProperty('--banner-height-extend', `${offset}px`);
-}
+let resizeTicking = false;
+window.addEventListener('resize', () => {
+	if (resizeTicking) return;
+	resizeTicking = true;
+	requestAnimationFrame(() => {
+		resizeTicking = false;
+		// calculate the --banner-height-extend, which needs to be a multiple of 4 to avoid blurry text
+		let offset = Math.floor(window.innerHeight * (BANNER_HEIGHT_EXTEND / 100));
+		offset = offset - offset % 4;
+		document.documentElement.style.setProperty('--banner-height-extend', `${offset}px`);
+	});
+}, { passive: true });
 
 </script>
 

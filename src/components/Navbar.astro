@@ -97,24 +97,7 @@ const moreLinks = links.length > 3 ? links.slice(2) : [];
 </div>
 
 <script>
-function switchTheme() {
-    if (localStorage.theme === 'dark') {
-        document.documentElement.classList.remove('dark');
-        localStorage.theme = 'light';
-    } else {
-        document.documentElement.classList.add('dark');
-        localStorage.theme = 'dark';
-    }
-}
-
 function loadButtonScript() {
-    let switchBtn = document.getElementById("scheme-switch");
-    if (switchBtn) {
-        switchBtn.onclick = function () {
-            switchTheme()
-        };
-    }
-
     let settingBtn = document.getElementById("display-settings-switch");
     if (settingBtn) {
         settingBtn.onclick = function () {
@@ -194,7 +177,15 @@ function initNavIndicator() {
     container.addEventListener("mouseleave", () => movePillTo(activeItem));
 
     syncActiveItem();
-    window.addEventListener("resize", () => movePillTo(activeItem));
+    let navResizeTicking = false;
+    window.addEventListener("resize", () => {
+        if (navResizeTicking) return;
+        navResizeTicking = true;
+        requestAnimationFrame(() => {
+            navResizeTicking = false;
+            movePillTo(activeItem);
+        });
+    }, { passive: true });
 
     const bindSwup = () => {
         if (window.swup?.hooks) {
@@ -212,37 +203,33 @@ initNavIndicator();
 </script>
 
 {import.meta.env.PROD && <script is:inline define:vars={{scriptUrl: url('/pagefind/pagefind.js')}}>
-async function loadPagefind() {
-    try {
-        const response = await fetch(scriptUrl, { method: 'HEAD' });
-        if (!response.ok) {
-            throw new Error(`Pagefind script not found: ${response.status}`);
+let pagefindPromise;
+window.loadPagefind = function loadPagefind() {
+    if (pagefindPromise) return pagefindPromise;
+    pagefindPromise = (async () => {
+        try {
+            const response = await fetch(scriptUrl, { method: 'HEAD' });
+            if (!response.ok) {
+                throw new Error(`Pagefind script not found: ${response.status}`);
+            }
+
+            const pagefind = await import(scriptUrl);
+
+            await pagefind.options({
+                excerptLength: 20
+            });
+
+            window.pagefind = pagefind;
+            document.dispatchEvent(new CustomEvent('pagefindready'));
+        } catch (error) {
+            console.error('Failed to load Pagefind:', error);
+            window.pagefind = {
+                search: () => Promise.resolve({ results: [] }),
+                options: () => Promise.resolve(),
+            };
+            document.dispatchEvent(new CustomEvent('pagefindloaderror'));
         }
-
-        const pagefind = await import(scriptUrl);
-
-        await pagefind.options({
-            excerptLength: 20
-        });
-
-        window.pagefind = pagefind;
-
-        document.dispatchEvent(new CustomEvent('pagefindready'));
-        console.log('Pagefind loaded and initialized successfully, event dispatched.');
-    } catch (error) {
-        console.error('Failed to load Pagefind:', error);
-        window.pagefind = {
-            search: () => Promise.resolve({ results: [] }),
-            options: () => Promise.resolve(),
-        };
-        document.dispatchEvent(new CustomEvent('pagefindloaderror'));
-        console.log('Pagefind load error, event dispatched.');
-    }
-}
-
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadPagefind);
-} else {
-    loadPagefind();
-}
+    })();
+    return pagefindPromise;
+};
 </script>}
