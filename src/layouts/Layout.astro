@@ -618,7 +618,7 @@ html:has(#initial-loader:not(.is-hidden)) {
 		@apply top-[calc(1rem_-_var(--banner-height-extend))]
 	}
 	.navbar-hidden {
-		@apply opacity-0 -translate-y-16
+		@apply opacity-0 -translate-y-20 scale-95 pointer-events-none
 	}
 }
 </style>
@@ -698,12 +698,13 @@ function setClickOutsideToClose(panel: string, ignores: string[]) {
 				return;
 			}
 		}
-		panelDom!.classList.add("float-panel-closed");
+		panelDom?.classList.add("float-panel-closed");
 	});
 }
 setClickOutsideToClose("display-setting", ["display-setting", "display-settings-switch"])
 setClickOutsideToClose("nav-menu-panel", ["nav-menu-panel", "nav-menu-switch"])
-setClickOutsideToClose("search-panel", ["search-panel", "search-bar", "search-switch"])
+setClickOutsideToClose("nav-more-panel", ["nav-more-panel", "nav-more-switch"])
+setClickOutsideToClose("search-panel", ["search-panel", "search-switch"])
 
 
 function loadTheme() {

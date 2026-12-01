@@ -49,10 +49,9 @@ export const siteConfig: SiteConfig = {
 
 export const navBarConfig: NavBarConfig = {
 	links: [
-		LinkPreset.Home,
 		LinkPreset.Notes,
-		LinkPreset.About,
 		{ name: "Presenting NOW", url: "/presenting-now/" },
+		LinkPreset.About,
 		LinkPreset.LinkExchange,
 	],
 };

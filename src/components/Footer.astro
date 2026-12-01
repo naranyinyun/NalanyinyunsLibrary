@@ -1,24 +1,77 @@
 ---
-
+import { Icon } from "astro-icon/components";
 import { profileConfig } from "../config";
 import { url } from "../utils/url-utils";
 
 const currentYear = new Date().getFullYear();
+
+const footerPills = [
+	{
+		label: "Email Subscription",
+		href: "https://tally.so/r/D41zvq",
+		icon: "material-symbols:mail-outline-rounded",
+		external: true,
+		spanClass: "col-span-2 sm:col-span-1",
+	},
+	{
+		label: "RSS",
+		href: url("rss.xml"),
+		icon: "material-symbols:rss-feed-rounded",
+		external: true,
+		spanClass: "",
+	},
+	{
+		label: "Sitemap",
+		href: url("sitemap-index.xml"),
+		icon: "material-symbols:map-outline-rounded",
+		external: true,
+		spanClass: "",
+	},
+];
 ---
 
-<!--<div class="border-t border-[var(&#45;&#45;primary)] mx-16 border-dashed py-8 max-w-[var(&#45;&#45;page-width)] flex flex-col items-center justify-center px-6">-->
-<div class="transition border-t border-black/10 dark:border-white/15 my-10 border-dashed mx-32"></div>
-<!--<div class="transition bg-[oklch(92%_0.01_var(&#45;&#45;hue))] dark:bg-black rounded-2xl py-8 mt-4 mb-8 flex flex-col items-center justify-center px-6">-->
-<div class="transition border-dashed border-[oklch(85%_0.01_var(--hue))] dark:border-white/15 rounded-2xl mb-12 flex flex-col items-center justify-center px-6">
-    <div class="transition text-50 text-sm text-center">
-        &copy; <span id="copyright-year">{currentYear}</span> {profileConfig.name} Gakuen Library Iinkai. 
-        <br>
-        <a class="transition link text-[var(--primary)] font-medium" target="_blank" href={url('rss.xml')}>RSS</a> ·
-        <a class="transition link text-[var(--primary)] font-medium" target="_blank" href={url('sitemap-index.xml')}>Sitemap</a> ·
-        <a class="transition link text-[var(--primary)] font-medium" target="_blank" href="https://astro.build">Astro</a> ·
-        <a class="transition link text-[var(--primary)] font-medium" target="_blank" href="https://github.com/saicaca/fuwari">Fuwari</a> ·
-        <a class="transition link text-[var(--primary)] font-medium" target="_blank" href="https://vercel.com/">Vercel</a> ·
-        <a class="transition link text-[var(--primary)] font-medium" target="_blank" href="https://cloudflare.com/">Cloudflare</a>
-        <br>
-        <a class="transition link text-[var(--primary)] font-medium" target="_blank" href="https://tally.so/r/D41zvq">Email Subscription</a> ·
-        <a class="transition link text-[var(--primary)] font-medium" href={url('/privacy/')}>Privacy Policy</a> 
+<footer class="mt-10 mb-12 px-4 flex flex-col items-center gap-5">
+    <!-- Soft gradient divider -->
+    <div class="w-full max-w-2xl h-px bg-gradient-to-r from-transparent via-black/10 dark:via-white/15 to-transparent"></div>
+
+    <!-- Mini pill links -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 w-full max-w-xs sm:max-w-lg">
+        {footerPills.map((item) => (
+            <a
+                href={item.href}
+                target={item.external ? "_blank" : null}
+                rel={item.external ? "noopener noreferrer" : null}
+                class:list={[
+                    item.spanClass,
+                    `group inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap
+                    text-black/65 dark:text-white/65
+                    bg-black/[0.035] dark:bg-white/[0.06]
+                    border border-black/[0.06] dark:border-white/[0.08]
+                    hover:bg-[var(--btn-plain-bg-hover)] hover:text-[var(--primary)] hover:border-[var(--primary)]/20
+                    hover:scale-[1.03] active:scale-95
+                    transition-all duration-200 ease-[cubic-bezier(0.22,1.25,0.36,1)]`,
+                ]}
+            >
+                <Icon name={item.icon} class="text-[0.95rem] shrink-0 opacity-75 group-hover:opacity-100 transition-opacity" />
+                <span>{item.label}</span>
+            </a>
+        ))}
+    </div>
+
+    <!-- Copyright & tech stack -->
+    <div class="flex flex-col items-center gap-1 text-center text-xs text-50 leading-relaxed">
+        <div>
+            &copy; <span id="copyright-year">{currentYear}</span> {profileConfig.name} Gakuen Library Iinkai.
+        </div>
+        <div class="text-black/40 dark:text-white/40">
+            Powered by
+            <a class="hover:text-[var(--primary)] transition-colors" target="_blank" rel="noopener noreferrer" href="https://astro.build">Astro</a>
+            &amp;
+            <a class="hover:text-[var(--primary)] transition-colors" target="_blank" rel="noopener noreferrer" href="https://github.com/saicaca/fuwari">Fuwari</a>
+            · Hosted on
+            <a class="hover:text-[var(--primary)] transition-colors" target="_blank" rel="noopener noreferrer" href="https://vercel.com/">Vercel</a>
+            &amp;
+            <a class="hover:text-[var(--primary)] transition-colors" target="_blank" rel="noopener noreferrer" href="https://cloudflare.com/">Cloudflare</a>
+        </div>
+    </div>
+</footer>

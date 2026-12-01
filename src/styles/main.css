@@ -10,6 +10,15 @@
     .card-shadow {
         @apply drop-shadow-[0_2px_4px_rgba(0,0,0,0.005)]
     }
+    .navbar-glass {
+        @apply rounded-full overflow-visible transform-gpu
+        bg-white/60 dark:bg-[oklch(0.20_0.015_var(--hue)_/_0.65)]
+        md:bg-white/50 md:dark:bg-[oklch(0.20_0.015_var(--hue)_/_0.55)]
+        backdrop-blur-[10px] md:backdrop-blur-xl backdrop-saturate-150
+        border border-white/40 dark:border-white/[0.14]
+        shadow-[0_4px_24px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_28px_rgba(0,0,0,0.35)]
+        transition-[background-color,border-color,box-shadow] duration-200;
+    }
     .expand-animation {
         @apply relative before:ease-out before:transition active:bg-none hover:before:bg-[var(--btn-plain-bg-hover)] active:before:bg-[var(--btn-plain-bg-active)] z-0
         before:absolute before:rounded-[inherit] before:inset-0 before:scale-[0.85] hover:before:scale-100 before:-z-10
@@ -21,10 +30,47 @@
         @apply transition rounded-md p-1.5 -m-1.5 expand-animation;
     }
     .float-panel {
-        @apply top-[5.25rem] rounded-[var(--radius-large)] overflow-hidden bg-[var(--float-panel-bg)] transition shadow-xl dark:shadow-none
+        @apply top-[5.25rem] rounded-[var(--radius-large)] overflow-hidden bg-[var(--float-panel-bg)] shadow-xl dark:shadow-none transform-gpu origin-top-right;
+        transition:
+            transform 300ms cubic-bezier(0.22, 1.25, 0.36, 1),
+            opacity 220ms cubic-bezier(0.05, 0.7, 0.1, 1);
+    }
+    .float-panel-glass {
+        @apply bg-white/80 dark:bg-[oklch(0.20_0.015_var(--hue)_/_0.82)]
+        backdrop-blur-md backdrop-saturate-150
+        border border-white/40 dark:border-white/[0.12]
+        shadow-[0_10px_32px_rgba(0,0,0,0.12)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)];
     }
     .float-panel-closed {
-        @apply -translate-y-1 opacity-0 pointer-events-none
+        @apply -translate-y-2.5 scale-[0.9] opacity-0 pointer-events-none;
+        transition:
+            transform 180ms cubic-bezier(0.3, 0, 0.8, 0.15),
+            opacity 150ms cubic-bezier(0.3, 0, 0.8, 0.15);
+    }
+    .float-panel:not(.float-panel-closed) .menu-stagger-item {
+        animation: material-item-in 320ms cubic-bezier(0.05, 0.7, 0.1, 1) backwards;
+    }
+    .float-panel:not(.float-panel-closed) .menu-stagger-item:nth-child(1) { animation-delay: 30ms; }
+    .float-panel:not(.float-panel-closed) .menu-stagger-item:nth-child(2) { animation-delay: 65ms; }
+    .float-panel:not(.float-panel-closed) .menu-stagger-item:nth-child(3) { animation-delay: 100ms; }
+    .float-panel:not(.float-panel-closed) .menu-stagger-item:nth-child(4) { animation-delay: 135ms; }
+    .float-panel:not(.float-panel-closed) .menu-stagger-item:nth-child(5) { animation-delay: 170ms; }
+    @keyframes material-item-in {
+        from {
+            opacity: 0;
+            transform: translateY(-6px) scale(0.96);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+    #nav-more-wrapper:has(#nav-more-panel:not(.float-panel-closed)) #nav-more-chevron {
+        transform: rotate(180deg);
+        opacity: 1;
+    }
+    #nav-more-wrapper:has(#nav-more-panel:not(.float-panel-closed)) #nav-more-switch {
+        @apply text-[var(--primary)] bg-[var(--btn-plain-bg-hover)];
     }
     .search-panel mark {
         @apply bg-transparent text-[var(--primary)]
