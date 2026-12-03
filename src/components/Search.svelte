@@ -39,7 +39,9 @@ const togglePanel = () => {
 	panel.classList.toggle("float-panel-closed");
 	if (willOpen) {
 		if (import.meta.env.PROD && !pagefindLoaded) {
-			(window as unknown as { loadPagefind?: () => Promise<void> }).loadPagefind?.();
+			(
+				window as unknown as { loadPagefind?: () => Promise<void> }
+			).loadPagefind?.();
 		}
 		setTimeout(() => searchInput?.focus(), 50);
 	}
