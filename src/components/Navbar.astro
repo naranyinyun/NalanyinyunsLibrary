@@ -39,8 +39,7 @@ const primaryLinks = links.length > 3 ? links.slice(0, 2) : links;
 const moreLinks = links.length > 3 ? links.slice(2) : [];
 
 const languageOptions = SUPPORTED_LOCALES.map((loc) => {
-	const hasTranslatedPage =
-		!availableLocales || availableLocales.includes(loc);
+	const hasTranslatedPage = !availableLocales || availableLocales.includes(loc);
 	return {
 		locale: loc,
 		label: LOCALE_META[loc].label,

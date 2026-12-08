@@ -57,7 +57,9 @@ export const LOCALE_META: Record<
 	},
 };
 
-export function isSiteLocale(value: string | undefined | null): value is SiteLocale {
+export function isSiteLocale(
+	value: string | undefined | null,
+): value is SiteLocale {
 	return value === "zh" || value === "en" || value === "ja";
 }
 

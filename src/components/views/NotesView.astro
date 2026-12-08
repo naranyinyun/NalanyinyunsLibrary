@@ -14,7 +14,10 @@ interface Props {
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const entries = await getSortedNotes(locale);
 const notes = await Promise.all(
-	entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
+	entries.map(async (entry) => ({
+		entry,
+		Content: (await render(entry)).Content,
+	})),
 );
 ---
 
