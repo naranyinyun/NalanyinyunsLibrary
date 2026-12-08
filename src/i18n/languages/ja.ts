@@ -1,11 +1,12 @@
 import Key from "../i18nKey";
-import type { Translation } from "../translation";
+import type { FullTranslation } from "../translation";
 
-export const ja: Translation = {
-	[Key.home]: "Home",
-	[Key.about]: "About",
-	[Key.archive]: "Archive",
+export const ja: FullTranslation = {
+	[Key.home]: "ホーム",
+	[Key.about]: "プロフィール",
+	[Key.archive]: "アーカイブ",
 	[Key.search]: "検索",
+	[Key.linkExchange]: "リンク集",
 
 	[Key.tags]: "タグ",
 	[Key.categories]: "カテゴリ",
@@ -14,7 +15,7 @@ export const ja: Translation = {
 	[Key.comments]: "コメント",
 
 	[Key.untitled]: "タイトルなし",
-	[Key.uncategorized]: "カテゴリなし",
+	[Key.uncategorized]: "未分類",
 	[Key.noTags]: "タグなし",
 
 	[Key.wordCount]: "文字",
@@ -35,4 +36,33 @@ export const ja: Translation = {
 	[Key.author]: "作者",
 	[Key.publishedAt]: "公開日",
 	[Key.license]: "ライセンス",
+
+	[Key.siteSubtitle]: "納蘭音韻の大図書館",
+	[Key.notes]: "ノート",
+	[Key.notesSubtitle]: "道すがら出会った思いを、時間の中に留めて。",
+	[Key.notesDescription]: "ふとした思いつきや断片の記録。",
+	[Key.notesCount]: "件のノート",
+	[Key.notesEmptyTitle]: "ノートはまだありません",
+	[Key.notesEmptyDesc]: "src/content/notes/ja/ に Markdown ファイルを追加すると、ここに表示されます。",
+
+	[Key.featured]: "おすすめ記事",
+	[Key.allPosts]: "すべての記事",
+	[Key.featuredOnly]: "おすすめのみ",
+	[Key.featuredEmpty]: "おすすめ記事はまだありません。記事の frontmatter で `featured: true` を設定すると表示されます。",
+	[Key.noPostsYet]: "記事はまだありません",
+	[Key.noPostsYetDesc]: "日本語版の記事はまだ公開されていません。",
+
+	[Key.privacyPolicy]: "プライバシーポリシー",
+
+	[Key.presentingNowLatest]: "最新のピックアップ",
+	[Key.presentingNowRecommendedOn]: "おすすめ日：",
+	[Key.presentingNowListenAppleMusic]: "Apple Music で聴く",
+	[Key.presentingNowListen]: "聴く",
+	[Key.presentingNowPrevious]: "過去のおすすめ",
+	[Key.presentingNowCoverAlt]: "カバー",
+
+	[Key.languageSwitcher]: "言語を切り替え",
+	[Key.emailSubscription]: "メール購読",
+	[Key.closeNotification]: "通知を閉じる",
+	[Key.fallbackNotice]: "このページはまだ日本語に翻訳されていないため、中国語の原文を表示しています。",
 };

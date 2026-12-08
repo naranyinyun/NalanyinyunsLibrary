@@ -2,7 +2,7 @@
 import { Icon } from "astro-icon/components";
 import { licenseConfig, profileConfig } from "../../config";
 import I18nKey from "../../i18n/i18nKey";
-import { i18n } from "../../i18n/translation";
+import { getLocaleFromPath, i18n } from "../../i18n/translation";
 import { formatDateToYYYYMMDD } from "../../utils/date-utils";
 
 interface Props {
@@ -20,6 +20,7 @@ const profileConf = profileConfig;
 const licenseConf = licenseConfig;
 const displayAuthor = author || profileConf.author || profileConf.name;
 const postUrl = decodeURIComponent(Astro.url.toString());
+const locale = getLocaleFromPath(Astro.url.pathname);
 ---
 <div class={`relative transition overflow-hidden bg-[var(--license-block-bg)] py-4 px-4 sm:py-5 sm:px-6 ${className}`}>
     <div class="relative z-10 min-w-0">
@@ -31,15 +32,15 @@ const postUrl = decodeURIComponent(Astro.url.toString());
         </a>
         <div class="relative grid grid-cols-2 gap-x-4 gap-y-3 mt-4 sm:flex sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
             <div class="min-w-0">
-                <div class="transition text-black/30 dark:text-white/30 text-sm">{i18n(I18nKey.author)}</div>
+                <div class="transition text-black/30 dark:text-white/30 text-sm">{i18n(I18nKey.author, locale)}</div>
                 <div class="transition text-black/75 dark:text-white/75 truncate">{displayAuthor}</div>
             </div>
             <div class="min-w-0">
-                <div class="transition text-black/30 dark:text-white/30 text-sm">{i18n(I18nKey.publishedAt)}</div>
+                <div class="transition text-black/30 dark:text-white/30 text-sm">{i18n(I18nKey.publishedAt, locale)}</div>
                 <div class="transition text-black/75 dark:text-white/75 truncate">{formatDateToYYYYMMDD(pubDate)}</div>
             </div>
             <div class="min-w-0">
-                <div class="transition text-black/30 dark:text-white/30 text-sm">{i18n(I18nKey.license)}</div>
+                <div class="transition text-black/30 dark:text-white/30 text-sm">{i18n(I18nKey.license, locale)}</div>
                 <a href={licenseConf.url} target="_blank" class="link block text-[var(--primary)] truncate" title={licenseConf.name}>{licenseConf.name}</a>
             </div>
             {creationStatement && <div class="min-w-0 col-span-2 sm:col-span-1">

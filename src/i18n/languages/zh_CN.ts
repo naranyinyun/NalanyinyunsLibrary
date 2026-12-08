@@ -1,7 +1,7 @@
 import Key from "../i18nKey";
-import type { Translation } from "../translation";
+import type { FullTranslation } from "../translation";
 
-export const zh_CN: Translation = {
+export const zh_CN: FullTranslation = {
 	[Key.home]: "主页",
 	[Key.about]: "关于",
 	[Key.archive]: "归档",
@@ -36,4 +36,33 @@ export const zh_CN: Translation = {
 	[Key.author]: "作者",
 	[Key.publishedAt]: "发布于",
 	[Key.license]: "许可协议",
+
+	[Key.siteSubtitle]: "纳兰音韵的大图书馆",
+	[Key.notes]: "随笔",
+	[Key.notesSubtitle]: "把路上遇到的念头，留在时间里。",
+	[Key.notesDescription]: "一些随手记录的想法与片段。",
+	[Key.notesCount]: "篇记录",
+	[Key.notesEmptyTitle]: "还没有随笔",
+	[Key.notesEmptyDesc]: "在 src/content/notes/ 中添加一篇 Markdown，就可以留下新的记录。",
+
+	[Key.featured]: "精选文章",
+	[Key.allPosts]: "全部文章",
+	[Key.featuredOnly]: "只看精选",
+	[Key.featuredEmpty]: "还没有精选文章。将文章 frontmatter 中的 `featured` 设为 `true` 后，它会显示在这里。",
+	[Key.noPostsYet]: "暂无文章",
+	[Key.noPostsYetDesc]: "该语言版本暂时还没有发布文章。",
+
+	[Key.privacyPolicy]: "隐私政策",
+
+	[Key.presentingNowLatest]: "最新推荐",
+	[Key.presentingNowRecommendedOn]: "推荐于",
+	[Key.presentingNowListenAppleMusic]: "在 Apple Music 收听",
+	[Key.presentingNowListen]: "收听",
+	[Key.presentingNowPrevious]: "以前推荐",
+	[Key.presentingNowCoverAlt]: "封面",
+
+	[Key.languageSwitcher]: "切换语言",
+	[Key.emailSubscription]: "邮件订阅",
+	[Key.closeNotification]: "关闭通知",
+	[Key.fallbackNotice]: "当前页面尚未提供该语言的翻译版本，以下暂时展示中文原文。",
 };

@@ -54,15 +54,18 @@ function getLatestPostCachePaths() {
 			.relative(postDirectory.pathname, filePath)
 			.replace(/\\/g, "/")
 			.replace(/\.mdx?$/, "");
-		const slug = rawSlug.split("/").map(githubSlug).join("/");
-		posts.push({ slug, published: new Date(published) });
+		const localeMatch = rawSlug.match(/^(en|ja)\/(.+)$/);
+		const cleanRawSlug = localeMatch ? localeMatch[2] : rawSlug;
+		const slug = cleanRawSlug.split("/").map(githubSlug).join("/");
+		const prefix = localeMatch ? `${localeMatch[1]}/` : "";
+		posts.push({ path: `${prefix}posts/${slug}/index.html`, published: new Date(published) });
 	}
 
 	return new Set(
 		posts
 			.sort((a, b) => b.published.getTime() - a.published.getTime())
 			.slice(0, POST_CACHE_LIMIT)
-			.map(({ slug }) => `posts/${slug}/index.html`),
+			.map(({ path: cachePath }) => cachePath),
 	);
 }
 
@@ -73,6 +76,13 @@ export default defineConfig({
 	site: "https://nalanyinyun.work/",
 	base: "/",
 	trailingSlash: "always",
+	i18n: {
+		defaultLocale: "zh",
+		locales: ["zh", "en", "ja"],
+		routing: {
+			prefixDefaultLocale: false,
+		},
+	},
 
 	integrations: [
 		AstroPWA({
@@ -114,7 +124,7 @@ export default defineConfig({
 						manifest: entries.filter((entry) => {
 							const entryPath = decodeURI(entry.url).replace(/^\//, "");
 							return (
-								!entryPath.startsWith("posts/") ||
+								!/^(?:(?:en|ja)\/)?posts\//.test(entryPath) ||
 								latestPostCachePaths.has(entryPath)
 							);
 						}),
@@ -198,7 +208,16 @@ export default defineConfig({
 			},
 		}),
 		svelte(),
-		sitemap(),
+		sitemap({
+			i18n: {
+				defaultLocale: "zh",
+				locales: {
+					zh: "zh-CN",
+					en: "en",
+					ja: "ja",
+				},
+			},
+		}),
 		pagefind(),
 		indexnow({
 			key: "d9ff093cdc1e407c8efa2b0a28a38fad",

@@ -1,4 +1,5 @@
 ---
+import { getLocaleFromPath } from "@i18n/translation";
 import { Icon } from "astro-icon/components";
 import { type NavBarLink } from "../../types/config";
 import { url } from "../../utils/url-utils";
@@ -8,10 +9,11 @@ interface Props {
 }
 
 const links = Astro.props.links;
+const locale = getLocaleFromPath(Astro.url.pathname);
 ---
 <div id="nav-menu-panel" class:list={["float-panel float-panel-glass float-panel-closed !rounded-2xl absolute !top-16 right-0 px-2 py-2 min-w-[11.5rem] z-50"]}>
     {links.map((link) => (
-        <a href={link.external ? link.url : url(link.url)} class="menu-stagger-item group flex justify-between items-center py-2.5 pl-3 pr-2 rounded-xl gap-8
+        <a href={link.external ? link.url : url(link.url, locale)} class="menu-stagger-item group flex justify-between items-center py-2.5 pl-3 pr-2 rounded-xl gap-8
             hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] active:scale-[0.97] transition-all duration-150
         "
            target={link.external ? "_blank" : null}

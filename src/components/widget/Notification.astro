@@ -1,8 +1,11 @@
 ---
+import I18nKey from "@i18n/i18nKey";
+import { getLocaleFromPath, i18n } from "@i18n/translation";
 import { Icon } from "astro-icon/components";
 import notificationData from "@/content/notification.json";
 
 const { id, enabled, message, buttons = [] } = notificationData;
+const locale = getLocaleFromPath(Astro.url.pathname);
 ---
 
 {enabled && (
@@ -31,7 +34,7 @@ const { id, enabled, message, buttons = [] } = notificationData;
       <button 
         id="notification-close-btn" 
         class="notification-close"
-        aria-label="关闭通知"
+        aria-label={i18n(I18nKey.closeNotification, locale)}
       >
         <Icon name="material-symbols:close-rounded" />
       </button>

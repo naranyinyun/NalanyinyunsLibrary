@@ -1,4 +1,6 @@
 ---
+import I18nKey from "@i18n/i18nKey";
+import { getLocaleFromPath, i18n } from "@i18n/translation";
 import type { MarkdownHeading } from "astro";
 import { Icon } from "astro-icon/components";
 import { url } from "../../utils/url-utils";
@@ -12,6 +14,7 @@ interface Props {
 }
 
 const className = Astro.props.class;
+const locale = getLocaleFromPath(Astro.url.pathname);
 ---
 <div id="sidebar" class:list={[className, "w-full"]}>
     <div class="flex flex-col w-full gap-4 mb-4">
@@ -21,9 +24,9 @@ const className = Astro.props.class;
         <Categories class="onload-animation" style="animation-delay: 150ms"></Categories>
         <Tag class="onload-animation" style="animation-delay: 200ms"></Tag>
         <div class="card-base p-3 onload-animation" style="animation-delay: 250ms">
-            <a href={url('/privacy/')} class="btn-regular rounded-lg w-full h-10 gap-2 font-bold active:scale-95 flex items-center justify-center">
+            <a href={url('/privacy/', locale)} class="btn-regular rounded-lg w-full h-10 gap-2 font-bold active:scale-95 flex items-center justify-center">
                 <Icon name="material-symbols:shield-outline" class="text-[1.25rem]"></Icon>
-                Privacy Policy
+                {i18n(I18nKey.privacyPolicy, locale)}
             </a>
         </div>
     </div>

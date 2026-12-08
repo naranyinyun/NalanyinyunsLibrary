@@ -1,0 +1,18 @@
+---
+import ArchivePanel from "@components/ArchivePanel.svelte";
+import I18nKey from "@i18n/i18nKey";
+import { DEFAULT_LOCALE, i18n, type SiteLocale } from "@i18n/translation";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getSortedPostsList } from "@utils/content-utils";
+
+interface Props {
+	locale?: SiteLocale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const sortedPostsList = await getSortedPostsList(locale);
+---
+
+<MainGridLayout title={i18n(I18nKey.archive, locale)}>
+    <ArchivePanel sortedPosts={sortedPostsList} locale={locale} client:only="svelte"></ArchivePanel>
+</MainGridLayout>

@@ -1,22 +1,35 @@
 ---
 import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
+import {
+	getLocaleFromPath,
+	i18n,
+	LOCALE_META,
+	type SiteLocale,
+	SUPPORTED_LOCALES,
+} from "@i18n/translation";
 import { Icon } from "astro-icon/components";
 import { navBarConfig, siteConfig } from "../config";
-import { LinkPresets } from "../constants/link-presets";
+import { getLinkPresets } from "../constants/link-presets";
 import { LinkPreset, type NavBarLink } from "../types/config";
-import { url } from "../utils/url-utils";
+import { switchLocalePath, url } from "../utils/url-utils";
 import LightDarkSwitch from "./LightDarkSwitch.svelte";
 import Search from "./Search.svelte";
 import DisplaySettings from "./widget/DisplaySettings.svelte";
 import NavMenuPanel from "./widget/NavMenuPanel.astro";
 
-const className = Astro.props.class;
+interface Props {
+	class?: string;
+	availableLocales?: SiteLocale[];
+}
+
+const { class: className, availableLocales } = Astro.props;
+const locale = getLocaleFromPath(Astro.url.pathname);
+const presets = getLinkPresets(locale);
 
 let links: NavBarLink[] = navBarConfig.links.map(
 	(item: NavBarLink | LinkPreset): NavBarLink => {
 		if (typeof item === "number") {
-			return LinkPresets[item];
+			return presets[item];
 		}
 		return item;
 	},
@@ -24,12 +37,25 @@ let links: NavBarLink[] = navBarConfig.links.map(
 
 const primaryLinks = links.length > 3 ? links.slice(0, 2) : links;
 const moreLinks = links.length > 3 ? links.slice(2) : [];
+
+const languageOptions = SUPPORTED_LOCALES.map((loc) => {
+	const hasTranslatedPage =
+		!availableLocales || availableLocales.includes(loc);
+	return {
+		locale: loc,
+		label: LOCALE_META[loc].label,
+		href: hasTranslatedPage
+			? switchLocalePath(Astro.url.pathname, loc)
+			: url("/", loc),
+		active: loc === locale,
+	};
+});
 ---
 <div id="navbar" class="z-50 onload-animation">
     <div class:list={[
         className,
         "navbar-glass relative max-w-4xl h-14 mx-auto flex items-center justify-between gap-2 px-2.5 md:px-3"]}>
-        <a href={url('/')} class="group btn-plain scale-animation rounded-full h-10 px-3 md:px-3.5 font-bold active:scale-95 min-w-0">
+        <a href={url('/', locale)} class="group btn-plain scale-animation rounded-full h-10 px-3 md:px-3.5 font-bold active:scale-95 min-w-0">
             <div class="flex flex-row text-[var(--primary)] items-center text-sm md:text-base min-w-0">
                 <Icon name="material-symbols:home-outline-rounded" class="text-[1.45rem] md:text-[1.6rem] shrink-0 mr-1.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1.25,0.36,1)] group-hover:scale-110 group-hover:-rotate-6" />
                 <span class="truncate max-w-[11.5rem] sm:max-w-none">{siteConfig.title}</span>
@@ -40,7 +66,7 @@ const moreLinks = links.length > 3 ? links.slice(2) : [];
                  class="absolute top-0 left-0 h-10 rounded-full bg-[var(--btn-plain-bg-hover)] pointer-events-none opacity-0 -z-10 transform-gpu transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1.25,0.36,1)]">
             </div>
             {primaryLinks.map((l) => {
-                return <a aria-label={l.name} href={l.external ? l.url : url(l.url)} target={l.external ? "_blank" : null}
+                return <a aria-label={l.name} href={l.external ? l.url : url(l.url, locale)} target={l.external ? "_blank" : null}
                           data-nav-item
                           class="nav-link-item relative flex items-center justify-center rounded-full h-10 font-bold px-4 text-sm text-black/75 dark:text-white/75 hover:text-[var(--primary)] active:scale-95 transition-[color,transform] duration-200 whitespace-nowrap"
                 >
@@ -52,15 +78,15 @@ const moreLinks = links.length > 3 ? links.slice(2) : [];
             })}
             {moreLinks.length > 0 && (
                 <div id="nav-more-wrapper" class="relative">
-                    <button aria-label={i18n(I18nKey.more)} id="nav-more-switch"
+                    <button aria-label={i18n(I18nKey.more, locale)} id="nav-more-switch"
                             data-nav-item
                             class="nav-link-item relative flex items-center justify-center rounded-full h-10 font-bold px-3.5 text-sm text-black/75 dark:text-white/75 hover:text-[var(--primary)] active:scale-95 transition-[color,transform] duration-200 whitespace-nowrap gap-0.5">
-                        <span>{i18n(I18nKey.more)}</span>
+                        <span>{i18n(I18nKey.more, locale)}</span>
                         <Icon id="nav-more-chevron" name="material-symbols:keyboard-arrow-down-rounded" class="text-[1.15rem] opacity-70 transition-transform duration-300 ease-[cubic-bezier(0.22,1.25,0.36,1)]" />
                     </button>
                     <div id="nav-more-panel" class="float-panel float-panel-glass float-panel-closed !rounded-2xl absolute !top-14 right-0 min-w-[11rem] p-1.5 z-50">
                         {moreLinks.map((l) => (
-                            <a href={l.external ? l.url : url(l.url)} target={l.external ? "_blank" : null}
+                            <a href={l.external ? l.url : url(l.url, locale)} target={l.external ? "_blank" : null}
                                class="menu-stagger-item group flex justify-between items-center py-2.5 px-3 rounded-xl gap-4 whitespace-nowrap
                                    hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] active:scale-[0.97] transition-all duration-150">
                                 <span class="transition text-sm font-bold text-black/75 dark:text-white/75 group-hover:text-[var(--primary)]">
@@ -80,6 +106,25 @@ const moreLinks = links.length > 3 ? links.slice(2) : [];
         <div class="flex items-center gap-0.5 shrink-0">
             <!--<SearchPanel client:load>-->
             <Search client:only="svelte"></Search>
+            <div class="relative">
+                <button aria-label={i18n(I18nKey.languageSwitcher, locale)} title={i18n(I18nKey.languageSwitcher, locale)} class="btn-plain scale-animation rounded-full h-10 w-10 active:scale-90" id="lang-switch">
+                    <Icon name="material-symbols:translate-rounded" class="text-[1.25rem]"></Icon>
+                </button>
+                <div id="lang-panel" class="float-panel float-panel-glass float-panel-closed !rounded-2xl absolute !top-14 right-0 min-w-[9.5rem] p-1.5 z-50">
+                    {languageOptions.map((opt) => (
+                        <a href={opt.href} data-no-swup
+                           class:list={[
+                               "menu-stagger-item flex items-center justify-between py-2 px-3 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-150",
+                               opt.active
+                                   ? "bg-[var(--btn-plain-bg-hover)] text-[var(--primary)]"
+                                   : "text-black/75 dark:text-white/75 hover:bg-[var(--btn-plain-bg-hover)] hover:text-[var(--primary)] active:scale-[0.97]",
+                           ]}>
+                            <span>{opt.label}</span>
+                            {opt.active && <Icon name="material-symbols:check-rounded" class="text-[1.1rem]" />}
+                        </a>
+                    ))}
+                </div>
+            </div>
             {!siteConfig.themeColor.fixed && (
                     <button aria-label="Display Settings" class="btn-plain scale-animation rounded-full h-10 w-10 active:scale-90" id="display-settings-switch">
                         <Icon name="material-symbols:palette-outline" class="text-[1.25rem]"></Icon>
@@ -124,6 +169,16 @@ function loadButtonScript() {
             let morePanel = document.getElementById("nav-more-panel");
             if (morePanel) {
                 morePanel.classList.toggle("float-panel-closed");
+            }
+        };
+    }
+
+    let langBtn = document.getElementById("lang-switch");
+    if (langBtn) {
+        langBtn.onclick = function () {
+            let langPanel = document.getElementById("lang-panel");
+            if (langPanel) {
+                langPanel.classList.toggle("float-panel-closed");
             }
         };
     }

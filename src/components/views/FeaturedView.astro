@@ -1,0 +1,28 @@
+---
+import FeaturedFilter from "@components/FeaturedFilter.astro";
+import PostPage from "@components/PostPage.astro";
+import I18nKey from "@i18n/i18nKey";
+import { DEFAULT_LOCALE, i18n, type SiteLocale } from "@i18n/translation";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getSortedPosts } from "@utils/content-utils";
+
+interface Props {
+	locale?: SiteLocale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const featuredPosts = (await getSortedPosts(locale)).filter(
+	(post) => post.data.featured,
+);
+---
+
+<MainGridLayout title={i18n(I18nKey.featured, locale)}>
+	<FeaturedFilter active />
+	{featuredPosts.length > 0 ? (
+		<PostPage entries={featuredPosts} />
+	) : (
+		<div class="card-base px-6 py-8 text-center text-75">
+			{i18n(I18nKey.featuredEmpty, locale)}
+		</div>
+	)}
+</MainGridLayout>

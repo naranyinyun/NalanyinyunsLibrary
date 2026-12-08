@@ -1,34 +1,37 @@
 ---
-import { Icon } from "astro-icon/components";
+import I18nKey from "@i18n/i18nKey";
+import { getLocaleFromPath, i18n } from "@i18n/translation";
+import { url } from "@utils/url-utils";
 
 interface Props {
 	active?: boolean;
 }
 
 const { active = false } = Astro.props;
+const locale = getLocaleFromPath(Astro.url.pathname);
 ---
 
-<nav aria-label="文章筛选" class="mb-4 flex items-center justify-end">
-	<div class="inline-flex rounded-xl bg-[var(--card-bg)] p-1" role="group" aria-label="文章范围">
+<nav aria-label={i18n(I18nKey.allPosts, locale)} class="mb-4 flex items-center justify-end">
+	<div class="inline-flex rounded-xl bg-[var(--card-bg)] p-1" role="group" aria-label={i18n(I18nKey.allPosts, locale)}>
 		<a
-			href="/"
+			href={url("/", locale)}
 			aria-current={!active ? "page" : undefined}
 			class:list={[
 				"btn-plain rounded-lg px-4 py-2 text-sm transition-colors",
 				{ "!bg-[var(--primary)] !text-white dark:!text-black/70": !active },
 			]}
 		>
-			全部文章
+			{i18n(I18nKey.allPosts, locale)}
 		</a>
 		<a
-			href="/featured/"
+			href={url("/featured/", locale)}
 			aria-current={active ? "page" : undefined}
 			class:list={[
 				"btn-plain flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm transition-colors",
 				{ "!bg-[var(--primary)] !text-white dark:!text-black/70": active },
 			]}
 		>
-			只看精选
+			{i18n(I18nKey.featuredOnly, locale)}
 		</a>
 	</div>
 </nav>

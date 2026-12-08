@@ -1,11 +1,12 @@
 import Key from "../i18nKey";
-import type { Translation } from "../translation";
+import type { FullTranslation } from "../translation";
 
-export const en: Translation = {
+export const en: FullTranslation = {
 	[Key.home]: "Home",
 	[Key.about]: "About",
 	[Key.archive]: "Archive",
 	[Key.search]: "Search",
+	[Key.linkExchange]: "Friends",
 
 	[Key.tags]: "Tags",
 	[Key.categories]: "Categories",
@@ -35,4 +36,33 @@ export const en: Translation = {
 	[Key.author]: "Author",
 	[Key.publishedAt]: "Published at",
 	[Key.license]: "License",
+
+	[Key.siteSubtitle]: "Nalanyinyun's Library",
+	[Key.notes]: "Notes",
+	[Key.notesSubtitle]: "Keeping fleeting thoughts encountered along the way.",
+	[Key.notesDescription]: "Random thoughts and fragments.",
+	[Key.notesCount]: "notes",
+	[Key.notesEmptyTitle]: "No notes yet",
+	[Key.notesEmptyDesc]: "Add a Markdown file in src/content/notes/en/ to leave a new note.",
+
+	[Key.featured]: "Featured",
+	[Key.allPosts]: "All Posts",
+	[Key.featuredOnly]: "Featured Only",
+	[Key.featuredEmpty]: "No featured posts yet. Set `featured: true` in a post's frontmatter to display it here.",
+	[Key.noPostsYet]: "No posts yet",
+	[Key.noPostsYetDesc]: "There are no published posts in English yet.",
+
+	[Key.privacyPolicy]: "Privacy Policy",
+
+	[Key.presentingNowLatest]: "Latest Pick",
+	[Key.presentingNowRecommendedOn]: "Recommended on",
+	[Key.presentingNowListenAppleMusic]: "Listen on Apple Music",
+	[Key.presentingNowListen]: "Listen",
+	[Key.presentingNowPrevious]: "Previous Picks",
+	[Key.presentingNowCoverAlt]: "cover",
+
+	[Key.languageSwitcher]: "Language",
+	[Key.emailSubscription]: "Email Subscription",
+	[Key.closeNotification]: "Close notification",
+	[Key.fallbackNotice]: "This page has not been translated into English yet. Showing the original Chinese version.",
 };

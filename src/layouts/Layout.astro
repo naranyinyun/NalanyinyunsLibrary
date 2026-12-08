@@ -4,6 +4,15 @@ import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
 
 import ConfigCarrier from "@components/ConfigCarrier.astro";
+import I18nKey from "@i18n/i18nKey";
+import {
+	DEFAULT_LOCALE,
+	getLocaleFromPath,
+	i18n,
+	LOCALE_META,
+	type SiteLocale,
+	SUPPORTED_LOCALES,
+} from "@i18n/translation";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import { profileConfig, siteConfig } from "@/config";
@@ -20,7 +29,7 @@ import {
 import { defaultFavicons } from "../constants/icon";
 import type { Favicon } from "../types/config";
 import { getBannerMonetTheme } from "../utils/monet-theme";
-import { pathsEqual, url } from "../utils/url-utils";
+import { isHomePath, switchLocalePath, url } from "../utils/url-utils";
 
 interface Props {
 	title?: string;
@@ -28,14 +37,23 @@ interface Props {
 	description?: string;
 	lang?: string;
 	setOGTypeArticle?: boolean;
+	availableLocales?: SiteLocale[];
 }
 
-let { title, banner, description, lang, setOGTypeArticle } = Astro.props;
+let { title, banner, description, lang, setOGTypeArticle, availableLocales } =
+	Astro.props;
+
+const currentLocale = getLocaleFromPath(Astro.url.pathname);
+const localeMeta = LOCALE_META[currentLocale];
+const activeLocales =
+	availableLocales && availableLocales.length > 0
+		? availableLocales
+		: [...SUPPORTED_LOCALES];
 
 // apply a class to the body element to decide the height of the banner, only used for initial page load
 // Swup can update the body for each page visit, but it's after the page transition, causing a delay for banner height change
 // so use Swup hooks instead to change the height immediately when a link is clicked
-const isHomePage = pathsEqual(Astro.url.pathname, url("/"));
+const isHomePage = isHomePath(Astro.url.pathname);
 
 // defines global css variables
 // why doing this in Layout instead of GlobalStyles: https://github.com/withastro/astro/issues/6728#issuecomment-1502203757
@@ -58,21 +76,30 @@ const themeColorDark = monetTheme?.themeColorDark ?? "#161618";
 
 const enableBanner = siteConfig.banner.enable;
 
+const localizedSubtitle = i18n(I18nKey.siteSubtitle, currentLocale);
 let pageTitle: string;
 if (title) {
 	pageTitle = `${title} - ${siteConfig.title}`;
+} else if (localizedSubtitle && localizedSubtitle !== siteConfig.title) {
+	pageTitle = `${siteConfig.title} - ${localizedSubtitle}`;
 } else {
-	pageTitle = `${siteConfig.title} - ${siteConfig.subtitle}`;
+	pageTitle = siteConfig.title;
 }
 
 const favicons: Favicon[] =
 	siteConfig.favicon.length > 0 ? siteConfig.favicon : defaultFavicons;
 
-// const siteLang = siteConfig.lang.replace('_', '-')
-if (!lang) {
-	lang = `${siteConfig.lang}`;
-}
-const siteLang = lang.replace("_", "-");
+const siteLang = lang ? lang.replace("_", "-") : localeMeta.htmlLang;
+const siteOrigin = Astro.site ?? Astro.url.origin;
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).href;
+const defaultHreflangLocale = activeLocales.includes(DEFAULT_LOCALE)
+	? DEFAULT_LOCALE
+	: activeLocales[0];
+const xDefaultUrl = new URL(
+	switchLocalePath(Astro.url.pathname, defaultHreflangLocale),
+	siteOrigin,
+).href;
+const rssUrl = new URL(url("/rss.xml", currentLocale), siteOrigin).href;
 
 const bannerOffsetByPosition = {
 	top: `${BANNER_HEIGHT_EXTEND}vh`,
@@ -98,9 +125,25 @@ const bannerOffset =
 		<meta charset="UTF-8" />
 		<meta name="description" content={description || pageTitle}>
 		<meta name="author" content={profileConfig.name}>
+		<link rel="canonical" href={canonicalUrl} />
+		{activeLocales.map((loc) => (
+			<link
+				rel="alternate"
+				hreflang={LOCALE_META[loc].hreflang}
+				href={new URL(switchLocalePath(Astro.url.pathname, loc), siteOrigin).href}
+			/>
+		))}
+		<link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
+		<link rel="alternate" type="application/rss+xml" title={pageTitle} href={rssUrl} />
 
 		<meta property="og:site_name" content={siteConfig.title}>
-		<meta property="og:url" content={Astro.url}>
+		<meta property="og:locale" content={localeMeta.ogLocale}>
+		{activeLocales
+			.filter((loc) => loc !== currentLocale)
+			.map((loc) => (
+				<meta property="og:locale:alternate" content={LOCALE_META[loc].ogLocale} />
+			))}
+		<meta property="og:url" content={canonicalUrl}>
 		<meta property="og:title" content={pageTitle}>
 		<meta property="og:description" content={description || pageTitle}>
 		{setOGTypeArticle ? (
@@ -168,7 +211,7 @@ const bannerOffset =
 
 		<slot name="head"></slot>
 
-		<link rel="alternate" type="application/rss+xml" title={profileConfig.name} href={`${Astro.site}rss.xml`}/>
+
 		<Analytics />
 
 	</head>
@@ -486,7 +529,7 @@ import {
 	// ClickScrollPlugin
 } from 'overlayscrollbars';
 import {getHue, getStoredTheme, setHue, setTheme} from "../utils/setting-utils";
-import {pathsEqual, url} from "../utils/url-utils";
+import { isHomePath } from "../utils/url-utils";
 import {
 	BANNER_HEIGHT,
 	BANNER_HEIGHT_HOME,
@@ -545,6 +588,7 @@ const clickOutsidePanels: Array<{ panel: string; ignores: string[] }> = [
 	{ panel: "display-setting", ignores: ["display-setting", "display-settings-switch"] },
 	{ panel: "nav-menu-panel", ignores: ["nav-menu-panel", "nav-menu-switch"] },
 	{ panel: "nav-more-panel", ignores: ["nav-more-panel", "nav-more-switch"] },
+	{ panel: "lang-panel", ignores: ["lang-panel", "lang-switch"] },
 	{ panel: "search-panel", ignores: ["search-panel", "search-switch"] },
 ];
 
@@ -719,7 +763,8 @@ const setup = () => {
 		startNavProgress();
 		// change banner height immediately when a link is clicked
 		const bodyElement = document.querySelector('body')
-		if (pathsEqual(visit.to.url, url('/'))) {
+		const targetPath = new URL(visit.to.url, window.location.origin).pathname;
+		if (isHomePath(targetPath)) {
 			bodyElement!.classList.add('lg:is-home');
 		} else {
 			bodyElement!.classList.remove('lg:is-home');

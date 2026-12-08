@@ -1,0 +1,52 @@
+---
+import { render } from "astro:content";
+import TitlePanel from "@components/about/TitlePanel.astro";
+import Markdown from "@components/misc/Markdown.astro";
+import I18nKey from "@i18n/i18nKey";
+import { DEFAULT_LOCALE, i18n, type SiteLocale } from "@i18n/translation";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getSpecEntry } from "@utils/content-utils";
+
+interface Props {
+	locale?: SiteLocale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const { entry: aboutPost, isFallback } = await getSpecEntry("about", locale);
+const { Content } = await render(aboutPost);
+
+const titles = [
+	{
+		organization: "Nalanyinyun Gakuen Library Iinkai",
+		title: "Tosho Iin",
+		titleReading: "図書委員",
+	},
+	{
+		organization: "Nalanyinyun Gakuen Gakuseikai",
+		title: "Seito Kaicho",
+		titleReading: "生徒会長",
+	},
+	{
+		organization: "Nalanyinyun Gakuen Idol Circle",
+		title: "Producer",
+		titleReading: "製作者",
+	},
+];
+---
+<MainGridLayout title={i18n(I18nKey.about, locale)} description={i18n(I18nKey.about, locale)}>
+    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+        <div class="card-base z-10 px-9 py-6 relative w-full ">
+            {isFallback && (
+                <div class="mb-4 rounded-xl bg-[var(--btn-plain-bg-hover)] px-4 py-2.5 text-sm text-75">
+                    {i18n(I18nKey.fallbackNotice, locale)}
+                </div>
+            )}
+            <Markdown class="mt-2">
+                <Content />
+            </Markdown>
+        </div>
+    </div>
+    <div class="mt-4">
+        <TitlePanel entries={titles} />
+    </div>
+</MainGridLayout>

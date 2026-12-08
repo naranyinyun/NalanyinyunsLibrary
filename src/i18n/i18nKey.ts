@@ -33,6 +33,35 @@ enum I18nKey {
 	author = "author",
 	publishedAt = "publishedAt",
 	license = "license",
+
+	siteSubtitle = "siteSubtitle",
+	notes = "notes",
+	notesSubtitle = "notesSubtitle",
+	notesDescription = "notesDescription",
+	notesCount = "notesCount",
+	notesEmptyTitle = "notesEmptyTitle",
+	notesEmptyDesc = "notesEmptyDesc",
+
+	featured = "featured",
+	allPosts = "allPosts",
+	featuredOnly = "featuredOnly",
+	featuredEmpty = "featuredEmpty",
+	noPostsYet = "noPostsYet",
+	noPostsYetDesc = "noPostsYetDesc",
+
+	privacyPolicy = "privacyPolicy",
+
+	presentingNowLatest = "presentingNowLatest",
+	presentingNowRecommendedOn = "presentingNowRecommendedOn",
+	presentingNowListenAppleMusic = "presentingNowListenAppleMusic",
+	presentingNowListen = "presentingNowListen",
+	presentingNowPrevious = "presentingNowPrevious",
+	presentingNowCoverAlt = "presentingNowCoverAlt",
+
+	languageSwitcher = "languageSwitcher",
+	emailSubscription = "emailSubscription",
+	closeNotification = "closeNotification",
+	fallbackNotice = "fallbackNotice",
 }
 
 export default I18nKey;

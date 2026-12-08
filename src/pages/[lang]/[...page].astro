@@ -1,0 +1,50 @@
+---
+import HomeView from "@components/views/HomeView.astro";
+import { NON_DEFAULT_LOCALES, type SiteLocale } from "@i18n/translation";
+import type { GetStaticPaths } from "astro";
+import { PAGE_SIZE } from "../../constants/constants";
+import { getSortedPosts } from "../../utils/content-utils";
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const results = [];
+	for (const lang of NON_DEFAULT_LOCALES) {
+		const allBlogPosts = await getSortedPosts(lang);
+		if (allBlogPosts.length === 0) {
+			results.push({
+				params: { lang, page: undefined },
+				props: {
+					page: {
+						data: [],
+						start: 0,
+						end: 0,
+						size: PAGE_SIZE,
+						total: 0,
+						currentPage: 1,
+						lastPage: 1,
+						url: {
+							current: `/${lang}/`,
+							prev: undefined,
+							next: undefined,
+							first: undefined,
+							last: undefined,
+						},
+					},
+				},
+			});
+		} else {
+			results.push(
+				...paginate(allBlogPosts, {
+					params: { lang },
+					pageSize: PAGE_SIZE,
+				}),
+			);
+		}
+	}
+	return results;
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const lang = Astro.params.lang as SiteLocale;
+---
+
+<HomeView page={page} locale={lang} />

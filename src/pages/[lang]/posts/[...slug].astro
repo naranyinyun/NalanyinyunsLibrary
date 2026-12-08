@@ -1,0 +1,31 @@
+---
+import PostView from "@components/views/PostView.astro";
+import { NON_DEFAULT_LOCALES, type SiteLocale } from "@i18n/translation";
+import {
+	getPostAvailableLocalesMap,
+	getSortedPosts,
+} from "@utils/content-utils";
+
+export async function getStaticPaths() {
+	const localesMap = await getPostAvailableLocalesMap();
+	const paths = [];
+	for (const lang of NON_DEFAULT_LOCALES) {
+		const blogEntries = await getSortedPosts(lang);
+		for (const entry of blogEntries) {
+			paths.push({
+				params: { lang, slug: entry.slug },
+				props: {
+					entry,
+					availableLocales: Array.from(localesMap.get(entry.slug) ?? [lang]),
+				},
+			});
+		}
+	}
+	return paths;
+}
+
+const { entry, availableLocales } = Astro.props;
+const lang = Astro.params.lang as SiteLocale;
+---
+
+<PostView entry={entry} locale={lang} availableLocales={availableLocales} />

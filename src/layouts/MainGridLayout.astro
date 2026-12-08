@@ -5,6 +5,7 @@ import Footer from "@components/Footer.astro";
 import Navbar from "@components/Navbar.astro";
 import Notification from "@components/widget/Notification.astro";
 import SideBar from "@components/widget/SideBar.astro";
+import type { SiteLocale } from "@i18n/translation";
 import type { MarkdownHeading } from "astro";
 import { Icon } from "astro-icon/components";
 import ImageWrapper from "../components/misc/ImageWrapper.astro";
@@ -24,6 +25,7 @@ interface Props {
 	lang?: string;
 	setOGTypeArticle?: boolean;
 	headings?: MarkdownHeading[];
+	availableLocales?: SiteLocale[];
 }
 
 const {
@@ -33,6 +35,7 @@ const {
 	lang,
 	setOGTypeArticle,
 	headings = [],
+	availableLocales,
 } = Astro.props;
 const hasBannerCredit =
 	siteConfig.banner.enable && siteConfig.banner.credit.enable;
@@ -53,14 +56,14 @@ const mainPanelTop = siteConfig.banner.enable
 	: "5.5rem";
 ---
 
-<Layout title={title} banner={banner} description={description} lang={lang} setOGTypeArticle={setOGTypeArticle}>
+<Layout title={title} banner={banner} description={description} lang={lang} setOGTypeArticle={setOGTypeArticle} availableLocales={availableLocales}>
 
 <!-- Navbar -->
 <slot slot="head" name="head"></slot>
 {bannerPreload && <link slot="head" rel="preload" as="image" href={bannerPreload.src} imagesrcset={bannerPreload.srcSet.attribute} imagesizes="100vw" fetchpriority="high" />}
 <div id="top-row" class="z-50 pointer-events-none relative transition-all duration-700 max-w-[var(--page-width)] px-3 md:px-4 mx-auto" class:list={[""]}>
     <div id="navbar-wrapper" class="pointer-events-auto sticky top-0 pt-3 md:pt-4 transition-[transform,opacity] duration-[420ms] ease-[cubic-bezier(0.22,1.25,0.36,1)] will-change-[transform,opacity]">
-        <Navbar></Navbar>
+        <Navbar availableLocales={availableLocales}></Navbar>
     </div>
 </div>
 
