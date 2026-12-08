@@ -68,4 +68,7 @@ export const en: FullTranslation = {
 	[Key.closeNotification]: "Close notification",
 	[Key.fallbackNotice]:
 		"This page has not been translated into English yet. Showing the original Chinese version.",
+	[Key.translationNotice]:
+		"This article is translated from the original Chinese version and may have been assisted by AI translation.",
+	[Key.viewOriginalChinese]: "View Chinese original",
 };

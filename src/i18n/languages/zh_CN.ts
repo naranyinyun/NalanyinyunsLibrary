@@ -68,4 +68,6 @@ export const zh_CN: FullTranslation = {
 	[Key.closeNotification]: "关闭通知",
 	[Key.fallbackNotice]:
 		"当前页面尚未提供该语言的翻译版本，以下暂时展示中文原文。",
+	[Key.translationNotice]: "本文翻译自中文原文，部分内容可能借助 AI 辅助翻译。",
+	[Key.viewOriginalChinese]: "查看中文原文",
 };

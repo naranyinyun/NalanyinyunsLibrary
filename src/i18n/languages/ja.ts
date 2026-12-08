@@ -68,4 +68,7 @@ export const ja: FullTranslation = {
 	[Key.closeNotification]: "通知を閉じる",
 	[Key.fallbackNotice]:
 		"このページはまだ日本語に翻訳されていないため、中国語の原文を表示しています。",
+	[Key.translationNotice]:
+		"この記事は中国語の原文から翻訳されたものであり、一部に AI 翻訳が利用されている場合があります。",
+	[Key.viewOriginalChinese]: "中国語の原文を見る",
 };

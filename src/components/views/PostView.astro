@@ -104,6 +104,23 @@ const jsonLd = {
                 <ImageWrapper id="post-cover" src={entry.data.image} basePath={path.join("content/posts/", getDir(entry.id))} class="mb-8 rounded-xl banner-container onload-animation"/>
             }
 
+            {locale !== DEFAULT_LOCALE && (
+                <div data-pagefind-ignore class="mb-6 flex items-start gap-3 rounded-xl border border-[var(--line-divider)] bg-[var(--btn-plain-bg-hover)] px-4 py-3 text-sm text-75 onload-animation">
+                    <Icon name="material-symbols:translate-rounded" class="mt-0.5 shrink-0 text-lg text-[var(--primary)]" />
+                    <div class="leading-relaxed">
+                        <span>{i18n(I18nKey.translationNotice, locale)}</span>
+                        {availableLocales?.includes(DEFAULT_LOCALE) && (
+                            <>
+                                {" "}
+                                <a href={getPostUrlBySlug(entry.slug, DEFAULT_LOCALE)} data-no-swup class="link font-medium text-[var(--primary)]">
+                                    {i18n(I18nKey.viewOriginalChinese, locale)}
+                                </a>
+                            </>
+                        )}
+                    </div>
+                </div>
+            )}
+
             <Markdown class="mb-6 markdown-content onload-animation">
                 <Content />
             </Markdown>

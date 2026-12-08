@@ -62,6 +62,8 @@ enum I18nKey {
 	emailSubscription = "emailSubscription",
 	closeNotification = "closeNotification",
 	fallbackNotice = "fallbackNotice",
+	translationNotice = "translationNotice",
+	viewOriginalChinese = "viewOriginalChinese",
 }
 
 export default I18nKey;
