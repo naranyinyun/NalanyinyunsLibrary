@@ -4,10 +4,12 @@ import "@fontsource-variable/jetbrains-mono/wght-italic.css";
 
 interface Props {
 	class: string;
+	serif?: boolean;
+	lang?: string;
 }
-const className = Astro.props.class;
+const { class: className, serif = false, lang } = Astro.props;
 ---
-<div data-pagefind-body class={`prose dark:prose-invert prose-base !max-w-none custom-md ${className}`}>
+<div data-pagefind-body lang={lang} class={`prose dark:prose-invert ${serif ? "prose-literary" : "prose-base !max-w-none"} custom-md ${className}`}>
     <!--<div class="prose dark:prose-invert max-w-none custom-md">-->
     <!--<div class="max-w-none custom-md">-->
     <slot/>

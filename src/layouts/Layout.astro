@@ -518,6 +518,55 @@ const bannerOffset =
 		@apply opacity-0 -translate-y-20 scale-95 pointer-events-none
 	}
 }
+
+.literary-title,
+.prose-literary {
+	font-family: "Newsreader", "FlyFlowerSong", "Songti SC", "STSong", Georgia, serif;
+}
+.literary-title:lang(ja),
+.prose-literary:lang(ja) {
+	font-family: "Newsreader", "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+	letter-spacing: 0.02em;
+	font-feature-settings: "palt";
+}
+.literary-title:lang(en),
+.prose-literary:lang(en) {
+	font-family: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+}
+.prose-literary {
+	font-size: 1.0625rem;
+	line-height: 1.85;
+	max-width: 40em;
+	margin-left: auto;
+	margin-right: auto;
+}
+@media (min-width: 768px) {
+	.prose-literary {
+		font-size: 1.125rem;
+	}
+}
+.prose-literary:lang(ja) {
+	line-height: 1.9;
+}
+.prose-literary p {
+	margin-top: 1.35em;
+	margin-bottom: 1.35em;
+}
+.prose-literary h1,
+.prose-literary h2,
+.prose-literary h3,
+.prose-literary h4,
+.prose-literary h5,
+.prose-literary h6 {
+	font-family: inherit;
+	line-height: 1.4;
+}
+.prose-literary code,
+.prose-literary pre,
+.prose-literary .expressive-code {
+	letter-spacing: normal;
+	font-feature-settings: normal;
+}
 </style>
 
 <script>
