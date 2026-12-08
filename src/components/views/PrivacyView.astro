@@ -11,7 +11,10 @@ interface Props {
 }
 
 const { locale = DEFAULT_LOCALE } = Astro.props;
-const { entry: privacyPost, isFallback } = await getSpecEntry("privacy", locale);
+const { entry: privacyPost, isFallback } = await getSpecEntry(
+	"privacy",
+	locale,
+);
 const { Content } = await render(privacyPost);
 ---
 <MainGridLayout title={i18n(I18nKey.privacyPolicy, locale)} description={i18n(I18nKey.privacyPolicy, locale)}>

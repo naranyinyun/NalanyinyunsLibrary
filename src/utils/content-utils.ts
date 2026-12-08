@@ -1,10 +1,6 @@
 import { type CollectionEntry, getCollection, getEntry } from "astro:content";
 import I18nKey from "@i18n/i18nKey";
-import {
-	DEFAULT_LOCALE,
-	i18n,
-	type SiteLocale,
-} from "@i18n/translation";
+import { DEFAULT_LOCALE, i18n, type SiteLocale } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils.ts";
 
 export function getEntryLocale(

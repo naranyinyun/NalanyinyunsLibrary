@@ -43,12 +43,14 @@ export const zh_CN: FullTranslation = {
 	[Key.notesDescription]: "一些随手记录的想法与片段。",
 	[Key.notesCount]: "篇记录",
 	[Key.notesEmptyTitle]: "还没有随笔",
-	[Key.notesEmptyDesc]: "在 src/content/notes/ 中添加一篇 Markdown，就可以留下新的记录。",
+	[Key.notesEmptyDesc]:
+		"在 src/content/notes/ 中添加一篇 Markdown，就可以留下新的记录。",
 
 	[Key.featured]: "精选文章",
 	[Key.allPosts]: "全部文章",
 	[Key.featuredOnly]: "只看精选",
-	[Key.featuredEmpty]: "还没有精选文章。将文章 frontmatter 中的 `featured` 设为 `true` 后，它会显示在这里。",
+	[Key.featuredEmpty]:
+		"还没有精选文章。将文章 frontmatter 中的 `featured` 设为 `true` 后，它会显示在这里。",
 	[Key.noPostsYet]: "暂无文章",
 	[Key.noPostsYetDesc]: "该语言版本暂时还没有发布文章。",
 
@@ -64,5 +66,6 @@ export const zh_CN: FullTranslation = {
 	[Key.languageSwitcher]: "切换语言",
 	[Key.emailSubscription]: "邮件订阅",
 	[Key.closeNotification]: "关闭通知",
-	[Key.fallbackNotice]: "当前页面尚未提供该语言的翻译版本，以下暂时展示中文原文。",
+	[Key.fallbackNotice]:
+		"当前页面尚未提供该语言的翻译版本，以下暂时展示中文原文。",
 };

@@ -43,12 +43,14 @@ export const en: FullTranslation = {
 	[Key.notesDescription]: "Random thoughts and fragments.",
 	[Key.notesCount]: "notes",
 	[Key.notesEmptyTitle]: "No notes yet",
-	[Key.notesEmptyDesc]: "Add a Markdown file in src/content/notes/en/ to leave a new note.",
+	[Key.notesEmptyDesc]:
+		"Add a Markdown file in src/content/notes/en/ to leave a new note.",
 
 	[Key.featured]: "Featured",
 	[Key.allPosts]: "All Posts",
 	[Key.featuredOnly]: "Featured Only",
-	[Key.featuredEmpty]: "No featured posts yet. Set `featured: true` in a post's frontmatter to display it here.",
+	[Key.featuredEmpty]:
+		"No featured posts yet. Set `featured: true` in a post's frontmatter to display it here.",
 	[Key.noPostsYet]: "No posts yet",
 	[Key.noPostsYetDesc]: "There are no published posts in English yet.",
 
@@ -64,5 +66,6 @@ export const en: FullTranslation = {
 	[Key.languageSwitcher]: "Language",
 	[Key.emailSubscription]: "Email Subscription",
 	[Key.closeNotification]: "Close notification",
-	[Key.fallbackNotice]: "This page has not been translated into English yet. Showing the original Chinese version.",
+	[Key.fallbackNotice]:
+		"This page has not been translated into English yet. Showing the original Chinese version.",
 };

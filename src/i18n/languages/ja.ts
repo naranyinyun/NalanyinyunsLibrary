@@ -43,12 +43,14 @@ export const ja: FullTranslation = {
 	[Key.notesDescription]: "ふとした思いつきや断片の記録。",
 	[Key.notesCount]: "件のノート",
 	[Key.notesEmptyTitle]: "ノートはまだありません",
-	[Key.notesEmptyDesc]: "src/content/notes/ja/ に Markdown ファイルを追加すると、ここに表示されます。",
+	[Key.notesEmptyDesc]:
+		"src/content/notes/ja/ に Markdown ファイルを追加すると、ここに表示されます。",
 
 	[Key.featured]: "おすすめ記事",
 	[Key.allPosts]: "すべての記事",
 	[Key.featuredOnly]: "おすすめのみ",
-	[Key.featuredEmpty]: "おすすめ記事はまだありません。記事の frontmatter で `featured: true` を設定すると表示されます。",
+	[Key.featuredEmpty]:
+		"おすすめ記事はまだありません。記事の frontmatter で `featured: true` を設定すると表示されます。",
 	[Key.noPostsYet]: "記事はまだありません",
 	[Key.noPostsYetDesc]: "日本語版の記事はまだ公開されていません。",
 
@@ -64,5 +66,6 @@ export const ja: FullTranslation = {
 	[Key.languageSwitcher]: "言語を切り替え",
 	[Key.emailSubscription]: "メール購読",
 	[Key.closeNotification]: "通知を閉じる",
-	[Key.fallbackNotice]: "このページはまだ日本語に翻訳されていないため、中国語の原文を表示しています。",
+	[Key.fallbackNotice]:
+		"このページはまだ日本語に翻訳されていないため、中国語の原文を表示しています。",
 };
