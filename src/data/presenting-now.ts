@@ -16,6 +16,6 @@ export const musicRecommendations: MusicRecommendation[] = [
 		artist: "Supercell、东京爱乐乐团",
 		artwork: "/presenting/600x600bb-60.jpg",
 		url: "https://beta.music.apple.com/cn/song/melt/1842268956",
-		recommendedAt: "2026-12-9",
+		recommendedAt: "2026-12-09",
 	},
 ];
