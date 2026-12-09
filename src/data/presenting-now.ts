@@ -10,11 +10,12 @@ export interface MusicRecommendation {
 
 export const musicRecommendations: MusicRecommendation[] = [
 	{
-		title: "Cool Me Down",
-		album: "Cool Me Down - Single",
-		artist: "Mwk、巡音ルカ",
-		artwork: "/presenting/cool_me_down.jpg",
-		url: "https://beta.music.apple.com/cn/song/cool-me-down/1703764350",
-		recommendedAt: "2026-11-26",
+		title: "Melt",
+		album:
+			"Miku Symphony Live at Sapporo & Tokyo - 10th Anniversary Best - (Sapporo ver. DISC2)",
+		artist: "Supercell、东京爱乐乐团",
+		artwork: "/presenting/600x600bb-60.jpg",
+		url: "https://beta.music.apple.com/cn/song/melt/1842268956",
+		recommendedAt: "2026-12-9",
 	},
 ];
