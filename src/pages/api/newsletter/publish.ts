@@ -52,6 +52,7 @@ export const POST: APIRoute = async ({ request, site }) => {
 	}
 
 	if (await hasNoUpdateFlag(request.url)) {
+		console.log("[newsletter] Skipped: noupdate_flag_present");
 		return jsonResponse({
 			ok: true,
 			skipped: true,
@@ -62,10 +63,14 @@ export const POST: APIRoute = async ({ request, site }) => {
 	const posts = await getSortedPosts(DEFAULT_LOCALE);
 	const latest = posts[0];
 	if (!latest) {
+		console.log("[newsletter] Skipped: no_posts");
 		return jsonResponse({ ok: true, skipped: true, reason: "no_posts" });
 	}
 
 	if (latest.data.newsletter === false) {
+		console.log(
+			`[newsletter] Skipped: disabled_in_frontmatter (${latest.slug})`,
+		);
 		return jsonResponse({
 			ok: true,
 			skipped: true,
@@ -84,6 +89,7 @@ export const POST: APIRoute = async ({ request, site }) => {
 				(item) => item.name === broadcastName || item.subject === subject,
 			);
 			if (alreadySent) {
+				console.log(`[newsletter] Skipped: already_sent (${latest.slug})`);
 				return jsonResponse({
 					ok: true,
 					skipped: true,
@@ -112,9 +118,16 @@ export const POST: APIRoute = async ({ request, site }) => {
 		});
 
 		if (!sent.ok) {
+			console.error(
+				`[newsletter] Failed to send (${latest.slug}):`,
+				sent.error,
+			);
 			return jsonResponse({ ok: false, error: sent.error }, 502);
 		}
 
+		console.log(
+			`[newsletter] Sent broadcast ${sent.data.id} for ${latest.slug}`,
+		);
 		return jsonResponse({
 			ok: true,
 			sent: true,

@@ -9,13 +9,39 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.deployment_status.state == 'success' &&
-       github.event.deployment_status.environment == 'Production')
+       (github.event.deployment.environment == 'Production' ||
+        github.event.deployment.environment == 'production'))
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Vercel Newsletter Publish
         env:
           NEWSLETTER_SECRET: ${{ secrets.NEWSLETTER_SECRET }}
         run: |
-          curl --fail-with-body -sS -X POST "https://nalanyinyun.work/api/newsletter/publish" \
+          response=$(curl --fail-with-body -sS -X POST "https://nalanyinyun.work/api/newsletter/publish" \
             -H "Authorization: Bearer ${NEWSLETTER_SECRET}" \
-            -H "Content-Type: application/json"
+            -H "Content-Type: application/json")
+          echo "Raw response: ${response}"
+
+          skipped=$(echo "${response}" | jq -r '.skipped // false')
+          sent=$(echo "${response}" | jq -r '.sent // false')
+          reason=$(echo "${response}" | jq -r '.reason // "none"')
+          slug=$(echo "${response}" | jq -r '.slug // "unknown"')
+          broadcast_id=$(echo "${response}" | jq -r '.id // "none"')
+
+          if [ "${sent}" = "true" ]; then
+            echo "✅ Newsletter sent! slug=${slug}, broadcast_id=${broadcast_id}"
+            {
+              echo "### ✅ Newsletter Sent"
+              echo "- **Slug:** \`${slug}\`"
+              echo "- **Broadcast ID:** \`${broadcast_id}\`"
+            } >> "$GITHUB_STEP_SUMMARY"
+          elif [ "${skipped}" = "true" ]; then
+            echo "⏭️ Newsletter skipped. reason=${reason}, slug=${slug}"
+            {
+              echo "### ⏭️ Newsletter Skipped"
+              echo "- **Reason:** \`${reason}\`"
+              echo "- **Slug:** \`${slug}\`"
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ℹ️ Unexpected response: ${response}"
+          fi
