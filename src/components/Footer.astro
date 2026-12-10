@@ -10,13 +10,6 @@ const locale = getLocaleFromPath(Astro.url.pathname);
 
 const footerPills = [
 	{
-		label: i18n(I18nKey.emailSubscription, locale),
-		href: "https://tally.so/r/D41zvq",
-		icon: "material-symbols:mail-outline-rounded",
-		external: true,
-		spanClass: "col-span-2 sm:col-span-1",
-	},
-	{
 		label: "RSS",
 		href: url("rss.xml", locale),
 		icon: "material-symbols:rss-feed-rounded",
@@ -39,6 +32,20 @@ const footerPills = [
 
     <!-- Mini pill links -->
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 w-full max-w-xs sm:max-w-lg">
+        <button
+            type="button"
+            onclick="window.dispatchEvent(new CustomEvent('toggle-newsletter'))"
+            class="col-span-2 sm:col-span-1 group inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer
+            text-black/65 dark:text-white/65
+            bg-black/[0.035] dark:bg-white/[0.06]
+            border border-black/[0.06] dark:border-white/[0.08]
+            hover:bg-[var(--btn-plain-bg-hover)] hover:text-[var(--primary)] hover:border-[var(--primary)]/20
+            hover:scale-[1.03] active:scale-95
+            transition-all duration-200 ease-[cubic-bezier(0.22,1.25,0.36,1)]"
+        >
+            <Icon name="material-symbols:mail-outline-rounded" class="text-[0.95rem] shrink-0 opacity-75 group-hover:opacity-100 transition-opacity" />
+            <span>{i18n(I18nKey.emailSubscription, locale)}</span>
+        </button>
         {footerPills.map((item) => (
             <a
                 href={item.href}

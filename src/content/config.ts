@@ -15,6 +15,7 @@ const postsCollection = defineCollection({
 		lang: z.string().optional().default(""),
 		author: z.string().nullable().default(""),
 		creationStatement: z.string().optional(),
+		newsletter: z.boolean().optional().default(true),
 
 		/* For internal use */
 		prevTitle: z.string().default(""),

@@ -3,9 +3,10 @@ import { getImage, type ImageMetadata } from "astro:assets";
 import BackToTop from "@components/control/BackToTop.astro";
 import Footer from "@components/Footer.astro";
 import Navbar from "@components/Navbar.astro";
+import NewsletterSubscribe from "@components/widget/NewsletterSubscribe.svelte";
 import Notification from "@components/widget/Notification.astro";
 import SideBar from "@components/widget/SideBar.astro";
-import type { SiteLocale } from "@i18n/translation";
+import { getLocaleFromPath, type SiteLocale } from "@i18n/translation";
 import type { MarkdownHeading } from "astro";
 import { Icon } from "astro-icon/components";
 import ImageWrapper from "../components/misc/ImageWrapper.astro";
@@ -116,6 +117,7 @@ const mainPanelTop = siteConfig.banner.enable
 
         <BackToTop></BackToTop>
         <Notification></Notification>
+        <NewsletterSubscribe client:idle locale={getLocaleFromPath(Astro.url.pathname)} />
     </div>
 </div>
 

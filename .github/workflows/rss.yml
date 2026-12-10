@@ -1,32 +1,21 @@
-name: RSS to Email on File Change
+name: RSS to Email on Production Deployment
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - src/content/posts/**
+  deployment_status:
   workflow_dispatch:
 
 jobs:
   email_notification:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment_status.environment == 'Production')
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.10"
-
-      - name: Install Dependencies
-        run: pip install requests resend
-
-      - name: sleep
-        run: sleep 60
-
-      - name: Run Script
+      - name: Trigger Vercel Newsletter Publish
         env:
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-        run: python blogutils/emailutils.py
+          NEWSLETTER_SECRET: ${{ secrets.NEWSLETTER_SECRET }}
+        run: |
+          curl --fail-with-body -sS -X POST "https://nalanyinyun.work/api/newsletter/publish" \
+            -H "Authorization: Bearer ${NEWSLETTER_SECRET}" \
+            -H "Content-Type: application/json"
