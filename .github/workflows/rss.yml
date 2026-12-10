@@ -17,7 +17,7 @@ jobs:
         env:
           NEWSLETTER_SECRET: ${{ secrets.NEWSLETTER_SECRET }}
         run: |
-          response=$(curl --fail-with-body -sS -X POST "https://nalanyinyun.work/api/newsletter/publish" \
+          response=$(curl --fail-with-body -sS -X POST "https://nalanyinyun.work/api/newsletter/publish/" \
             -H "Authorization: Bearer ${NEWSLETTER_SECRET}" \
             -H "Content-Type: application/json")
           echo "Raw response: ${response}"
