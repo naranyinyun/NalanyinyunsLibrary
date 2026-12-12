@@ -13,8 +13,8 @@
 
 	"rewrites": [
 		{
-			"source": "/stats/:match*",
-			"destination": "https://cloud.umami.is/:match*"
+			"source": "/stats/script.js",
+			"destination": "https://cloud.umami.is/script.js"
 		}
 	],
 
