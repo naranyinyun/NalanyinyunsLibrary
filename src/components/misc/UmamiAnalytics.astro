@@ -1,0 +1,34 @@
+---
+import { umamiConfig } from "@/config";
+
+interface Props {
+	enable?: boolean;
+	websiteId?: string;
+	scriptSrc?: string;
+	hostUrl?: string;
+	domains?: string;
+}
+
+const {
+	enable = umamiConfig.enable,
+	websiteId = umamiConfig.websiteId,
+	scriptSrc = umamiConfig.scriptSrc,
+	hostUrl = umamiConfig.hostUrl,
+	domains = umamiConfig.domains,
+} = Astro.props;
+
+const shouldRender = import.meta.env.PROD && enable && Boolean(websiteId);
+---
+
+{
+	shouldRender && (
+		<script
+			is:inline
+			defer
+			src={scriptSrc}
+			data-website-id={websiteId}
+			data-host-url={hostUrl}
+			data-domains={domains}
+		/>
+	)
+}

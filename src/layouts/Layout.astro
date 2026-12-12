@@ -4,6 +4,7 @@ import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
 
 import ConfigCarrier from "@components/ConfigCarrier.astro";
+import UmamiAnalytics from "@components/misc/UmamiAnalytics.astro";
 import I18nKey from "@i18n/i18nKey";
 import {
 	DEFAULT_LOCALE,
@@ -13,7 +14,6 @@ import {
 	type SiteLocale,
 	SUPPORTED_LOCALES,
 } from "@i18n/translation";
-import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import { profileConfig, siteConfig } from "@/config";
 import {
@@ -212,7 +212,7 @@ const bannerOffset =
 		<slot name="head"></slot>
 
 
-		<Analytics />
+		<UmamiAnalytics />
 
 	</head>
 	<body class=" min-h-screen transition " class:list={[{"lg:is-home": isHomePage, "enable-banner": enableBanner}]}

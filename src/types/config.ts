@@ -122,3 +122,11 @@ export type BlogPostData = {
 export type ExpressiveCodeConfig = {
 	theme: string;
 };
+
+export type UmamiConfig = {
+	enable: boolean;
+	websiteId: string;
+	scriptSrc: string;
+	hostUrl?: string;
+	domains?: string;
+};
