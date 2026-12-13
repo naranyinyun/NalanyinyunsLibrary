@@ -3,11 +3,11 @@
 ## 适用范围
 
 适用于 Nalanyinyun‘s Library 所有服务。
-此隐私政策从 2026 年 5 月 26 日起生效。
+此隐私政策从 2026 年 12 月 13 日起生效。
 
 ## 收集的数据和处理方式
 
-收集的数据来自第三方服务 Vercel Web Analytics 和 Vercel CDN 侧的数据，这些数据均经过匿名化处理。详见第三方服务商隐私政策。
+收集的数据来自第三方服务 Umami Analytics（无 Cookie 匿名统计）和 Vercel CDN 侧的数据，这些数据均经过匿名化处理。详见第三方服务商隐私政策。
 这些数据**均为网站正常运行所必需**，且在收集时就**不能**关联到个人，包括但不限于：
 
 - IP 地址
@@ -32,6 +32,7 @@
 
 - 美国：访问本站以及邮件订阅
 - 比利时：邮件订阅
+- 欧盟：网站访问统计（Umami Analytics）
 
 如果本站不符合你所在地的数据跨境传输相关法律，请退出本站。使用了本站的邮件订阅服务，则视为同意数据跨境传输。继续浏览本站，则视为同意基本数据跨境传输。
 
@@ -39,6 +40,7 @@
 
 - [Cloudflare](https://www.cloudflare.com/trust-hub/privacy-and-data-protection/)
 - [Vercel](https://vercel.com/legal/privacy-policy)
+- [Umami](https://umami.is/privacy)
 - [Resend](https://resend.com/legal/privacy-policy)
 - [Tally](https://tally.so/help/privacy-policy)
 

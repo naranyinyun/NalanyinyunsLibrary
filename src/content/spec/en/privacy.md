@@ -3,11 +3,11 @@
 ## Scope
 
 This Privacy Policy applies to all services provided by Nalanyinyun's Library.  
-This policy takes effect on May 26, 2026.
+This policy takes effect on December 13, 2026.
 
 ## Data Collected and Processing Methods
 
-The data collected comes from third-party services—Vercel Web Analytics and Vercel CDN—and is anonymized. Please refer to the respective third-party privacy policies for details.  
+The data collected comes from third-party services—Umami Analytics (cookie-free anonymous analytics) and Vercel CDN—and is anonymized. Please refer to the respective third-party privacy policies for details.  
 These data are **strictly necessary for the normal operation of the website** and **cannot** be linked to an individual at the time of collection, including but not limited to:
 
 - IP address
@@ -32,6 +32,7 @@ For users in the European Union, this site complies with GDPR Article 45 adequac
 
 - United States: Website access and email subscription
 - Belgium: Email subscription
+- European Union: Website analytics (Umami Analytics)
 
 If this site does not comply with the cross-border data transfer laws in your jurisdiction, please leave this site. Using the email subscription service constitutes consent to cross-border data transfers. Continuing to browse this site constitutes consent to basic cross-border data transfers.
 
@@ -39,6 +40,7 @@ If this site does not comply with the cross-border data transfer laws in your ju
 
 - [Cloudflare](https://www.cloudflare.com/trust-hub/privacy-and-data-protection/)
 - [Vercel](https://vercel.com/legal/privacy-policy)
+- [Umami](https://umami.is/privacy)
 - [Resend](https://resend.com/legal/privacy-policy)
 - [Tally](https://tally.so/help/privacy-policy)
 
