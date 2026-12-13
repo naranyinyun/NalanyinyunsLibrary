@@ -6,12 +6,13 @@ import PostCard from "./PostCard.astro";
 
 const { entries = Astro.props.page?.data ?? [] } = Astro.props;
 const locale = getLocaleFromPath(Astro.url.pathname);
+const isFirstPage = !Astro.props.page || Astro.props.page.currentPage === 1;
 
 let delay = 0;
 const interval = 50;
 ---
-<div class="transition flex flex-col rounded-[var(--radius-large)] bg-[var(--card-bg)] py-1 md:py-0 md:bg-transparent md:gap-4 mb-4">
-    {entries.map((entry: CollectionEntry<"posts">) => (
+<div class="transition flex flex-col rounded-[var(--radius-large)] bg-[var(--card-bg)] md:bg-transparent py-1 md:py-0 gap-0 md:gap-4 mb-4">
+    {entries.map((entry: CollectionEntry<"posts">, index: number) => (
         <PostCard
                 entry={entry}
                 title={entry.data.title}
@@ -21,8 +22,12 @@ const interval = 50;
                 updated={entry.data.updated}
                 url={getPostUrlBySlug(entry.slug, locale)}
                 image={entry.data.image}
+                accent={entry.data.accent}
                 description={entry.data.description}
                 draft={entry.data.draft}
+                featured={entry.data.featured}
+                serif={entry.data.serif}
+                isLead={isFirstPage && index === 0}
                 class:list="onload-animation"
                 style={`animation-delay: calc(var(--content-delay) + ${delay++ * interval}ms);`}
         ></PostCard>

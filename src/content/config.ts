@@ -10,6 +10,10 @@ const postsCollection = defineCollection({
 		serif: z.boolean().optional().default(false),
 		description: z.string().optional().default(""),
 		image: z.string().optional().default(""),
+		accent: z
+			.union([z.string(), z.tuple([z.string(), z.string()])])
+			.nullable()
+			.optional(),
 		tags: z.array(z.string()).optional().default([]),
 		category: z.string().optional().default(""),
 		lang: z.string().optional().default(""),

@@ -5,20 +5,32 @@ import { url } from "@utils/url-utils";
 
 interface Props {
 	active?: boolean;
+	count?: number;
 }
 
-const { active = false } = Astro.props;
+const { active = false, count } = Astro.props;
 const locale = getLocaleFromPath(Astro.url.pathname);
+const sectionTitle = active
+	? i18n(I18nKey.featured, locale)
+	: i18n(I18nKey.allPosts, locale);
 ---
 
-<nav aria-label={i18n(I18nKey.allPosts, locale)} class="mb-4 flex items-center justify-end">
-	<div class="inline-flex rounded-xl bg-[var(--card-bg)] p-1" role="group" aria-label={i18n(I18nKey.allPosts, locale)}>
+<nav aria-label={i18n(I18nKey.allPosts, locale)} class="mb-4 rounded-[var(--radius-large)] bg-[var(--card-bg)] border border-black/[0.06] dark:border-white/[0.08] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+	<div class="flex items-baseline gap-2.5 pl-1">
+		<span class="text-sm font-bold tracking-wide text-90">{sectionTitle}</span>
+		{typeof count === "number" && (
+			<span class="text-xs font-medium text-50 tabular-nums">
+				{count} {i18n(count === 1 ? I18nKey.postCount : I18nKey.postsCount, locale)}
+			</span>
+		)}
+	</div>
+	<div class="inline-flex rounded-xl bg-black/[0.04] dark:bg-white/[0.06] p-1" role="group" aria-label={i18n(I18nKey.allPosts, locale)}>
 		<a
 			href={url("/", locale)}
 			aria-current={!active ? "page" : undefined}
 			class:list={[
-				"btn-plain rounded-lg px-4 py-2 text-sm transition-colors",
-				{ "!bg-[var(--primary)] !text-white dark:!text-black/70": !active },
+				"btn-plain rounded-lg px-3.5 py-1.5 text-sm transition-colors",
+				{ "!bg-[var(--primary)] !text-white dark:!text-black/80 font-semibold shadow-sm": !active },
 			]}
 		>
 			{i18n(I18nKey.allPosts, locale)}
@@ -27,8 +39,8 @@ const locale = getLocaleFromPath(Astro.url.pathname);
 			href={url("/featured/", locale)}
 			aria-current={active ? "page" : undefined}
 			class:list={[
-				"btn-plain flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm transition-colors",
-				{ "!bg-[var(--primary)] !text-white dark:!text-black/70": active },
+				"btn-plain flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm transition-colors",
+				{ "!bg-[var(--primary)] !text-white dark:!text-black/80 font-semibold shadow-sm": active },
 			]}
 		>
 			{i18n(I18nKey.featuredOnly, locale)}

@@ -18,7 +18,7 @@ const len = page.data.length;
 ---
 
 <MainGridLayout>
-	<FeaturedFilter />
+	<FeaturedFilter count={page.total} />
 	{len > 0 ? (
 		<>
 			<PostPage page={page} />

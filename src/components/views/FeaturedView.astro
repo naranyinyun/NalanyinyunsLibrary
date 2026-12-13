@@ -17,7 +17,7 @@ const featuredPosts = (await getSortedPosts(locale)).filter(
 ---
 
 <MainGridLayout title={i18n(I18nKey.featured, locale)}>
-	<FeaturedFilter active />
+	<FeaturedFilter active count={featuredPosts.length} />
 	{featuredPosts.length > 0 ? (
 		<PostPage entries={featuredPosts} />
 	) : (

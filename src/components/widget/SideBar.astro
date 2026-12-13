@@ -20,12 +20,12 @@ const locale = getLocaleFromPath(Astro.url.pathname);
     <div class="flex flex-col w-full gap-4 mb-4">
         <Profile></Profile>
     </div>
-    <div id="sidebar-sticky" class="transition-all duration-700 flex flex-col w-full gap-4 top-4 sticky top-4">
+    <div id="sidebar-sticky" class="transition-all duration-700 flex flex-col w-full gap-4 sticky top-4">
         <Categories class="onload-animation" style="animation-delay: 150ms"></Categories>
         <Tag class="onload-animation" style="animation-delay: 200ms"></Tag>
-        <div class="card-base p-3 onload-animation" style="animation-delay: 250ms">
-            <a href={url('/privacy/', locale)} class="btn-regular rounded-lg w-full h-10 gap-2 font-bold active:scale-95 flex items-center justify-center">
-                <Icon name="material-symbols:shield-outline" class="text-[1.25rem]"></Icon>
+        <div class="card-base p-2.5 border border-black/[0.05] dark:border-white/[0.06] onload-animation" style="animation-delay: 250ms">
+            <a href={url('/privacy/', locale)} class="btn-plain rounded-xl w-full h-10 gap-2 text-sm font-medium active:scale-[0.98] flex items-center justify-center">
+                <Icon name="material-symbols:shield-outline" class="text-[1.15rem]"></Icon>
                 {i18n(I18nKey.privacyPolicy, locale)}
             </a>
         </div>
