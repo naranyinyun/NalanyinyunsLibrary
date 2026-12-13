@@ -4,187 +4,140 @@ import { getLocaleFromPath, i18n } from "@i18n/translation";
 import { Icon } from "astro-icon/components";
 import notificationData from "@/content/notification.json";
 
-const { id, enabled, message, buttons = [] } = notificationData;
+const {
+	id,
+	enabled,
+	title = "",
+	message = "",
+	buttons = [],
+} = notificationData;
 const locale = getLocaleFromPath(Astro.url.pathname);
 ---
 
 {enabled && (
-  <div 
-    id="notification-bar" 
-    class="notification-wrapper"
-    data-notification-id={id}
-  >
-    <div class="notification-container">
-      <div class="notification-content">
-        <Icon name="material-symbols:info-outline-rounded" class="notification-icon" />
-        <div class="notification-body">
-           <p class="notification-message" set:html={message.replace(/\n/g, '<br>')}></p>
-          {buttons && buttons.length > 0 && (
-            <div class="notification-buttons">
-              {buttons.map((btn: { text: string; url: string }) => (
-                <a href={btn.url} class="notification-btn">
-                  {btn.text}
-                  <Icon name="fa6-solid:arrow-right" class="btn-arrow" />
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-      <button 
-        id="notification-close-btn" 
-        class="notification-close"
-        aria-label={i18n(I18nKey.closeNotification, locale)}
-      >
-        <Icon name="material-symbols:close-rounded" />
-      </button>
-    </div>
-  </div>
+	<aside
+		id="notification-bar"
+		role="status"
+		aria-live="polite"
+		data-notification-id={id}
+		class="notification-card fixed bottom-4 left-4 right-4 sm:bottom-6 sm:left-auto sm:right-6 sm:w-[22rem] sm:max-w-[calc(100vw-3rem)] z-[100] opacity-0 translate-y-4 scale-[0.96] pointer-events-none"
+	>
+		<div class="float-panel-glass relative rounded-2xl p-4 flex items-start gap-3">
+			<div
+				aria-hidden="true"
+				class="shrink-0 mt-0.5 flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--primary)]/12 text-[var(--primary)]"
+			>
+				<Icon name="material-symbols:notifications-outline-rounded" class="text-[1.15rem]" />
+			</div>
+
+			<div class="min-w-0 flex-1 pr-1">
+				{title && (
+					<h3 class="m-0 mb-1 text-[0.9rem] font-bold leading-snug text-90 break-words">
+						{title}
+					</h3>
+				)}
+				{message && (
+					<p class:list={[
+						"m-0 leading-relaxed text-75 whitespace-pre-line break-words",
+						title ? "text-[0.82rem]" : "text-[0.875rem]",
+					]}>
+						{message}
+					</p>
+				)}
+
+				{buttons && buttons.length > 0 && (
+					<div class="mt-3 flex flex-wrap gap-2">
+						{buttons.map((btn: { text: string; url: string }) => (
+							<a
+								href={btn.url}
+								class="group/nbtn inline-flex items-center gap-1 rounded-full bg-[var(--primary)]/10 hover:bg-[var(--primary)]/18 px-3 py-1.5 text-xs font-semibold text-[var(--primary)] transition-colors duration-200 active:scale-95"
+							>
+								<span>{btn.text}</span>
+								<Icon
+									name="material-symbols:arrow-outward-rounded"
+									class="text-[0.9rem] transition-transform duration-200 group-hover/nbtn:translate-x-0.5 group-hover/nbtn:-translate-y-0.5"
+								/>
+							</a>
+						))}
+					</div>
+				)}
+			</div>
+
+			<button
+				id="notification-close-btn"
+				type="button"
+				aria-label={i18n(I18nKey.closeNotification, locale)}
+				class="shrink-0 -mr-1 -mt-1 flex h-7 w-7 items-center justify-center rounded-full text-50 hover:text-90 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition-colors duration-200 active:scale-90 cursor-pointer"
+			>
+				<Icon name="material-symbols:close-rounded" class="text-[1.05rem]" />
+			</button>
+		</div>
+	</aside>
 )}
 
-<style lang="stylus">
-.notification-wrapper
-  position: fixed
-  bottom: 1.5rem
-  right: 1.5rem
-  z-index: 100
-  max-width: 24rem
-  opacity: 0
-  transform: translateY(1rem)
-  transition: opacity 0.3s ease, transform 0.3s ease
-  pointer-events: none
+<style>
+	.notification-card {
+		transition:
+			transform 360ms cubic-bezier(0.22, 1.25, 0.36, 1),
+			opacity 240ms cubic-bezier(0.05, 0.7, 0.1, 1);
+		will-change: transform, opacity;
+	}
 
-  &.show
-    opacity: 1
-    transform: translateY(0)
-    pointer-events: auto
+	.notification-card.is-visible {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+		pointer-events: auto;
+	}
 
-  &.hide
-    opacity: 0
-    transform: translateY(1rem)
-    pointer-events: none
-
-.notification-container
-  display: flex
-  align-items: flex-start
-  gap: 0.75rem
-  padding: 1rem 1.25rem
-  background: var(--card-bg)
-  border: 1px solid var(--line-divider)
-  border-radius: 1rem
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15)
-  backdrop-filter: blur(10px)
-
-.notification-content
-  display: flex
-  align-items: flex-start
-  gap: 0.75rem
-  flex: 1
-
-.notification-icon
-  flex-shrink: 0
-  width: 1.25rem
-  height: 1.25rem
-  color: var(--primary)
-  margin-top: 0.125rem
-
-.notification-body
-  display: flex
-  flex-direction: column
-  gap: 0.5rem
-  flex: 1
-
-.notification-message
-  font-size: 0.875rem
-  line-height: 1.5
-  color: var(--text-color)
-  margin: 0
-
-.notification-buttons
-  display: flex
-  flex-wrap: wrap
-  gap: 0.5rem
-
-.notification-btn
-  display: inline-flex
-  align-items: center
-  gap: 0.25rem
-  color: var(--primary)
-  text-decoration: none
-  font-size: 0.8125rem
-  font-weight: 500
-  padding: 0.25rem 0.5rem
-  border-radius: 0.375rem
-  background: var(--btn-plain-bg)
-  transition: background 0.2s ease, opacity 0.2s ease
-
-  &:hover
-    background: var(--btn-plain-bg-hover)
-    opacity: 0.9
-
-  .btn-arrow
-    width: 0.5rem
-    height: 0.5rem
-
-.notification-close
-  flex-shrink: 0
-  display: flex
-  align-items: center
-  justify-content: center
-  width: 1.5rem
-  height: 1.5rem
-  padding: 0
-  background: transparent
-  border: none
-  border-radius: 0.375rem
-  color: var(--text-color)
-  opacity: 0.5
-  cursor: pointer
-  transition: opacity 0.2s ease, background 0.2s ease
-
-  &:hover
-    opacity: 1
-    background: var(--btn-plain-bg-hover)
-
-  svg
-    width: 1rem
-    height: 1rem
-
-@media (max-width: 640px)
-  .notification-wrapper
-    bottom: 1rem
-    right: 1rem
-    left: 1rem
-    max-width: none
+	.notification-card.is-leaving {
+		opacity: 0;
+		transform: translateY(0.75rem) scale(0.95);
+		pointer-events: none;
+		transition:
+			transform 200ms cubic-bezier(0.3, 0, 0.8, 0.15),
+			opacity 160ms cubic-bezier(0.3, 0, 0.8, 0.15);
+	}
 </style>
 
 <script is:inline>
-(function() {
-  const notification = document.getElementById('notification-bar');
-  const closeBtn = document.getElementById('notification-close-btn');
-  
-  if (!notification) return;
-  
-  const notificationId = notification.dataset.notificationId;
-  const storageKey = `notification-dismissed-${notificationId}`;
-  
-  // 检查是否已经关闭过这个版本的通知
-  const isDismissed = localStorage.getItem(storageKey);
-  
-  if (!isDismissed) {
-    // 延迟显示通知，让页面先加载完成
-    setTimeout(() => {
-      notification.classList.add('show');
-    }, 1000);
-  }
-  
-  if (closeBtn) {
-    closeBtn.addEventListener('click', () => {
-      notification.classList.remove('show');
-      notification.classList.add('hide');
-      // 记住用户关闭了这个版本的通知
-      localStorage.setItem(storageKey, 'true');
-    });
-  }
-})();
+	(() => {
+		function initNotification() {
+			const el = document.getElementById("notification-bar");
+			if (!el || el.dataset.bound === "true") return;
+			el.dataset.bound = "true";
+
+			const notificationId = el.dataset.notificationId || "default";
+			const storageKey = `notification-dismissed-${notificationId}`;
+
+			let isDismissed = false;
+			try {
+				isDismissed = localStorage.getItem(storageKey) === "true";
+			} catch {
+				// Ignore storage access errors in restricted contexts
+			}
+
+			if (isDismissed) return;
+
+			const timer = window.setTimeout(() => {
+				el.classList.add("is-visible");
+			}, 900);
+
+			const closeBtn = document.getElementById("notification-close-btn");
+			if (!closeBtn) return;
+
+			closeBtn.addEventListener("click", () => {
+				window.clearTimeout(timer);
+				el.classList.remove("is-visible");
+				el.classList.add("is-leaving");
+				try {
+					localStorage.setItem(storageKey, "true");
+				} catch {
+					// Ignore storage access errors
+				}
+			});
+		}
+
+		initNotification();
+		document.addEventListener("astro:page-load", initNotification);
+	})();
 </script>

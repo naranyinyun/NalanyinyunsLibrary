@@ -1,11 +1,12 @@
 {
-	"id": "notification-v2",
+	"id": "notification-v3",
 	"enabled": true,
-	"message": "更新电子邮件订阅系统和网站架构中，重复的邮件最近可能频发，还请见谅。",
+	"title": "<重要>隐私政策重大变更",
+	"message": "本站的访客统计服务商从 Vercel 切换为 Umami。 网站之前收集的数据已经删除，但由于 Vercel 政策可能不会立刻生效。",
 	"buttons": [
 		{
-			"text": "Play",
-			"url": "https://music.apple.com/us/song/fuwaffingirl/1849571404"
+			"text": "阅读隐私政策",
+			"url": "https://nalanyinyun.work/privacy/index.html"
 		}
 	]
 }
