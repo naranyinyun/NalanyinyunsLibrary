@@ -12,7 +12,6 @@ import AstroPWA from "@vite-pwa/astro";
 import { defineConfig } from "astro/config";
 import expressiveCode from "astro-expressive-code";
 import icon from "astro-icon";
-import indexnow from "astro-indexnow";
 import pagefind from "astro-pagefind";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeComponents from "rehype-components"; /* Render the custom directive content */
@@ -92,12 +91,14 @@ export default defineConfig({
 			manifest: {
 				id: "/",
 				name: "Nalanyinyun's Library",
-				short_name: "Nalanyinyun's Library",
+				short_name: "Library",
 				description: "纳兰音韵的大图书馆",
 				lang: "zh-CN",
 				start_url: "/",
 				scope: "/",
 				display: "standalone",
+				orientation: "any",
+				categories: ["blogs", "technology", "books"],
 				background_color: "#ffffff",
 				theme_color: "#ffffff",
 				icons: [
@@ -105,11 +106,103 @@ export default defineConfig({
 						src: "/favicon/192.png",
 						sizes: "192x192",
 						type: "image/png",
+						purpose: "any",
+					},
+					{
+						src: "/favicon/192.png",
+						sizes: "192x192",
+						type: "image/png",
+						purpose: "maskable",
 					},
 					{
 						src: "/favicon/512.png",
 						sizes: "512x512",
 						type: "image/png",
+						purpose: "any",
+					},
+					{
+						src: "/favicon/512.png",
+						sizes: "512x512",
+						type: "image/png",
+						purpose: "maskable",
+					},
+				],
+				shortcuts: [
+					{
+						name: "归档",
+						short_name: "归档",
+						url: "/archive/",
+						description: "浏览全部文章归档",
+					},
+					{
+						name: "随笔",
+						short_name: "随笔",
+						url: "/notes/",
+						description: "查看随笔与短文",
+					},
+					{
+						name: "关于",
+						short_name: "关于",
+						url: "/about/",
+						description: "关于纳兰音韵的大图书馆",
+					},
+				],
+				screenshots: [
+					{
+						src: "/screenshots/desktop_main.webp",
+						sizes: "1280x720",
+						type: "image/webp",
+						form_factor: "wide",
+						label: "桌面端首页",
+					},
+					{
+						src: "/screenshots/desktop_post.webp",
+						sizes: "1280x720",
+						type: "image/webp",
+						form_factor: "wide",
+						label: "桌面端文章阅读",
+					},
+					{
+						src: "/screenshots/desktop_note.webp",
+						sizes: "1280x720",
+						type: "image/webp",
+						form_factor: "wide",
+						label: "桌面端随笔",
+					},
+					{
+						src: "/screenshots/desktop_presenting.webp",
+						sizes: "1280x720",
+						type: "image/webp",
+						form_factor: "wide",
+						label: "桌面端 Presenting NOW",
+					},
+					{
+						src: "/screenshots/mobile_main.webp",
+						sizes: "541x1214",
+						type: "image/webp",
+						form_factor: "narrow",
+						label: "移动端首页",
+					},
+					{
+						src: "/screenshots/mobile_post.webp",
+						sizes: "541x1214",
+						type: "image/webp",
+						form_factor: "narrow",
+						label: "移动端文章阅读",
+					},
+					{
+						src: "/screenshots/mobile_note.webp",
+						sizes: "541x1214",
+						type: "image/webp",
+						form_factor: "narrow",
+						label: "移动端随笔",
+					},
+					{
+						src: "/screenshots/mobile_presenting.webp",
+						sizes: "541x1214",
+						type: "image/webp",
+						form_factor: "narrow",
+						label: "移动端 Presenting NOW",
 					},
 				],
 			},
@@ -219,9 +312,6 @@ export default defineConfig({
 			},
 		}),
 		pagefind(),
-		indexnow({
-			key: "d9ff093cdc1e407c8efa2b0a28a38fad",
-		}),
 	],
 
 	markdown: {
