@@ -14,7 +14,7 @@
 	"rewrites": [
 		{
 			"source": "/stats/script.js",
-			"destination": "https://cloud.umami.is/script.js"
+			"destination": "https://quill.nalanyinyun.work/script.js"
 		}
 	],
 

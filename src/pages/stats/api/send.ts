@@ -2,7 +2,21 @@ import type { APIRoute } from "astro";
 
 export const prerender = false;
 
-const UMAMI_SEND_URL = "https://api-gateway.umami.is/api/send";
+const UMAMI_SEND_URL = "https://quill.nalanyinyun.work/api/send";
+
+function getClientIp(headers: Headers): string | null {
+	const direct = headers.get("x-real-ip")?.trim();
+	if (direct) return direct;
+
+	const vercelForwarded = headers
+		.get("x-vercel-forwarded-for")
+		?.split(",")[0]
+		?.trim();
+	if (vercelForwarded) return vercelForwarded;
+
+	const forwarded = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+	return forwarded || null;
+}
 
 export const POST: APIRoute = async ({ request }) => {
 	const body = await request.text();
@@ -21,6 +35,10 @@ export const POST: APIRoute = async ({ request }) => {
 		if (value) {
 			headers.set(name, value);
 		}
+	}
+	const clientIp = getClientIp(request.headers);
+	if (clientIp) {
+		headers.set("x-client-ip", clientIp);
 	}
 	if (!headers.has("content-type")) {
 		headers.set("content-type", "application/json");

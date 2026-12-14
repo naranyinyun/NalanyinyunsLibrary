@@ -95,7 +95,7 @@ export const expressiveCodeConfig: ExpressiveCodeConfig = {
 
 export const umamiConfig: UmamiConfig = {
 	enable: true,
-	websiteId: "748ca386-da3d-41ba-8000-05ff56a5acb7",
+	websiteId: "e77a337b-bc6f-4bfd-b0a5-f79e050714e9",
 	scriptSrc: "/stats/script.js",
 	hostUrl: "/stats",
 };
