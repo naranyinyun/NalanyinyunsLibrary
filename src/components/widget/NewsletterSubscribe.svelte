@@ -1,5 +1,6 @@
 <script lang="ts">
 import Icon from "@iconify/svelte";
+import { initBotId } from "botid/client/core";
 import { onMount } from "svelte";
 import { cubicOut } from "svelte/easing";
 import { fade, scale } from "svelte/transition";
@@ -97,6 +98,15 @@ $effect(() => {
 });
 
 onMount(() => {
+	initBotId({
+		protect: [
+			{
+				path: "/api/newsletter/subscribe/",
+				method: "POST",
+			},
+		],
+	});
+
 	const handleToggle = () => {
 		isOpen = !isOpen;
 		if (isOpen && status !== "success") {

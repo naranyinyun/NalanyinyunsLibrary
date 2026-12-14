@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { checkBotId } from "botid/server";
 import { createSubscriber, sendWelcomeEmail } from "../../../lib/newsletter";
 
 export const prerender = false;
@@ -13,6 +14,18 @@ function jsonResponse(body: Record<string, unknown>, status = 200) {
 }
 
 export const POST: APIRoute = async ({ request }) => {
+	const verification = await checkBotId({
+		advancedOptions: {
+			headers: Object.fromEntries(request.headers.entries()),
+		},
+	});
+	if (verification.isBot) {
+		return jsonResponse(
+			{ ok: false, error: "Access denied. Automated traffic detected." },
+			403,
+		);
+	}
+
 	let payload: { email?: unknown; website?: unknown };
 	try {
 		payload = (await request.json()) as { email?: unknown; website?: unknown };
