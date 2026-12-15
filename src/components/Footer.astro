@@ -2,78 +2,87 @@
 import I18nKey from "@i18n/i18nKey";
 import { getLocaleFromPath, i18n } from "@i18n/translation";
 import { Icon } from "astro-icon/components";
-import { profileConfig } from "../config";
+import { profileConfig, siteConfig } from "../config";
 import { url } from "../utils/url-utils";
 
 const currentYear = new Date().getFullYear();
 const locale = getLocaleFromPath(Astro.url.pathname);
 
-const footerPills = [
+const footerLinks = [
 	{
 		label: "RSS",
 		href: url("rss.xml", locale),
-		icon: "material-symbols:rss-feed-rounded",
 		external: true,
-		spanClass: "",
 	},
 	{
 		label: "Sitemap",
 		href: url("sitemap-index.xml"),
-		icon: "material-symbols:map-outline-rounded",
 		external: true,
-		spanClass: "",
+	},
+	{
+		label: i18n(I18nKey.privacyPolicy, locale),
+		href: url("privacy/", locale),
+		external: false,
 	},
 ];
 ---
 
-<footer class="mt-10 mb-12 px-4 flex flex-col items-center gap-5">
-    <!-- Soft gradient divider -->
-    <div class="w-full max-w-2xl h-px bg-gradient-to-r from-transparent via-black/10 dark:via-white/15 to-transparent"></div>
+<footer class="mt-12 mb-12 px-4 md:px-6 flex flex-col items-start gap-5 text-left">
+    <!-- Left-aligned editorial hairline divider with Monet accent dot -->
+    <div class="w-full flex items-center gap-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--primary)] opacity-70 shrink-0"></span>
+        <div class="flex-1 h-px bg-gradient-to-r from-black/15 dark:from-white/15 via-black/5 dark:via-white/5 to-transparent"></div>
+    </div>
 
-    <!-- Mini pill links -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 w-full max-w-xs sm:max-w-lg">
+    <!-- Editorial colophon & independent publication statement -->
+    <div class="flex flex-col items-start gap-1">
+        <span class="font-serif text-sm tracking-wide text-black/80 dark:text-white/80">
+            {siteConfig.title}
+        </span>
+        <span class="text-[10.5px] uppercase tracking-[0.16em] text-black/45 dark:text-white/45">
+            An Independent Publication
+        </span>
+    </div>
+
+    <!-- Primary newsletter CTA & quiet utility links -->
+    <div class="flex flex-wrap items-center justify-start gap-x-4 gap-y-2.5 text-xs">
         <button
             type="button"
             onclick="window.dispatchEvent(new CustomEvent('toggle-newsletter'))"
-            class="col-span-2 sm:col-span-1 group inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer
-            text-black/65 dark:text-white/65
-            bg-black/[0.035] dark:bg-white/[0.06]
+            class="group inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium whitespace-nowrap cursor-pointer
+            text-[var(--btn-content)] bg-[var(--btn-regular-bg)]
             border border-black/[0.06] dark:border-white/[0.08]
-            hover:bg-[var(--btn-plain-bg-hover)] hover:text-[var(--primary)] hover:border-[var(--primary)]/20
-            hover:scale-[1.03] active:scale-95
+            hover:bg-[var(--btn-regular-bg-hover)] active:bg-[var(--btn-regular-bg-active)]
+            hover:scale-[1.02] active:scale-95
             transition-all duration-200 ease-[cubic-bezier(0.22,1.25,0.36,1)]"
         >
-            <Icon name="material-symbols:mail-outline-rounded" class="text-[0.95rem] shrink-0 opacity-75 group-hover:opacity-100 transition-opacity" />
+            <Icon name="material-symbols:mail-outline-rounded" class="text-[0.95rem] shrink-0 opacity-85 group-hover:opacity-100 transition-opacity" />
             <span>{i18n(I18nKey.emailSubscription, locale)}</span>
         </button>
-        {footerPills.map((item) => (
-            <a
-                href={item.href}
-                target={item.external ? "_blank" : null}
-                rel={item.external ? "noopener noreferrer" : null}
-                class:list={[
-                    item.spanClass,
-                    `group inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap
-                    text-black/65 dark:text-white/65
-                    bg-black/[0.035] dark:bg-white/[0.06]
-                    border border-black/[0.06] dark:border-white/[0.08]
-                    hover:bg-[var(--btn-plain-bg-hover)] hover:text-[var(--primary)] hover:border-[var(--primary)]/20
-                    hover:scale-[1.03] active:scale-95
-                    transition-all duration-200 ease-[cubic-bezier(0.22,1.25,0.36,1)]`,
-                ]}
-            >
-                <Icon name={item.icon} class="text-[0.95rem] shrink-0 opacity-75 group-hover:opacity-100 transition-opacity" />
-                <span>{item.label}</span>
-            </a>
-        ))}
+
+        <nav aria-label="Footer navigation" class="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-black/55 dark:text-white/55">
+            {footerLinks.map((item, idx) => (
+                <>
+                    {idx > 0 && <span class="text-black/20 dark:text-white/20 select-none" aria-hidden="true">·</span>}
+                    <a
+                        href={item.href}
+                        target={item.external ? "_blank" : null}
+                        rel={item.external ? "noopener noreferrer" : null}
+                        class="hover:text-[var(--primary)] transition-colors duration-200 whitespace-nowrap"
+                    >
+                        {item.label}
+                    </a>
+                </>
+            ))}
+        </nav>
     </div>
 
     <!-- Copyright & tech stack -->
-    <div class="flex flex-col items-center gap-1 text-center text-xs text-50 leading-relaxed">
+    <div class="flex flex-col items-start gap-0.5 text-[11.5px] text-black/45 dark:text-white/45 leading-relaxed">
         <div>
             &copy; <span id="copyright-year">{currentYear}</span> {profileConfig.name} Gakuen Library Iinkai.
         </div>
-        <div class="text-black/40 dark:text-white/40">
+        <div>
             Powered by
             <a class="hover:text-[var(--primary)] transition-colors" target="_blank" rel="noopener noreferrer" href="https://astro.build">Astro</a>
             &amp;
