@@ -1,14 +1,13 @@
 ---
 import I18nKey from "@i18n/i18nKey";
 import { getLocaleFromPath, i18n } from "@i18n/translation";
-import { Icon } from "astro-icon/components";
 import { profileConfig, siteConfig } from "../config";
 import { url } from "../utils/url-utils";
 
 const currentYear = new Date().getFullYear();
 const locale = getLocaleFromPath(Astro.url.pathname);
 
-const footerLinks = [
+const indexLinks = [
 	{
 		label: "RSS",
 		href: url("rss.xml", locale),
@@ -24,73 +23,82 @@ const footerLinks = [
 		href: url("privacy/", locale),
 		external: false,
 	},
+	{
+		label: i18n(I18nKey.about, locale),
+		href: url("about/", locale),
+		external: false,
+	},
 ];
+
+const metaLinkClass = "hover:text-[var(--primary)] transition-colors";
 ---
 
-<footer class="mt-12 mb-12 px-4 md:px-6 flex flex-col items-start gap-5 text-left">
-    <!-- Left-aligned editorial hairline divider with Monet accent dot -->
-    <div class="w-full flex items-center gap-3">
-        <span class="w-1.5 h-1.5 rounded-full bg-[var(--primary)] opacity-70 shrink-0"></span>
-        <div class="flex-1 h-px bg-gradient-to-r from-black/15 dark:from-white/15 via-black/5 dark:via-white/5 to-transparent"></div>
-    </div>
+<footer class="mt-10 mb-12 px-5 sm:px-4 text-left">
+    <div class="h-px w-full bg-black/[0.08] dark:bg-white/[0.1]"></div>
 
-    <!-- Editorial colophon & independent publication statement -->
-    <div class="flex flex-col items-start gap-1">
-        <span class="font-serif text-sm tracking-wide text-black/80 dark:text-white/80">
-            {siteConfig.title}
-        </span>
-        <span class="text-[10.5px] uppercase tracking-[0.16em] text-black/45 dark:text-white/45">
-            An Independent Publication
-        </span>
-    </div>
+    <!-- Asymmetric editorial split (consistent across mobile & desktop) -->
+    <div class="py-7 grid grid-cols-[1fr_auto] gap-6 sm:gap-12">
+        <!-- Left: Publication identity & newsletter CTA -->
+        <div class="min-w-0 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-1.5">
+                <span class="font-serif text-base sm:text-xl leading-tight tracking-tight text-black/85 dark:text-white/85">
+                    {siteConfig.title}
+                </span>
+                <span class="text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] text-black/45 dark:text-white/45">
+                    An Independent Publication
+                </span>
+            </div>
 
-    <!-- Primary newsletter CTA & quiet utility links -->
-    <div class="flex flex-wrap items-center justify-start gap-x-4 gap-y-2.5 text-xs">
-        <button
-            type="button"
-            onclick="window.dispatchEvent(new CustomEvent('toggle-newsletter'))"
-            class="group inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium whitespace-nowrap cursor-pointer
-            text-[var(--btn-content)] bg-[var(--btn-regular-bg)]
-            border border-black/[0.06] dark:border-white/[0.08]
-            hover:bg-[var(--btn-regular-bg-hover)] active:bg-[var(--btn-regular-bg-active)]
-            hover:scale-[1.02] active:scale-95
-            transition-all duration-200 ease-[cubic-bezier(0.22,1.25,0.36,1)]"
-        >
-            <Icon name="material-symbols:mail-outline-rounded" class="text-[0.95rem] shrink-0 opacity-85 group-hover:opacity-100 transition-opacity" />
-            <span>{i18n(I18nKey.emailSubscription, locale)}</span>
-        </button>
+            <div>
+                <button
+                    type="button"
+                    onclick="window.dispatchEvent(new CustomEvent('toggle-newsletter'))"
+                    class="text-xs sm:text-[13px] font-medium text-[var(--primary)] hover:underline underline-offset-4 cursor-pointer transition-colors"
+                >
+                    {i18n(I18nKey.emailSubscription, locale)}
+                </button>
+            </div>
+        </div>
 
-        <nav aria-label="Footer navigation" class="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-black/55 dark:text-white/55">
-            {footerLinks.map((item, idx) => (
-                <>
-                    {idx > 0 && <span class="text-black/20 dark:text-white/20 select-none" aria-hidden="true">·</span>}
+        <!-- Right: Editorial index column -->
+        <div class="flex flex-col gap-2 sm:gap-2.5 sm:min-w-[8.5rem]">
+            <span class="text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.18em] sm:tracking-[0.2em] text-black/40 dark:text-white/40">
+                Index
+            </span>
+            <nav aria-label="Footer navigation" class="flex flex-col gap-1.5 text-xs sm:text-[13px]">
+                {indexLinks.map((item) => (
                     <a
                         href={item.href}
                         target={item.external ? "_blank" : null}
                         rel={item.external ? "noopener noreferrer" : null}
-                        class="hover:text-[var(--primary)] transition-colors duration-200 whitespace-nowrap"
+                        class="text-black/60 dark:text-white/60 hover:text-[var(--primary)] hover:underline underline-offset-4 transition-colors whitespace-nowrap"
                     >
                         {item.label}
                     </a>
-                </>
-            ))}
-        </nav>
+                ))}
+            </nav>
+        </div>
     </div>
 
-    <!-- Copyright & tech stack -->
-    <div class="flex flex-col items-start gap-0.5 text-[11.5px] text-black/45 dark:text-white/45 leading-relaxed">
+    <!-- Bottom hairline & colophon -->
+    <div class="pt-4 border-t border-black/[0.08] dark:border-white/[0.1] flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between text-[11px] sm:text-[11.5px] leading-relaxed text-black/40 dark:text-white/40">
         <div>
             &copy; <span id="copyright-year">{currentYear}</span> {profileConfig.name} Gakuen Library Iinkai.
         </div>
-        <div>
-            Powered by
-            <a class="hover:text-[var(--primary)] transition-colors" target="_blank" rel="noopener noreferrer" href="https://astro.build">Astro</a>
-            &amp;
-            <a class="hover:text-[var(--primary)] transition-colors" target="_blank" rel="noopener noreferrer" href="https://github.com/saicaca/fuwari">Fuwari</a>
-            · Hosted on
-            <a class="hover:text-[var(--primary)] transition-colors" target="_blank" rel="noopener noreferrer" href="https://vercel.com/">Vercel</a>
-            &amp;
-            <a class="hover:text-[var(--primary)] transition-colors" target="_blank" rel="noopener noreferrer" href="https://cloudflare.com/">Cloudflare</a>
+        <div class="flex flex-wrap gap-x-1.5">
+            <span class="whitespace-nowrap">
+                Powered by
+                <a class={metaLinkClass} target="_blank" rel="noopener noreferrer" href="https://astro.build">Astro</a>
+                &amp;
+                <a class={metaLinkClass} target="_blank" rel="noopener noreferrer" href="https://github.com/saicaca/fuwari">Fuwari</a>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span class="whitespace-nowrap">
+                Hosted on
+                <a class={metaLinkClass} target="_blank" rel="noopener noreferrer" href="https://vercel.com/">Vercel</a>
+                &amp;
+                <a class={metaLinkClass} target="_blank" rel="noopener noreferrer" href="https://cloudflare.com/">Cloudflare</a>
+            </span>
         </div>
     </div>
 </footer>
