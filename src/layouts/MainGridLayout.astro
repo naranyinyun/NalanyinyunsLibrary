@@ -19,6 +19,13 @@ import {
 } from "../constants/constants";
 import Layout from "./Layout.astro";
 
+interface ArticleMeta {
+	publishedTime?: string;
+	modifiedTime?: string;
+	author?: string;
+	tags?: string[];
+}
+
 interface Props {
 	title?: string;
 	banner?: string;
@@ -27,6 +34,9 @@ interface Props {
 	setOGTypeArticle?: boolean;
 	headings?: MarkdownHeading[];
 	availableLocales?: SiteLocale[];
+	ogImage?: string;
+	ogImageBasePath?: string;
+	articleMeta?: ArticleMeta;
 }
 
 const {
@@ -37,6 +47,9 @@ const {
 	setOGTypeArticle,
 	headings = [],
 	availableLocales,
+	ogImage,
+	ogImageBasePath,
+	articleMeta,
 } = Astro.props;
 const hasBannerCredit =
 	siteConfig.banner.enable && siteConfig.banner.credit.enable;
@@ -57,7 +70,17 @@ const mainPanelTop = siteConfig.banner.enable
 	: "5.5rem";
 ---
 
-<Layout title={title} banner={banner} description={description} lang={lang} setOGTypeArticle={setOGTypeArticle} availableLocales={availableLocales}>
+<Layout
+	title={title}
+	banner={banner}
+	description={description}
+	lang={lang}
+	setOGTypeArticle={setOGTypeArticle}
+	availableLocales={availableLocales}
+	ogImage={ogImage}
+	ogImageBasePath={ogImageBasePath}
+	articleMeta={articleMeta}
+>
 
 <!-- Navbar -->
 <slot slot="head" name="head"></slot>

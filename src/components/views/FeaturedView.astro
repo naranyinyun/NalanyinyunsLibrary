@@ -5,6 +5,7 @@ import I18nKey from "@i18n/i18nKey";
 import { DEFAULT_LOCALE, i18n, type SiteLocale } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { getSortedPosts } from "@utils/content-utils";
+import { siteConfig } from "@/config";
 
 interface Props {
 	locale?: SiteLocale;
@@ -14,9 +15,10 @@ const { locale = DEFAULT_LOCALE } = Astro.props;
 const featuredPosts = (await getSortedPosts(locale)).filter(
 	(post) => post.data.featured,
 );
+const featuredDescription = `${siteConfig.title} — ${i18n(I18nKey.featured, locale)} (${featuredPosts.length})`;
 ---
 
-<MainGridLayout title={i18n(I18nKey.featured, locale)}>
+<MainGridLayout title={i18n(I18nKey.featured, locale)} description={featuredDescription}>
 	<FeaturedFilter active count={featuredPosts.length} />
 	{featuredPosts.length > 0 ? (
 		<PostPage entries={featuredPosts} />

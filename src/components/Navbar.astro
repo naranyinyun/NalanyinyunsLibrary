@@ -60,7 +60,7 @@ const languageOptions = SUPPORTED_LOCALES.map((loc) => {
                 <span class="truncate max-w-[11.5rem] sm:max-w-none">{siteConfig.title}</span>
             </div>
         </a>
-        <div id="nav-links-container" class="hidden md:flex items-center gap-1 relative">
+        <nav id="nav-links-container" aria-label="Main navigation" class="hidden md:flex items-center gap-1 relative">
             <div id="nav-hover-pill" aria-hidden="true"
                  class="absolute top-0 left-0 h-10 rounded-full bg-[var(--btn-plain-bg-hover)] pointer-events-none opacity-0 -z-10 transform-gpu transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1.25,0.36,1)]">
             </div>
@@ -101,7 +101,7 @@ const languageOptions = SUPPORTED_LOCALES.map((loc) => {
                     </div>
                 </div>
             )}
-        </div>
+        </nav>
         <div class="flex items-center gap-0.5 shrink-0">
             <!--<SearchPanel client:load>-->
             <Search client:only="svelte"></Search>

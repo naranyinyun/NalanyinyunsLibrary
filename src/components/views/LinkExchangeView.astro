@@ -38,7 +38,7 @@ const items = friendsItems;
                                 <div class="font-bold transition text-lg text-neutral-900 dark:text-neutral-100 mb-1">{item.siteTitle}</div>
                                 <div class="text-50 text-sm font-medium">{item.siteDesc}</div>
                             </div>
-                            <a href={item.siteUrl} target="_blank" rel="noopener noreferrer"
+                            <a href={item.siteUrl} target="_blank" rel="noopener noreferrer" aria-label={item.siteTitle}
                                class="flex btn-regular w-[3.25rem] rounded-lg bg-[var(--enter-btn-bg)] hover:bg-[var(--enter-btn-bg-hover)] active:bg-[var(--enter-btn-bg-active)] active:scale-95">
                                 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                                      aria-hidden="true" role="img"
