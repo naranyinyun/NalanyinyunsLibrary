@@ -216,6 +216,13 @@ export default defineConfig({
 					async (entries) => ({
 						manifest: entries.filter((entry) => {
 							const entryPath = decodeURI(entry.url).replace(/^\//, "");
+							if (
+								/(?:shippori-mincho|newsreader|serif-shippori-mincho|serif-newsreader)/i.test(
+									entryPath,
+								)
+							) {
+								return false;
+							}
 							return (
 								!/^(?:(?:en|ja)\/)?posts\//.test(entryPath) ||
 								latestPostCachePaths.has(entryPath)
@@ -223,6 +230,23 @@ export default defineConfig({
 						}),
 						warnings: [],
 					}),
+				],
+				runtimeCaching: [
+					{
+						urlPattern:
+							/\/_astro\/.*(?:shippori-mincho|newsreader|serif-shippori-mincho|serif-newsreader).*\.(?:woff2?|css)$/i,
+						handler: "CacheFirst",
+						options: {
+							cacheName: "serif-fonts-cache",
+							expiration: {
+								maxEntries: 150,
+								maxAgeSeconds: 60 * 60 * 24 * 365,
+							},
+							cacheableResponse: {
+								statuses: [0, 200],
+							},
+						},
+					},
 				],
 				maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
 				cleanupOutdatedCaches: true,

@@ -1,8 +1,8 @@
 {
-	"id": "notification-v3",
+	"id": "notification-v4",
 	"enabled": true,
-	"title": "<重要>隐私政策重大变更",
-	"message": "本站的访客统计服务商从 Vercel 切换为 Umami。 网站之前收集的数据已经删除，但由于 Vercel 政策可能不会立刻生效。",
+	"title": "隐私政策重大变更",
+	"message": "本站的访客统计服务商从 Umami 调整为本站自建",
 	"buttons": [
 		{
 			"text": "阅读隐私政策",

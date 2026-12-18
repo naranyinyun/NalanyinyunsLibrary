@@ -22,6 +22,8 @@ import {
 } from "@utils/url-utils";
 import { Icon } from "astro-icon/components";
 import { licenseConfig, profileConfig, siteConfig } from "src/config";
+import serifNewsreaderUrl from "../../styles/fonts/serif-newsreader.css?url";
+import serifShipporiUrl from "../../styles/fonts/serif-shippori-mincho.css?url";
 
 interface Props {
 	entry: CollectionEntry<"posts">;
@@ -39,9 +41,6 @@ const isSerif = entry.data.serif === true;
 const lowerLang = articleLang.toLowerCase();
 const isJapanese = lowerLang.startsWith("ja");
 const isEnglish = lowerLang.startsWith("en");
-const googleFontsUrl = isJapanese
-	? "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Shippori+Mincho:wght@400;500;600;700&display=swap"
-	: "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap";
 const flyFlowerSongCss = "https://fontsapi.zeoseven.com/11/main/result.css";
 
 const siteOrigin = Astro.site ?? Astro.url.origin;
@@ -135,9 +134,10 @@ const breadcrumbJsonLd = {
     <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)}></script>
     {isSerif && (
         <Fragment slot="head">
-            <link rel="preconnect" href="https://fonts.googleapis.com" />
-            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-            <link rel="stylesheet" href={googleFontsUrl} />
+            <link rel="stylesheet" href={serifNewsreaderUrl} />
+            {isJapanese && (
+                <link rel="stylesheet" href={serifShipporiUrl} />
+            )}
             {!isJapanese && !isEnglish && (
                 <link rel="stylesheet" href={flyFlowerSongCss} />
             )}
