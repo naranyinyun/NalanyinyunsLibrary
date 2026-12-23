@@ -1,5 +1,5 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import { type CollectionEntry, render } from "astro:content";
 import path from "node:path";
 import ImageWrapper from "@components/misc/ImageWrapper.astro";
 import License from "@components/misc/License.astro";
@@ -26,13 +26,13 @@ import serifNewsreaderUrl from "../../styles/fonts/serif-newsreader.css?url";
 import serifShipporiUrl from "../../styles/fonts/serif-shippori-mincho.css?url";
 
 interface Props {
-	entry: CollectionEntry<"posts">;
+	entry: CollectionEntry<"posts"> & { slug: string };
 	locale?: SiteLocale;
 	availableLocales?: SiteLocale[];
 }
 
 const { entry, locale = DEFAULT_LOCALE, availableLocales } = Astro.props;
-const { Content, headings, remarkPluginFrontmatter } = await entry.render();
+const { Content, headings, remarkPluginFrontmatter } = await render(entry);
 
 const articleLang = entry.data.lang
 	? entry.data.lang.replace("_", "-")

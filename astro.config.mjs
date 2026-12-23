@@ -85,6 +85,7 @@ export default defineConfig({
 
 	integrations: [
 		AstroPWA({
+			outDir: "dist/client",
 			// Astro renders pages after Vite's HTML transform, so Layout.astro owns registration.
 			injectRegister: false,
 			registerType: "prompt",
@@ -392,6 +393,20 @@ export default defineConfig({
 	},
 
 	vite: {
+		plugins: [
+			{
+				name: "bundle-material-color-utilities",
+				configEnvironment(name) {
+					if (name === "prerender" || name === "ssr") {
+						return {
+							resolve: {
+								noExternal: ["@material/material-color-utilities"],
+							},
+						};
+					}
+				},
+			},
+		],
 		ssr: {
 			noExternal: ["@material/material-color-utilities"],
 		},
