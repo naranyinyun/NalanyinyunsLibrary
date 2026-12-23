@@ -54,6 +54,16 @@ const languageOptions = SUPPORTED_LOCALES.map((loc) => {
     <div class:list={[
         className,
         "navbar-glass relative max-w-4xl h-14 mx-auto flex items-center justify-between gap-2 px-2.5 md:px-3"]}>
+        <div class="christmas-navbar-snow christmas-navbar-snow--left" aria-hidden="true">
+            <svg viewBox="0 0 96 14" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block">
+                <path d="M2 8 C12 2, 24 2, 34 7 C46 13, 60 3, 74 7 C82 9, 89 6, 94 9 C90 12, 82 13, 72 11 C58 8, 46 14, 32 10 C20 7, 10 12, 2 8 Z" fill="currentColor" />
+            </svg>
+        </div>
+        <div class="christmas-navbar-snow christmas-navbar-snow--right" aria-hidden="true">
+            <svg viewBox="0 0 72 14" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block">
+                <path d="M2 9 C14 3, 28 11, 42 6 C52 2, 62 5, 70 8 C64 12, 52 12, 42 10 C28 8, 16 14, 2 9 Z" fill="currentColor" />
+            </svg>
+        </div>
         <a href={url('/', locale)} class="group btn-plain scale-animation rounded-full h-10 px-3 md:px-3.5 font-bold active:scale-95 min-w-0">
             <div class="flex flex-row text-[var(--primary)] items-center text-sm md:text-base min-w-0">
                 <Icon name="material-symbols:home-outline-rounded" class="text-[1.45rem] md:text-[1.6rem] shrink-0 mr-1.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1.25,0.36,1)] group-hover:scale-110 group-hover:-rotate-6" />
@@ -287,3 +297,41 @@ window.loadPagefind = function loadPagefind() {
     return pagefindPromise;
 };
 </script>}
+
+<style is:global>
+	.christmas-navbar-snow {
+		display: none;
+		pointer-events: none;
+	}
+
+	html[data-season="christmas"] .christmas-navbar-snow {
+		display: block;
+		position: absolute;
+		top: -5px;
+		z-index: 5;
+		height: 12px;
+		color: rgba(255, 255, 255, 0.94);
+		filter: drop-shadow(0 2px 4px rgba(148, 179, 214, 0.3));
+	}
+
+	html.dark[data-season="christmas"] .christmas-navbar-snow {
+		color: rgba(240, 246, 255, 0.88);
+		filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+	}
+
+	html[data-season="christmas"] .christmas-navbar-snow--left {
+		left: 1.5rem;
+		width: 5.2rem;
+	}
+
+	html[data-season="christmas"] .christmas-navbar-snow--right {
+		right: 1.75rem;
+		width: 3.8rem;
+	}
+
+	@media (max-width: 639px) {
+		html[data-season="christmas"] .christmas-navbar-snow--right {
+			display: none;
+		}
+	}
+</style>

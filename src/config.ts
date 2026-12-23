@@ -3,6 +3,7 @@ import type {
 	LicenseConfig,
 	NavBarConfig,
 	ProfileConfig,
+	SeasonalThemeConfig,
 	SiteConfig,
 	UmamiConfig,
 } from "./types/config";
@@ -98,4 +99,13 @@ export const umamiConfig: UmamiConfig = {
 	websiteId: "e77a337b-bc6f-4bfd-b0a5-f79e050714e9",
 	scriptSrc: "/stats/script.js",
 	hostUrl: "/stats",
+};
+
+export const seasonalThemeConfig: SeasonalThemeConfig = {
+	christmas: {
+		mode: "auto", // 'auto' | 'on' | 'off'
+		start: "12-20",
+		end: "12-26",
+		snowfall: true,
+	},
 };

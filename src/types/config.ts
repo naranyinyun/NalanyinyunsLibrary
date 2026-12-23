@@ -130,3 +130,17 @@ export type UmamiConfig = {
 	hostUrl?: string;
 	domains?: string;
 };
+
+export type SeasonalThemeMode = "auto" | "on" | "off";
+
+export type SeasonalThemeConfig = {
+	christmas: {
+		mode: SeasonalThemeMode;
+		/** Start date in MM-DD format (inclusive) when mode is "auto". */
+		start: string;
+		/** End date in MM-DD format (inclusive) when mode is "auto". */
+		end: string;
+		/** Enable gentle falling snow overlay. */
+		snowfall: boolean;
+	};
+};

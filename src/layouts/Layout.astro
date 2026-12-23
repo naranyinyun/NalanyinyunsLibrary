@@ -7,6 +7,7 @@ import { getImage } from "astro:assets";
 import path from "node:path";
 import ConfigCarrier from "@components/ConfigCarrier.astro";
 import UmamiAnalytics from "@components/misc/UmamiAnalytics.astro";
+import Snowfall from "@components/widget/Snowfall.astro";
 import I18nKey from "@i18n/i18nKey";
 import {
 	DEFAULT_LOCALE,
@@ -17,7 +18,7 @@ import {
 	SUPPORTED_LOCALES,
 } from "@i18n/translation";
 import type { ImageMetadata } from "astro";
-import { profileConfig, siteConfig } from "@/config";
+import { profileConfig, seasonalThemeConfig, siteConfig } from "@/config";
 import {
 	AUTO_MODE,
 	BANNER_HEIGHT,
@@ -94,6 +95,7 @@ const themeColorLight = monetTheme?.themeColorLight ?? "#ffffff";
 const themeColorDark = monetTheme?.themeColorDark ?? "#161618";
 
 const enableBanner = siteConfig.banner.enable;
+const christmasSeasonConfig = seasonalThemeConfig.christmas;
 
 const localizedSubtitle = i18n(I18nKey.siteSubtitle, currentLocale);
 let pageTitle: string;
@@ -245,7 +247,7 @@ const bannerOffset =
 		))}
 
 		<!-- Set the theme before the page is rendered to avoid a flash -->
-		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, BANNER_HEIGHT_EXTEND, PAGE_WIDTH, configHue, themeColorFixed, monetEnabled, themeColorLight, themeColorDark}}>
+		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, BANNER_HEIGHT_EXTEND, PAGE_WIDTH, configHue, themeColorFixed, monetEnabled, themeColorLight, themeColorDark, christmasSeasonConfig}}>
 			// Load the theme from local storage
 			const theme = localStorage.getItem('theme') || DEFAULT_THEME;
 			switch (theme) {
@@ -278,6 +280,33 @@ const bannerOffset =
 			let offset = Math.floor(window.innerHeight * (BANNER_HEIGHT_EXTEND / 100));
 			offset = offset - offset % 4;
 			document.documentElement.style.setProperty('--banner-height-extend', `${offset}px`);
+
+			// Seasonal theme activation (zero-flash, evaluates in visitor local time)
+			const resolveChristmasActive = (cfg) => {
+				if (!cfg || cfg.mode === 'off') return false;
+				if (cfg.mode === 'on') return true;
+				const now = new Date();
+				const current = (now.getMonth() + 1) * 100 + now.getDate();
+				const parseMmDd = (val) => {
+					const parts = String(val || '').split('-');
+					if (parts.length !== 2) return null;
+					const m = Number.parseInt(parts[0], 10);
+					const d = Number.parseInt(parts[1], 10);
+					if (Number.isNaN(m) || Number.isNaN(d)) return null;
+					return m * 100 + d;
+				};
+				const start = parseMmDd(cfg.start);
+				const end = parseMmDd(cfg.end);
+				if (start === null || end === null) return false;
+				return start <= end
+					? current >= start && current <= end
+					: current >= start || current <= end;
+			};
+			if (resolveChristmasActive(christmasSeasonConfig)) {
+				document.documentElement.dataset.season = 'christmas';
+			} else {
+				delete document.documentElement.dataset.season;
+			}
 		</script>
 		<style define:vars={{
 			configHue,
@@ -330,6 +359,7 @@ const bannerOffset =
 
 		<!-- increase the page height during page transition to prevent the scrolling animation from jumping -->
 		<div id="page-height-extend" class="hidden h-[300vh]"></div>
+		<Snowfall />
 	</body>
 </html>
 

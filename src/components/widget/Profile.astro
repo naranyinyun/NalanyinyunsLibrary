@@ -8,16 +8,41 @@ import ImageWrapper from "../misc/ImageWrapper.astro";
 const config = profileConfig;
 const locale = getLocaleFromPath(Astro.url.pathname);
 ---
-<div class="card-base p-3.5 border border-black/[0.05] dark:border-white/[0.06]">
-    <a aria-label="Go to About Page" href={url('/about/', locale)}
-       class="group block relative mx-auto mt-0.5 lg:mx-0 lg:mt-0 mb-3.5
-       max-w-[12rem] lg:max-w-none overflow-hidden rounded-xl ring-1 ring-black/[0.06] dark:ring-white/[0.08] active:scale-[0.98] transition-transform duration-200">
-        <div class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-        <div class="absolute bottom-2.5 right-2.5 z-20 pointer-events-none flex items-center justify-center w-8 h-8 rounded-full bg-white/85 dark:bg-black/65 backdrop-blur-md text-neutral-800 dark:text-white shadow-sm opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
-            <Icon name="fa6-regular:address-card" class="text-[0.95rem]"></Icon>
+<div class="card-base relative p-3.5 border border-black/[0.05] dark:border-white/[0.06]">
+    <div class="christmas-card-snow" aria-hidden="true">
+        <svg viewBox="0 0 280 18" preserveAspectRatio="none" class="w-full h-3.5 block">
+            <path d="M0 10 C22 14, 42 4, 68 8 C96 12, 118 16, 146 9 C174 2, 198 15, 224 10 C248 5, 266 13, 280 8 L280 0 L0 0 Z" fill="currentColor" />
+        </svg>
+    </div>
+    <div class="relative mx-auto mt-0.5 lg:mx-0 lg:mt-0 mb-3.5 max-w-[12rem] lg:max-w-none">
+        <div class="christmas-santa-hat" aria-hidden="true">
+            <svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <defs>
+                    <linearGradient id="santa-hat-red" x1="12" y1="6" x2="48" y2="42" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#f04b4b" />
+                        <stop offset="55%" stop-color="#dc2626" />
+                        <stop offset="100%" stop-color="#b91c1c" />
+                    </linearGradient>
+                    <linearGradient id="santa-hat-trim" x1="8" y1="36" x2="54" y2="48" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="100%" stop-color="#e5eef8" />
+                    </linearGradient>
+                </defs>
+                <path d="M10 39 C13 19, 28 7, 47 10 C42 18, 49 23, 55 21 C50 28, 48 34, 48 40 Z" fill="url(#santa-hat-red)" />
+                <path d="M20 26 C24 17, 32 12, 41 12" stroke="#fca5a5" stroke-width="2.5" stroke-linecap="round" opacity="0.45" />
+                <rect x="6" y="36" width="46" height="12" rx="6" fill="url(#santa-hat-trim)" />
+                <circle cx="55" cy="20" r="6.5" fill="url(#santa-hat-trim)" />
+            </svg>
         </div>
-        <ImageWrapper src={config.avatar || ""} alt="Profile Image of the Author" class="mx-auto lg:w-full h-full lg:mt-0 transition-transform duration-500 ease-out group-hover:scale-[1.03]"></ImageWrapper>
-    </a>
+        <a aria-label="Go to About Page" href={url('/about/', locale)}
+           class="group block relative overflow-hidden rounded-xl ring-1 ring-black/[0.06] dark:ring-white/[0.08] active:scale-[0.98] transition-transform duration-200">
+            <div class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="absolute bottom-2.5 right-2.5 z-20 pointer-events-none flex items-center justify-center w-8 h-8 rounded-full bg-white/85 dark:bg-black/65 backdrop-blur-md text-neutral-800 dark:text-white shadow-sm opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                <Icon name="fa6-regular:address-card" class="text-[0.95rem]"></Icon>
+            </div>
+            <ImageWrapper src={config.avatar || ""} alt="Profile Image of the Author" class="mx-auto lg:w-full h-full lg:mt-0 transition-transform duration-500 ease-out group-hover:scale-[1.03]"></ImageWrapper>
+        </a>
+    </div>
     <div class="px-1.5 pb-1">
         <div class="font-bold text-xl tracking-tight text-center mb-1.5 text-90 transition">{config.name}</div>
         <div class="h-[3px] w-6 bg-[var(--primary)]/80 mx-auto rounded-full mb-2.5 transition"></div>
@@ -37,4 +62,40 @@ const locale = getLocaleFromPath(Astro.url.pathname);
         </div>
     </div>
 </div>
+
+<style is:global>
+	.christmas-santa-hat,
+	.christmas-card-snow {
+		display: none;
+		pointer-events: none;
+	}
+
+	html[data-season="christmas"] .christmas-santa-hat {
+		display: block;
+		position: absolute;
+		top: -1.15rem;
+		right: -0.95rem;
+		z-index: 30;
+		width: 3.6rem;
+		height: 3.2rem;
+		transform: rotate(18deg);
+		filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+	}
+
+	html[data-season="christmas"] .christmas-card-snow {
+		display: block;
+		position: absolute;
+		top: -1px;
+		left: 0.9rem;
+		right: 0.9rem;
+		z-index: 25;
+		color: rgba(255, 255, 255, 0.92);
+		filter: drop-shadow(0 2px 4px rgba(148, 179, 214, 0.28));
+	}
+
+	html.dark[data-season="christmas"] .christmas-card-snow {
+		color: rgba(240, 246, 255, 0.88);
+		filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+	}
+</style>
 
