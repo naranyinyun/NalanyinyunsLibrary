@@ -1,4 +1,9 @@
-import { type CollectionEntry, getCollection, getEntry } from "astro:content";
+import {
+	type CollectionEntry,
+	getCollection,
+	getEntry,
+	render,
+} from "astro:content";
 import I18nKey from "@i18n/i18nKey";
 import { DEFAULT_LOCALE, i18n, type SiteLocale } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils.ts";
@@ -31,11 +36,11 @@ async function getRawSortedPosts(locale: SiteLocale = DEFAULT_LOCALE) {
 
 	const sorted = allBlogPosts
 		.map((post) => {
-			const cleanSlug = stripLocaleFromSlug(post.slug, locale);
+			const cleanSlug = stripLocaleFromSlug(post.id, locale);
 			return {
 				...post,
 				slug: cleanSlug,
-				render: () => post.render(),
+				render: () => render(post),
 			};
 		})
 		.sort((a, b) => {
@@ -70,7 +75,7 @@ export async function getPostAvailableLocalesMap(): Promise<
 	const map = new Map<string, Set<SiteLocale>>();
 	for (const post of allBlogPosts) {
 		const locale = getEntryLocale(post.id, post.data.lang);
-		const cleanSlug = stripLocaleFromSlug(post.slug, locale);
+		const cleanSlug = stripLocaleFromSlug(post.id, locale);
 		let set = map.get(cleanSlug);
 		if (!set) {
 			set = new Set<SiteLocale>();

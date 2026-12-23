@@ -1,5 +1,5 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import { type CollectionEntry, render } from "astro:content";
 import path from "node:path";
 import { Icon } from "astro-icon/components";
 import I18nKey from "../i18n/i18nKey";
@@ -53,7 +53,7 @@ const heroStyle = heroAccentStyle ? `${style} ${heroAccentStyle}` : style;
 
 const coverWidth = "28%";
 
-const { remarkPluginFrontmatter } = await entry.render();
+const { remarkPluginFrontmatter } = await render(entry);
 const excerpt = description || remarkPluginFrontmatter.excerpt;
 const wordLabel = i18n(
 	remarkPluginFrontmatter.words === 1 ? I18nKey.wordCount : I18nKey.wordsCount,
@@ -152,7 +152,7 @@ const minuteLabel = i18n(
 <article
 	class:list={[
 		"group/card card-base relative w-full rounded-[var(--radius-large)] overflow-hidden transition-all duration-300",
-		"border border-transparent md:border-black/[0.05] md:dark:border-white/[0.06]",
+		"border border-black/[0.05] dark:border-white/[0.06]",
 		"md:hover:border-[var(--primary)]/35 md:dark:hover:border-[var(--primary)]/30",
 		"md:hover:shadow-[0_6px_24px_rgba(0,0,0,0.04)] md:dark:hover:shadow-[0_8px_28px_rgba(0,0,0,0.22)]",
 		className,
@@ -249,7 +249,7 @@ const minuteLabel = i18n(
 	</div>
 </article>
 ) : (
-<div class:list={["card-base flex flex-col-reverse md:flex-col w-full rounded-[var(--radius-large)] overflow-hidden relative border border-transparent md:border-black/[0.05] md:dark:border-white/[0.06] md:hover:border-[var(--primary)]/30 transition-all duration-300", className]} style={style}>
+<div class:list={["card-base flex flex-col-reverse md:flex-col w-full rounded-[var(--radius-large)] overflow-hidden relative border border-black/[0.05] dark:border-white/[0.06] md:hover:border-[var(--primary)]/30 transition-all duration-300", className]} style={style}>
     <div class:list={["pl-6 md:pl-9 pr-6 md:pr-2 pt-6 md:pt-7 pb-6 relative w-full md:w-[calc(100%_-_var(--coverWidth)_-_12px)]"]}>
         <a href={url}
            class:list={[
@@ -300,7 +300,6 @@ const minuteLabel = i18n(
     </a>
 </div>
 )}
-<div class="transition border-t-[1px] border-dashed mx-6 border-black/10 dark:border-white/[0.15] last:border-t-0 md:hidden"></div>
 
 <style define:vars={{coverWidth}}>
 	.hero-lead-card {
