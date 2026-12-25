@@ -30,7 +30,7 @@
         "astro-expressive-code": "^0.44.4",
         "astro-icon": "^1.2.0",
         "astro-pagefind": "^1.8.6",
-        "botid": "^1.5.16",
+        "botid": "^1.5.17",
         "hastscript": "^9.0.3",
         "katex": "^0.19.1",
         "markdown-it": "^14.3.4",
@@ -864,7 +864,7 @@
 
     "boolbase": ["boolbase@1.0.0", "", {}, "sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww=="],
 
-    "botid": ["botid@1.5.16", "", { "peerDependencies": { "next": "*", "react": "^18.0.0 || ^19.0.0" }, "optionalPeers": ["next", "react"] }, "sha512-odKwg1tjYvOw19C+rsfzCkKW6wFYGptNWZy/ltOvRCfmZxiTXX8pZZSAm0fQTMDfSWq1U/UqHJPnCe+PxbBhBA=="],
+    "botid": ["botid@1.5.17", "", { "peerDependencies": { "next": "*", "react": "^18.0.0 || ^19.0.0" }, "optionalPeers": ["next", "react"] }, "sha512-XvSYmBfGeXMTAeExtSjypT+K1pE2WPyqaJ8U4XsuXfhGwt9YT0xbbuvWYO8JUkB8VVyKkhNFzxxXpJfIuYlDKA=="],
 
     "brace-expansion": ["brace-expansion@2.0.2", "", { "dependencies": { "balanced-match": "1.0.2" } }, "sha512-Jt0vHyM+jmUBqojB7E1NIYadt0vI0Qxjxd2TErW94wDz+E2LAm5vKMXXwg6ZZBTHPuUlDgQHKXvjGBdfcF1ZDQ=="],
 
