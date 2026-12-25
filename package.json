@@ -10,10 +10,9 @@
 		"preview": "astro preview",
 		"astro": "astro",
 		"type-check": "tsc --noEmit --isolatedDeclarations",
-		"new-post": "node scripts/new-post.js",
+		"new-post": "bun run scripts/new-post.js",
 		"format": "biome format --write ./src",
-		"lint": "biome check --write ./src",
-		"preinstall": ""
+		"lint": "biome check --write ./src"
 	},
 	"dependencies": {
 		"@astrojs/check": "^0.9.12",
