@@ -71,4 +71,12 @@ export const ja: FullTranslation = {
 	[Key.translationNotice]:
 		"この記事は中国語の原文から翻訳されたものであり、一部に AI 翻訳が利用されている場合があります。",
 	[Key.viewOriginalChinese]: "中国語の原文を見る",
+
+	[Key.pwaUpdateRegion]: "サイトの更新",
+	[Key.pwaUpdateAvailable]: "新しいバージョンがあります",
+	[Key.pwaUpdateHint]: "更新して最新のコンテンツを取得",
+	[Key.pwaUpdateRefresh]: "更新",
+	[Key.pwaUpdateUpdating]: "更新中…",
+	[Key.pwaUpdateLater]: "後で更新",
+	[Key.pwaUpdateLaterTitle]: "後で",
 };

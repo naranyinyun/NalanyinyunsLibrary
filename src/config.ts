@@ -24,12 +24,12 @@ export const siteConfig: SiteConfig = {
 	},
 	banner: {
 		enable: true,
-		src: "assets/images/145209167.png", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
+		src: "assets/images/148704215_p0.png", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
 		position: "top", // Equivalent to object-position, only supports 'top', 'center', 'bottom'. 'center' by default
 		credit: {
 			enable: true, // Display the credit text of the banner image
-			text: "姫崎莉波✖️Vino", // Credit text to be displayed
-			url: "https://www.pixiv.net/artworks/145209167.png", // (Optional) URL link to the original artwork or artist's page
+			text: "洞の砂浜", // Credit text to be displayed
+			url: "https://www.pixiv.net/artworks/148704215", // (Optional) URL link to the original artwork or artist's page
 		},
 	},
 	toc: {

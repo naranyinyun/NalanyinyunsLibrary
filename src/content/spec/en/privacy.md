@@ -17,11 +17,11 @@ This data is **necessary for the normal operation and security protection of the
 - Anonymized statistics for country and region
 - Device type, operating system, browser type, and website client performance metrics
 - CDN technical metrics and DNS technical metrics
-- Temporary IP addresses required for network transmission and security protection (processed only by infrastructure providers such as Vercel CDN and Cloudflare during request delivery and abuse prevention; **our self-hosted Umami Analytics neither collects nor stores visitor IP addresses**)
+- Temporary IP addresses required for network transmission and security protection (processed only by infrastructure providers such as Vercel CDN and Cloudflare during request delivery and abuse prevention; **our self-hosted Umami Analytics only uses IP addresses transiently during request processing to generate anonymized session identifiers and determine approximate country/region, and does not store raw IP addresses in the database**, using cookie-free mechanisms such as `x-umami-cache` for deduplication)
 
 ### 2. Cookies and Local Storage
 
-This site does **not** use any cookies for cross-site tracking or advertising. It only uses browser local storage (`localStorage`) and PWA Service Worker caching to save your theme preferences and offline reading resources. This data remains on your local device.
+This site does **not** use any cookies for cross-site tracking or advertising. It only uses browser local storage (`localStorage`) and PWA Service Worker caching to save your theme preferences (`theme` / `hue`), dismissed notice state (`notification-dismissed-*`), and offline reading resources. This data remains on your local device.
 
 ### 3. Email Subscription Service
 
@@ -33,6 +33,13 @@ This site provides both an on-site subscription form and a Tally-based subscript
 - Resend: Email address **voluntarily entered** by the user, email delivery status, subscription status, and unsubscription status
 
 Except for anonymized website analytics data stored in a database hosted by Neon and email subscription information stored in Resend (and Tally), this site does not persistently store any of the data described above.
+
+### 4. Third-Party Embedded Resources and External Content
+
+- **Self-hosted fonts**: Chinese serif fonts on this site are self-hosted via our own Cloudflare R2 storage (`mirrors.nalanyinyun.work`) and do not trigger requests to third-party font CDNs.
+- **GitHub repository cards**: Some posts and the Link Exchange page contain dynamically loaded GitHub repository cards. When viewing those pages, your browser sends requests directly to `api.github.com` (with `referrerPolicy: "no-referrer"`) and loads the repository owner's avatar. GitHub may process your IP address and basic browser information during these requests.
+- **External avatars on Link Exchange**: The Link Exchange page loads avatar images directly from third-party sites, which causes your browser to send requests to those sites or their CDNs.
+- **Link Exchange submissions**: If you voluntarily submit a link exchange request via a GitHub Pull Request, the site name, URL, description, and avatar URL you provide will be publicly visible on GitHub and on this site's Link Exchange page.
 
 ## Legal Basis for Processing
 
@@ -71,6 +78,7 @@ Email subscription is optional, and you may unsubscribe at any time without affe
 - [Neon](https://neon.com/privacy-policy)
 - [Resend](https://resend.com/legal/privacy-policy)
 - [Tally](https://tally.so/help/privacy-policy)
+- [GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)
 
 This site uses third-party providers for infrastructure, data storage, email delivery, security protection, and related services.
 

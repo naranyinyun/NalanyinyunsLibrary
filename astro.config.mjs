@@ -57,7 +57,10 @@ function getLatestPostCachePaths() {
 		const cleanRawSlug = localeMatch ? localeMatch[2] : rawSlug;
 		const slug = cleanRawSlug.split("/").map(githubSlug).join("/");
 		const prefix = localeMatch ? `${localeMatch[1]}/` : "";
-		posts.push({ path: `${prefix}posts/${slug}/index.html`, published: new Date(published) });
+		posts.push({
+			path: `${prefix}posts/${slug}/index.html`,
+			published: new Date(published),
+		});
 	}
 
 	return new Set(
@@ -72,6 +75,11 @@ const latestPostCachePaths = getLatestPostCachePaths();
 
 // https://astro.build/config
 export default defineConfig({
+	experimental: {
+		queuedRendering: {
+			enabled: true,
+		},
+	},
 	site: "https://nalanyinyun.work/",
 	base: "/",
 	trailingSlash: "always",
@@ -213,6 +221,12 @@ export default defineConfig({
 				globPatterns: [
 					"**/*.{css,html,ico,js,json,ttf,txt,webmanifest,woff,woff2,xml}",
 				],
+				globIgnores: [
+					"**/*shippori-mincho*",
+					"**/*newsreader*",
+					"**/*serif-shippori-mincho*",
+					"**/*serif-newsreader*",
+				],
 				manifestTransforms: [
 					async (entries) => ({
 						manifest: entries.filter((entry) => {
@@ -253,6 +267,15 @@ export default defineConfig({
 				cleanupOutdatedCaches: true,
 				skipWaiting: false,
 				clientsClaim: true,
+				navigateFallback: "/offline/index.html",
+				navigateFallbackDenylist: [
+					/^\/api\//,
+					/^\/stats\//,
+					/^\/rss\.xml$/,
+					/^\/sitemap/,
+					/^\/robots\.txt$/,
+					/^\/llms\.txt$/,
+				],
 			},
 		}),
 		tailwind({
@@ -274,10 +297,9 @@ export default defineConfig({
 		}),
 		icon({
 			include: {
-				"preprocess: vitePreprocess(),": ["*"],
-				"fa6-brands": ["*"],
-				"fa6-regular": ["*"],
-				"fa6-solid": ["*"],
+				"fa6-brands": ["bilibili", "creative-commons", "github"],
+				"fa6-regular": ["address-card"],
+				"fa6-solid": ["arrow-up-right-from-square", "pen"],
 			},
 		}),
 		expressiveCode({

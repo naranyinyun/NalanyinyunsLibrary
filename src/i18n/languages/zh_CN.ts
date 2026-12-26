@@ -70,4 +70,12 @@ export const zh_CN: FullTranslation = {
 		"当前页面尚未提供该语言的翻译版本，以下暂时展示中文原文。",
 	[Key.translationNotice]: "本文翻译自中文原文，部分内容可能借助 AI 辅助翻译。",
 	[Key.viewOriginalChinese]: "查看中文原文",
+
+	[Key.pwaUpdateRegion]: "网站更新",
+	[Key.pwaUpdateAvailable]: "发现新版本",
+	[Key.pwaUpdateHint]: "刷新即可获取最新内容",
+	[Key.pwaUpdateRefresh]: "刷新",
+	[Key.pwaUpdateUpdating]: "更新中…",
+	[Key.pwaUpdateLater]: "稍后更新",
+	[Key.pwaUpdateLaterTitle]: "稍后",
 };

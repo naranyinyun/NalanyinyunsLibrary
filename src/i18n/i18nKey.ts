@@ -64,6 +64,14 @@ enum I18nKey {
 	fallbackNotice = "fallbackNotice",
 	translationNotice = "translationNotice",
 	viewOriginalChinese = "viewOriginalChinese",
+
+	pwaUpdateRegion = "pwaUpdateRegion",
+	pwaUpdateAvailable = "pwaUpdateAvailable",
+	pwaUpdateHint = "pwaUpdateHint",
+	pwaUpdateRefresh = "pwaUpdateRefresh",
+	pwaUpdateUpdating = "pwaUpdateUpdating",
+	pwaUpdateLater = "pwaUpdateLater",
+	pwaUpdateLaterTitle = "pwaUpdateLaterTitle",
 }
 
 export default I18nKey;
