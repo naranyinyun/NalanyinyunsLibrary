@@ -8,55 +8,63 @@ import ImageWrapper from "../misc/ImageWrapper.astro";
 const config = profileConfig;
 const locale = getLocaleFromPath(Astro.url.pathname);
 ---
-<div class="card-base relative p-3.5 border border-black/[0.05] dark:border-white/[0.06]">
+<div class="card-base relative p-5 md:px-7 md:py-5 border border-black/[0.05] dark:border-white/[0.06]">
     <div class="christmas-card-snow" aria-hidden="true">
         <svg viewBox="0 0 280 18" preserveAspectRatio="none" class="w-full h-3.5 block">
             <path d="M0 10 C22 14, 42 4, 68 8 C96 12, 118 16, 146 9 C174 2, 198 15, 224 10 C248 5, 266 13, 280 8 L280 0 L0 0 Z" fill="currentColor" />
         </svg>
     </div>
-    <div class="relative mx-auto mt-0.5 lg:mx-0 lg:mt-0 mb-3.5 max-w-[12rem] lg:max-w-none">
-        <div class="christmas-santa-hat" aria-hidden="true">
-            <svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-                <defs>
-                    <linearGradient id="santa-hat-red" x1="12" y1="6" x2="48" y2="42" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#f04b4b" />
-                        <stop offset="55%" stop-color="#dc2626" />
-                        <stop offset="100%" stop-color="#b91c1c" />
-                    </linearGradient>
-                    <linearGradient id="santa-hat-trim" x1="8" y1="36" x2="54" y2="48" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#ffffff" />
-                        <stop offset="100%" stop-color="#e5eef8" />
-                    </linearGradient>
-                </defs>
-                <path d="M10 39 C13 19, 28 7, 47 10 C42 18, 49 23, 55 21 C50 28, 48 34, 48 40 Z" fill="url(#santa-hat-red)" />
-                <path d="M20 26 C24 17, 32 12, 41 12" stroke="#fca5a5" stroke-width="2.5" stroke-linecap="round" opacity="0.45" />
-                <rect x="6" y="36" width="46" height="12" rx="6" fill="url(#santa-hat-trim)" />
-                <circle cx="55" cy="20" r="6.5" fill="url(#santa-hat-trim)" />
-            </svg>
-        </div>
-        <a aria-label="Go to About Page" href={url('/about/', locale)}
-           class="group block relative overflow-hidden rounded-xl ring-1 ring-black/[0.06] dark:ring-white/[0.08] active:scale-[0.98] transition-transform duration-200">
-            <div class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="absolute bottom-2.5 right-2.5 z-20 pointer-events-none flex items-center justify-center w-8 h-8 rounded-full bg-white/85 dark:bg-black/65 backdrop-blur-md text-neutral-800 dark:text-white shadow-sm opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
-                <Icon name="fa6-regular:address-card" class="text-[0.95rem]"></Icon>
+    <div class="flex flex-col sm:flex-row sm:items-center gap-4 md:gap-6">
+        <div class="flex items-center gap-4 md:gap-5 flex-1 min-w-0">
+            <div class="relative shrink-0 w-20 h-20 md:w-20 md:h-20">
+                <div class="christmas-santa-hat" aria-hidden="true">
+                    <svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                        <defs>
+                            <linearGradient id="santa-hat-red" x1="12" y1="6" x2="48" y2="42" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#f04b4b" />
+                                <stop offset="55%" stop-color="#dc2626" />
+                                <stop offset="100%" stop-color="#b91c1c" />
+                            </linearGradient>
+                            <linearGradient id="santa-hat-trim" x1="8" y1="36" x2="54" y2="48" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#ffffff" />
+                                <stop offset="100%" stop-color="#e5eef8" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M10 39 C13 19, 28 7, 47 10 C42 18, 49 23, 55 21 C50 28, 48 34, 48 40 Z" fill="url(#santa-hat-red)" />
+                        <path d="M20 26 C24 17, 32 12, 41 12" stroke="#fca5a5" stroke-width="2.5" stroke-linecap="round" opacity="0.45" />
+                        <rect x="6" y="36" width="46" height="12" rx="6" fill="url(#santa-hat-trim)" />
+                        <circle cx="55" cy="20" r="6.5" fill="url(#santa-hat-trim)" />
+                    </svg>
+                </div>
+                <a aria-label="Go to About Page" href={url('/about/', locale)}
+                   class="group block relative w-full h-full overflow-hidden rounded-2xl ring-1 ring-black/[0.06] dark:ring-white/[0.08] active:scale-[0.98] transition-transform duration-200">
+                    <div class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="absolute bottom-1.5 right-1.5 z-20 pointer-events-none flex items-center justify-center w-7 h-7 rounded-full bg-white/85 dark:bg-black/65 backdrop-blur-md text-neutral-800 dark:text-white shadow-sm opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                        <Icon name="fa6-regular:address-card" class="text-[0.85rem]"></Icon>
+                    </div>
+                    <ImageWrapper src={config.avatar || ""} alt="Profile Image of the Author" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"></ImageWrapper>
+                </a>
             </div>
-            <ImageWrapper src={config.avatar || ""} alt="Profile Image of the Author" class="mx-auto lg:w-full h-full lg:mt-0 transition-transform duration-500 ease-out group-hover:scale-[1.03]"></ImageWrapper>
-        </a>
-    </div>
-    <div class="px-1.5 pb-1">
-        <div class="font-bold text-xl tracking-tight text-center mb-1.5 text-90 transition">{config.name}</div>
-        <div class="h-[3px] w-6 bg-[var(--primary)]/80 mx-auto rounded-full mb-2.5 transition"></div>
-        <div class="text-center text-sm leading-relaxed text-50 mb-3.5 transition">{config.bio}</div>
-        <div class="flex flex-wrap gap-2 justify-center pt-3 border-t border-black/[0.06] dark:border-white/[0.07]">
+            <div class="flex-1 min-w-0 text-left">
+                <div class="text-[10px] font-medium uppercase tracking-[0.18em] text-black/40 dark:text-white/40 mb-0.5">
+                    Editor
+                </div>
+                <a href={url('/about/', locale)} class="inline-block font-bold text-lg md:text-xl tracking-tight text-90 hover:text-[var(--primary)] transition mb-0.5">
+                    {config.name}
+                </a>
+                <div class="text-sm leading-relaxed text-50 transition">{config.bio}</div>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-2 justify-start sm:justify-end shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-black/[0.06] dark:border-white/[0.07] w-full sm:w-auto">
             {config.links.length > 1 && config.links.map(item =>
                     <a rel="me" aria-label={item.name} href={item.url} target="_blank"
                        class="flex items-center justify-center h-9 w-9 rounded-full border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.04] text-75 hover:border-[var(--primary)]/40 hover:bg-[var(--primary)]/10 hover:text-[var(--primary)] active:scale-90 transition-all duration-200">
-                        <Icon name={item.icon} class="text-[1.2rem]"></Icon>
+                        <Icon name={item.icon} class="text-[1.15rem]"></Icon>
                     </a>
             )}
             {config.links.length == 1 && <a rel="me" aria-label={config.links[0].name} href={config.links[0].url} target="_blank"
                                             class="flex items-center justify-center h-9 gap-2 px-4 rounded-full border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.04] text-75 hover:border-[var(--primary)]/40 hover:bg-[var(--primary)]/10 hover:text-[var(--primary)] font-semibold text-sm active:scale-95 transition-all duration-200">
-                <Icon name={config.links[0].icon} class="text-[1.2rem]"></Icon>
+                <Icon name={config.links[0].icon} class="text-[1.15rem]"></Icon>
                 {config.links[0].name}
             </a>}
         </div>
@@ -73,11 +81,11 @@ const locale = getLocaleFromPath(Astro.url.pathname);
 	html[data-season="christmas"] .christmas-santa-hat {
 		display: block;
 		position: absolute;
-		top: -1.15rem;
-		right: -0.95rem;
+		top: -0.9rem;
+		right: -0.75rem;
 		z-index: 30;
-		width: 3.6rem;
-		height: 3.2rem;
+		width: 2.8rem;
+		height: 2.45rem;
 		transform: rotate(18deg);
 		filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
 	}

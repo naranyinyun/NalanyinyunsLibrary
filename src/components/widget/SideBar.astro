@@ -1,9 +1,5 @@
 ---
-import I18nKey from "@i18n/i18nKey";
-import { getLocaleFromPath, i18n } from "@i18n/translation";
 import type { MarkdownHeading } from "astro";
-import { Icon } from "astro-icon/components";
-import { url } from "../../utils/url-utils";
 import Categories from "./Categories.astro";
 import Profile from "./Profile.astro";
 import Tag from "./Tags.astro";
@@ -14,20 +10,11 @@ interface Props {
 }
 
 const className = Astro.props.class;
-const locale = getLocaleFromPath(Astro.url.pathname);
 ---
-<div id="sidebar" class:list={[className, "w-full"]}>
-    <div class="flex flex-col w-full gap-4 mb-4">
-        <Profile></Profile>
-    </div>
-    <div id="sidebar-sticky" class="transition-all duration-700 flex flex-col w-full gap-4 sticky top-4">
-        <Categories class="onload-animation" style="animation-delay: 150ms"></Categories>
-        <Tag class="onload-animation" style="animation-delay: 200ms"></Tag>
-        <div class="card-base p-2.5 border border-black/[0.05] dark:border-white/[0.06] onload-animation" style="animation-delay: 250ms">
-            <a href={url('/privacy/', locale)} class="btn-plain rounded-xl w-full h-10 gap-2 text-sm font-medium active:scale-[0.98] flex items-center justify-center">
-                <Icon name="material-symbols:shield-outline" class="text-[1.15rem]"></Icon>
-                {i18n(I18nKey.privacyPolicy, locale)}
-            </a>
-        </div>
+<div id="sidebar" class:list={[className, "w-full flex flex-col gap-4"]}>
+    <Profile></Profile>
+    <div id="sidebar-sticky" class="grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-4 items-stretch">
+        <Categories class="onload-animation h-full" style="animation-delay: 150ms"></Categories>
+        <Tag class="onload-animation h-full" style="animation-delay: 200ms"></Tag>
     </div>
 </div>

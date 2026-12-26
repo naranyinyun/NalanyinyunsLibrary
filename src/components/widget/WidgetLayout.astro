@@ -15,10 +15,8 @@ const { id, name, isCollapsed, collapsedHeight, style } = Astro.props;
 const className = Astro.props.class;
 const locale = getLocaleFromPath(Astro.url.pathname);
 ---
-<widget-layout data-id={id} data-is-collapsed={String(isCollapsed)} class={"pb-4 card-base border border-black/[0.05] dark:border-white/[0.06] " + className} style={style}>
-    <div class="font-bold transition text-lg text-neutral-900 dark:text-neutral-100 relative ml-8 mt-4 mb-2
-        before:w-1 before:h-4 before:rounded-md before:bg-[var(--primary)]
-        before:absolute before:left-[-16px] before:top-[5.5px]">{name}</div>
+<widget-layout data-id={id} data-is-collapsed={String(isCollapsed)} class={"flex flex-col pb-4 card-base border border-black/[0.05] dark:border-white/[0.06] " + className} style={style}>
+    <div class="mx-5 mt-4 mb-3 pb-2.5 border-b border-black/[0.06] dark:border-white/[0.07] text-[10.5px] font-medium uppercase tracking-[0.18em] text-black/45 dark:text-white/45 transition">{name}</div>
     <div id={id} class:list={["collapse-wrapper px-4 overflow-hidden", {"collapsed": isCollapsed}]}>
         <slot></slot>
     </div>
