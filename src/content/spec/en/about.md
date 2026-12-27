@@ -10,6 +10,18 @@ _**Please do not tease the library committee member while they are reading.**_
 
 ---
 
+## \~ For English Readers Only \~
+
+All the content on this website is created by humans. I know many people dislike anything to do with AI, but hear me out. As I am not a native English speaker, I sometimes use AI translation tools to share my work.
+
+But don't worry — I can still write in English, so I always edit any work that has been translated by AI. Anything edited by AI will be clearly marked.
+
+I hope that AI will help me share my work globally rather than becoming a reason for people to hate it.
+
+But some of the website's code are made and changed by AI. You can find the source code on GitHub. If you have any questions then just ask me, I'm human, not a machine.
+
+Tools always serve to human.
+
 ## Site Verification (PGP)
 
 To verify ownership of this site or confirm that statements published here have not been tampered with, you can verify them using the public information below:
