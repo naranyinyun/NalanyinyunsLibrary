@@ -4,23 +4,53 @@ import { getLocaleFromPath } from "@i18n/translation";
 import { getPostUrlBySlug } from "@utils/url-utils";
 import PostCard from "./PostCard.astro";
 
-const { entries = Astro.props.page?.data ?? [] } = Astro.props;
+const { entries = Astro.props.page?.data ?? [] } = Astro.props as {
+	entries?: CollectionEntry<"posts">[];
+	page?: { data: CollectionEntry<"posts">[]; currentPage: number };
+};
 const locale = getLocaleFromPath(Astro.url.pathname);
 const isFirstPage = !Astro.props.page || Astro.props.page.currentPage === 1;
 
 let delay = 0;
 const interval = 50;
 
-function getCardSpanClass(index: number): string {
-	const isLead = isFirstPage && index === 0;
-	if (isLead) return "md:col-span-12";
-	const pos = isFirstPage ? index - 1 : index;
-	const isOrphan = pos % 2 === 0 && index === entries.length - 1;
-	if (isOrphan) return "md:col-span-12";
-	const row = Math.floor(pos / 2);
-	const isFirstInRow = pos % 2 === 0;
-	const isWide = row % 2 === 0 ? isFirstInRow : !isFirstInRow;
-	return isWide ? "md:col-span-7" : "md:col-span-5";
+function getTitleWeight(title: string): number {
+	let weight = 0;
+	for (const ch of title) {
+		weight += ch.charCodeAt(0) > 127 ? 1 : 0.55;
+	}
+	return weight;
+}
+
+const spanClasses: string[] = new Array(entries.length).fill("md:col-span-12");
+const startIdx = isFirstPage && entries.length > 0 ? 1 : 0;
+
+for (let i = startIdx; i < entries.length; i += 2) {
+	const hasPair = i + 1 < entries.length;
+	if (!hasPair) {
+		spanClasses[i] = "md:col-span-12";
+		continue;
+	}
+
+	const row = Math.floor((i - startIdx) / 2);
+	let firstIsWide = row % 2 === 0;
+
+	const firstWeight = getTitleWeight(entries[i].data.title);
+	const secondWeight = getTitleWeight(entries[i + 1].data.title);
+
+	// Flip the alternating rhythm when the narrower card carries a noticeably longer title.
+	if (firstIsWide && secondWeight >= 18 && secondWeight > firstWeight * 1.35) {
+		firstIsWide = false;
+	} else if (
+		!firstIsWide &&
+		firstWeight >= 18 &&
+		firstWeight > secondWeight * 1.35
+	) {
+		firstIsWide = true;
+	}
+
+	spanClasses[i] = firstIsWide ? "md:col-span-7" : "md:col-span-5";
+	spanClasses[i + 1] = firstIsWide ? "md:col-span-5" : "md:col-span-7";
 }
 ---
 <div class="transition grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 mb-4 items-stretch">
@@ -40,7 +70,7 @@ function getCardSpanClass(index: number): string {
                 featured={entry.data.featured}
                 serif={entry.data.serif}
                 isLead={isFirstPage && index === 0}
-                class:list={["onload-animation", getCardSpanClass(index)]}
+                class:list={["onload-animation", spanClasses[index]]}
                 style={`animation-delay: calc(var(--content-delay) + ${delay++ * interval}ms);`}
         ></PostCard>
     ))}

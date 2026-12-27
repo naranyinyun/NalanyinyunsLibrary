@@ -8,7 +8,6 @@ import { getHeroAccentStyle, type HeroAccent } from "../utils/accent-gradient";
 import { formatDateToYYYYMMDD } from "../utils/date-utils";
 import { getCategoryUrl, getDir, getTagUrl } from "../utils/url-utils";
 import ImageWrapper from "./misc/ImageWrapper.astro";
-import PostMetadata from "./PostMeta.astro";
 
 interface Props {
 	class?: string;
@@ -33,7 +32,6 @@ const {
 	title,
 	url,
 	published,
-	updated,
 	tags,
 	category,
 	image,
@@ -50,8 +48,6 @@ const locale = getLocaleFromPath(Astro.url.pathname);
 const hasCover = image !== undefined && image !== null && image !== "";
 const heroAccentStyle = isLead && !hasCover ? getHeroAccentStyle(accent) : "";
 const heroStyle = heroAccentStyle ? `${style} ${heroAccentStyle}` : style;
-
-const coverWidth = "28%";
 
 const { remarkPluginFrontmatter } = await render(entry);
 const excerpt = description || remarkPluginFrontmatter.excerpt;
@@ -74,6 +70,8 @@ const minuteLabel = i18n(
 	]}
 	style={heroStyle}
 >
+	{/* Subtle printed paper grain overlay */}
+	<div aria-hidden="true" class="hero-grain pointer-events-none absolute inset-0 opacity-[0.18]"></div>
 	{/* Top bar: echoing Presenting NOW's editorial header */}
 	<div class="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/20 pb-4 text-xs">
 		<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
@@ -163,7 +161,7 @@ const minuteLabel = i18n(
 	{featured && (
 		<div
 			aria-hidden="true"
-			class="hidden md:block absolute left-0 top-0 bottom-0 w-[3px] bg-[var(--primary)]/35 group-hover/card:bg-[var(--primary)]/75 transition-all duration-300"
+			class="hidden md:block absolute left-0 top-5 bottom-5 w-[2px] rounded-r-full bg-[var(--primary)]/30 group-hover/card:bg-[var(--primary)]/75 transition-all duration-300"
 		></div>
 	)}
 
@@ -182,8 +180,8 @@ const minuteLabel = i18n(
 				{category || i18n(I18nKey.uncategorized, locale)}
 			</a>
 			{featured && (
-				<span class="inline-flex items-center gap-1 ml-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[var(--primary)]/10 text-[var(--primary)]">
-					<Icon name="material-symbols:bookmark-rounded" class="text-[0.8rem]" />
+				<span class="featured-pill inline-flex items-center gap-1 ml-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold tracking-wide">
+					<Icon name="material-symbols:bookmark-rounded" class="text-[0.78rem]" />
 					{i18n(I18nKey.featured, locale)}
 				</span>
 			)}
@@ -248,69 +246,257 @@ const minuteLabel = i18n(
 		</div>
 	</div>
 </article>
+) : isLead ? (
+<article
+	class:list={[
+		"group/card card-base relative w-full flex flex-col-reverse md:grid md:grid-cols-[1.15fr_0.85fr] overflow-hidden transition-all duration-300",
+		"md:hover:border-[var(--primary)]/35 md:dark:hover:border-[var(--primary)]/30",
+		"md:hover:shadow-[0_6px_24px_rgba(0,0,0,0.04)] md:dark:hover:shadow-[0_8px_28px_rgba(0,0,0,0.22)]",
+		className,
+	]}
+	style={style}
+>
+	<div class="relative flex flex-col flex-1 min-w-0 px-6 md:px-9 py-6 md:py-8">
+		{/* Eyebrow row: LATEST · date · category · featured */}
+		<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-50 mb-3.5">
+			<span class="font-bold uppercase tracking-[0.2em] text-[var(--primary)]">
+				Latest
+			</span>
+			<span aria-hidden="true" class="text-black/20 dark:text-white/20">·</span>
+			<time datetime={published.toISOString()} class="tabular-nums font-medium">
+				{formatDateToYYYYMMDD(published)}
+			</time>
+			<span aria-hidden="true" class="text-black/20 dark:text-white/20">·</span>
+			<a
+				href={getCategoryUrl(category, locale)}
+				aria-label={`View all posts in the ${category} category`}
+				class="font-medium hover:text-[var(--primary)] transition-colors whitespace-nowrap"
+			>
+				{category || i18n(I18nKey.uncategorized, locale)}
+			</a>
+			{featured && (
+				<span class="featured-pill inline-flex items-center gap-1 ml-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold tracking-wide">
+					<Icon name="material-symbols:bookmark-rounded" class="text-[0.78rem]" />
+					{i18n(I18nKey.featured, locale)}
+				</span>
+			)}
+		</div>
+
+		{/* Title */}
+		<a
+			href={url}
+			class:list={[
+				"block w-fit font-bold text-90 tracking-tight transition-colors duration-200",
+				"hover:text-[var(--primary)] active:text-[var(--title-active)]",
+				"text-[1.65rem] md:text-[2.15rem] leading-[1.25] mb-3.5",
+				{ "literary-title tracking-[0.02em]": serif },
+			]}
+		>
+			{title}
+		</a>
+
+		{/* Excerpt */}
+		{excerpt && (
+			<p class="m-0 text-[0.95rem] md:text-[1rem] leading-relaxed text-75 line-clamp-3 mb-6">
+				{excerpt}
+			</p>
+		)}
+
+		{/* Footer bar */}
+		<div class="mt-auto flex items-center justify-between gap-4 border-t border-black/[0.06] dark:border-white/[0.07] pt-4 text-xs text-black/40 dark:text-white/40">
+			<div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
+				<span class="tabular-nums whitespace-nowrap">
+					{remarkPluginFrontmatter.words} {wordLabel}
+				</span>
+				<span aria-hidden="true" class="text-black/20 dark:text-white/20">·</span>
+				<span class="tabular-nums whitespace-nowrap">
+					{remarkPluginFrontmatter.minutes} {minuteLabel}
+				</span>
+				{tags && tags.length > 0 && (
+					<div class="hidden md:flex items-center gap-2 ml-1.5 min-w-0">
+						<span aria-hidden="true" class="text-black/15 dark:text-white/15">|</span>
+						{tags.slice(0, 3).map((tag) => (
+							<a
+								href={getTagUrl(tag, locale)}
+								aria-label={`View all posts with the ${tag.trim()} tag`}
+								class="hover:text-[var(--primary)] transition-colors whitespace-nowrap"
+							>
+								#{tag.trim()}
+							</a>
+						))}
+					</div>
+				)}
+			</div>
+
+			<a
+				href={url}
+				aria-label={title}
+				class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/[0.04] dark:bg-white/[0.06] text-black/60 dark:text-white/60 group-hover/card:text-white dark:group-hover/card:text-black/80 group-hover/card:bg-[var(--primary)] transition-all duration-200"
+			>
+				<Icon
+					name="material-symbols:arrow-outward-rounded"
+					class="text-lg transition-transform duration-200 group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5"
+				/>
+			</a>
+		</div>
+	</div>
+
+	{/* Right cover image */}
+	<a
+		href={url}
+		aria-label={title}
+		class="relative block aspect-[16/10] md:aspect-auto md:h-full overflow-hidden border-b md:border-b-0 md:border-l border-black/[0.05] dark:border-white/[0.06]"
+	>
+		<div
+			aria-hidden="true"
+			class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-300"
+		></div>
+		<ImageWrapper
+			src={image}
+			basePath={path.join("content/posts/", getDir(entry.id))}
+			alt="Cover Image of the Post"
+			class="w-full h-full [&_img]:transition-transform [&_img]:duration-500 [&_img]:ease-out group-hover/card:[&_img]:scale-[1.03]"
+		/>
+	</a>
+</article>
 ) : (
-<div class:list={["card-base flex w-full h-full rounded-[var(--radius-large)] overflow-hidden relative border border-black/[0.05] dark:border-white/[0.06] md:hover:border-[var(--primary)]/30 transition-all duration-300", isLead ? "flex-col-reverse md:flex-col" : "flex-col-reverse", className]} style={style}>
-    <div class:list={["pl-6 md:pl-8 pr-6 pt-5 md:pt-6 pb-5 relative w-full flex flex-col flex-1", isLead ? "md:w-[calc(100%_-_var(--coverWidth)_-_12px)] md:pr-2" : ""]}>
-        <a href={url}
-           class:list={[
-               "transition group w-full block font-bold mb-3 text-90 hover:text-[var(--primary)] dark:hover:text-[var(--primary)] active:text-[var(--title-active)] dark:active:text-[var(--title-active)] before:w-1 before:h-5 before:rounded-md before:bg-[var(--primary)] before:absolute before:top-[28px] before:left-[18px] before:hidden md:before:block",
-               isLead ? "text-2xl md:text-3xl" : "text-xl md:text-[1.35rem] leading-[1.4]",
-               { "literary-title": serif },
-           ]}>
-            {title}
-            <Icon class="inline text-[2rem] text-[var(--primary)] md:hidden translate-y-0.5 absolute" name="material-symbols:chevron-right-rounded" ></Icon>
-            <Icon class="text-[var(--primary)] text-[2rem] transition hidden md:inline absolute translate-y-0.5 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0" name="material-symbols:chevron-right-rounded"></Icon>
-        </a>
+<article
+	class:list={[
+		"group/card card-base relative w-full h-full flex flex-col overflow-hidden transition-all duration-300",
+		"md:hover:border-[var(--primary)]/35 md:dark:hover:border-[var(--primary)]/30",
+		"md:hover:shadow-[0_6px_24px_rgba(0,0,0,0.04)] md:dark:hover:shadow-[0_8px_28px_rgba(0,0,0,0.22)]",
+		className,
+	]}
+	style={style}
+>
+	{/* Subtle accent rail for featured posts */}
+	{featured && (
+		<div
+			aria-hidden="true"
+			class="hidden md:block absolute left-0 top-5 bottom-5 z-20 w-[2px] rounded-r-full bg-[var(--primary)]/30 group-hover/card:bg-[var(--primary)]/75 transition-all duration-300"
+		></div>
+	)}
 
-        <!-- metadata -->
-        <PostMetadata published={published} updated={updated} tags={tags} category={category} hideTagsForMobile={true} hideUpdateDate={true} class="mb-3"></PostMetadata>
+	{/* Top cover image */}
+	<a
+		href={url}
+		aria-label={title}
+		class="relative block aspect-[16/9] w-full shrink-0 overflow-hidden border-b border-black/[0.05] dark:border-white/[0.06]"
+	>
+		<div
+			aria-hidden="true"
+			class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-300"
+		></div>
+		<ImageWrapper
+			src={image}
+			basePath={path.join("content/posts/", getDir(entry.id))}
+			alt="Cover Image of the Post"
+			class="w-full h-full [&_img]:transition-transform [&_img]:duration-500 [&_img]:ease-out group-hover/card:[&_img]:scale-[1.03]"
+		/>
+	</a>
 
-        <!-- description -->
-        <div class:list={["transition text-75 mb-4 pr-2 leading-relaxed text-[0.94rem]", isLead ? "line-clamp-2 md:line-clamp-2" : "line-clamp-2"]}>
-            { excerpt }
-        </div>
+	{/* Content body */}
+	<div class="flex flex-col flex-1 px-6 md:px-7 py-5 md:py-6">
+		{/* Eyebrow row: date · category · featured badge */}
+		<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-50 mb-2.5">
+			<time datetime={published.toISOString()} class="tabular-nums font-medium">
+				{formatDateToYYYYMMDD(published)}
+			</time>
+			<span aria-hidden="true" class="text-black/20 dark:text-white/20">·</span>
+			<a
+				href={getCategoryUrl(category, locale)}
+				aria-label={`View all posts in the ${category} category`}
+				class="font-medium hover:text-[var(--primary)] transition-colors whitespace-nowrap"
+			>
+				{category || i18n(I18nKey.uncategorized, locale)}
+			</a>
+			{featured && (
+				<span class="featured-pill inline-flex items-center gap-1 ml-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold tracking-wide">
+					<Icon name="material-symbols:bookmark-rounded" class="text-[0.78rem]" />
+					{i18n(I18nKey.featured, locale)}
+				</span>
+			)}
+		</div>
 
-        <!-- word count and read time  -->
-        <div class="mt-auto text-xs text-black/40 dark:text-white/40 flex gap-3 transition">
-            <div>
-                {remarkPluginFrontmatter.words} {" " + wordLabel}
-            </div>
-            <div>·</div>
-            <div>
-                {remarkPluginFrontmatter.minutes} {" " + minuteLabel}
-            </div>
-        </div>
+		{/* Title */}
+		<a
+			href={url}
+			class:list={[
+				"block w-fit font-bold text-90 tracking-tight transition-colors duration-200",
+				"hover:text-[var(--primary)] active:text-[var(--title-active)]",
+				"text-[1.35rem] md:text-[1.5rem] leading-[1.4] mb-2.5",
+				{ "literary-title tracking-[0.015em]": serif },
+			]}
+		>
+			{title}
+		</a>
 
-    </div>
+		{/* Excerpt */}
+		{excerpt && (
+			<p class="text-75 leading-relaxed pr-2 md:pr-4 m-0 text-[0.94rem] line-clamp-2 mb-4">
+				{excerpt}
+			</p>
+		)}
 
-    <a href={url} aria-label={title}
-       class:list={["group",
-           "mx-4 mt-4 -mb-1 rounded-xl overflow-hidden active:scale-95 relative",
-           isLead
-               ? "max-h-[20vh] md:max-h-none md:mb-0 md:mx-0 md:mt-0 md:w-[var(--coverWidth)] md:absolute md:top-3 md:bottom-3 md:right-3"
-               : "aspect-[16/9]"
-       ]} >
-        <div class="absolute pointer-events-none z-10 w-full h-full group-hover:bg-black/30 group-active:bg-black/50 transition"></div>
-        <div class="absolute pointer-events-none z-20 w-full h-full flex items-center justify-center ">
-            <Icon name="material-symbols:chevron-right-rounded"
-                  class="transition opacity-0 group-hover:opacity-100 scale-50 group-hover:scale-100 text-white text-5xl">
-            </Icon>
-        </div>
-        <ImageWrapper src={image} basePath={path.join("content/posts/", getDir(entry.id))} alt="Cover Image of the Post"
-                  class="w-full h-full">
-        </ImageWrapper>
-    </a>
-</div>
+		{/* Footer bar */}
+		<div class="mt-auto flex items-center justify-between gap-4 text-xs text-black/40 dark:text-white/40">
+			<div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
+				<span class="tabular-nums whitespace-nowrap">
+					{remarkPluginFrontmatter.words} {wordLabel}
+				</span>
+				<span aria-hidden="true" class="text-black/20 dark:text-white/20">·</span>
+				<span class="tabular-nums whitespace-nowrap">
+					{remarkPluginFrontmatter.minutes} {minuteLabel}
+				</span>
+				{tags && tags.length > 0 && (
+					<div class="hidden md:flex items-center gap-2 ml-1.5 min-w-0">
+						<span aria-hidden="true" class="text-black/15 dark:text-white/15">|</span>
+						{tags.slice(0, 3).map((tag) => (
+							<a
+								href={getTagUrl(tag, locale)}
+								aria-label={`View all posts with the ${tag.trim()} tag`}
+								class="hover:text-[var(--primary)] transition-colors whitespace-nowrap"
+							>
+								#{tag.trim()}
+							</a>
+						))}
+					</div>
+				)}
+			</div>
+
+			<a
+				href={url}
+				aria-label={title}
+				class="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-full text-black/35 dark:text-white/35 group-hover/card:text-[var(--primary)] group-hover/card:bg-[var(--primary)]/10 transition-all duration-200"
+			>
+				<Icon
+					name="material-symbols:arrow-forward-rounded"
+					class="text-lg transition-transform duration-200 group-hover/card:translate-x-0.5"
+				/>
+			</a>
+		</div>
+	</div>
+</article>
 )}
 
-<style define:vars={{coverWidth}}>
+<style>
 	.hero-lead-card {
 		background:
 			radial-gradient(ellipse at 14% 12%, var(--hero-a, oklch(0.68 0.13 var(--hue) / 0.94)) 0%, transparent 58%),
 			radial-gradient(ellipse at 86% 14%, var(--hero-b, oklch(0.62 0.12 calc(var(--hue) + 12) / 0.88)) 0%, transparent 56%),
 			radial-gradient(ellipse at 52% 96%, rgba(255, 255, 255, 0.12) 0%, transparent 55%),
 			linear-gradient(132deg, var(--hero-c, oklch(0.48 0.08 calc(var(--hue) - 8))), var(--hero-d, oklch(0.40 0.07 calc(var(--hue) + 6))) 92%);
-		box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
-		text-shadow: 0 1px 10px rgba(0, 0, 0, 0.12);
+		box-shadow: 0 14px 36px -10px color-mix(in srgb, var(--hero-c, oklch(0.48 0.08 var(--hue))) 42%, transparent);
+		text-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+	}
+	.hero-grain {
+		background-image: radial-gradient(rgba(255, 255, 255, 0.24) 0.75px, transparent 0.75px);
+		background-size: 14px 14px;
+		mask-image: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.75), transparent 82%);
+	}
+	.featured-pill {
+		color: var(--primary);
+		background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+		border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
 	}
 </style>

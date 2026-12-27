@@ -64,10 +64,10 @@ const languageOptions = SUPPORTED_LOCALES.map((loc) => {
                 <path d="M2 9 C14 3, 28 11, 42 6 C52 2, 62 5, 70 8 C64 12, 52 12, 42 10 C28 8, 16 14, 2 9 Z" fill="currentColor" />
             </svg>
         </div>
-        <a href={url('/', locale)} class="group btn-plain scale-animation rounded-full h-10 px-3 md:px-3.5 font-bold active:scale-95 min-w-0">
-            <div class="flex flex-row text-[var(--primary)] items-center text-sm md:text-base min-w-0">
-                <Icon name="material-symbols:home-outline-rounded" class="text-[1.45rem] md:text-[1.6rem] shrink-0 mr-1.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1.25,0.36,1)] group-hover:scale-110 group-hover:-rotate-6" />
-                <span class="truncate max-w-[11.5rem] sm:max-w-none">{siteConfig.title}</span>
+        <a href={url('/', locale)} aria-label={siteConfig.title} class="group btn-plain scale-animation rounded-full h-10 px-3 md:px-3.5 font-bold active:scale-95 min-w-0">
+            <div class="flex flex-row text-[var(--primary)] items-center text-sm md:text-[1.02rem] min-w-0">
+                <Icon name="material-symbols:auto-stories-outline-rounded" class="navbar-brand-icon text-[1.35rem] md:text-[1.45rem] shrink-0 mr-2 transition-[transform,margin] duration-300 ease-[cubic-bezier(0.22,1.25,0.36,1)] group-hover:scale-110 group-hover:-rotate-6" />
+                <span class="navbar-brand-title font-serif font-bold tracking-tight truncate max-w-[11.5rem] sm:max-w-none">{siteConfig.title}</span>
             </div>
         </a>
         <nav id="nav-links-container" aria-label="Main navigation" class="hidden md:flex items-center gap-1 relative">
@@ -299,6 +299,21 @@ window.loadPagefind = function loadPagefind() {
 </script>}
 
 <style is:global>
+	.navbar-brand-title {
+		transition: opacity 220ms ease, max-width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	body.lg\:is-home .navbar-brand-title {
+		max-width: 0;
+		opacity: 0;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	body.lg\:is-home .navbar-brand-icon {
+		margin-right: 0;
+	}
+
 	.christmas-navbar-snow {
 		display: none;
 		pointer-events: none;

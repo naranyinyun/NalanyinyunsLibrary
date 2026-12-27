@@ -6,7 +6,8 @@ import Navbar from "@components/Navbar.astro";
 import NewsletterSubscribe from "@components/widget/NewsletterSubscribe.svelte";
 import Notification from "@components/widget/Notification.astro";
 import SideBar from "@components/widget/SideBar.astro";
-import { getLocaleFromPath, type SiteLocale } from "@i18n/translation";
+import I18nKey from "@i18n/i18nKey";
+import { getLocaleFromPath, i18n, type SiteLocale } from "@i18n/translation";
 import type { ImageMetadata, MarkdownHeading } from "astro";
 import { Icon } from "astro-icon/components";
 import ImageWrapper from "../components/misc/ImageWrapper.astro";
@@ -54,6 +55,8 @@ const {
 const hasBannerCredit =
 	siteConfig.banner.enable && siteConfig.banner.credit.enable;
 const hasBannerLink = !!siteConfig.banner.credit.url;
+const layoutLocale = getLocaleFromPath(Astro.url.pathname);
+const siteSubtitle = i18n(I18nKey.siteSubtitle, layoutLocale);
 
 const images = import.meta.glob<ImageMetadata>("../assets/**/*", {
 	import: "default",
@@ -92,16 +95,11 @@ const mainPanelTop = siteConfig.banner.enable
 </div>
 
 <!-- Banner -->
-{siteConfig.banner.enable && <div id="banner-wrapper" class={`absolute z-10 w-full transition duration-700 overflow-hidden`} style={`top: -${BANNER_HEIGHT_EXTEND}vh`}>
+{siteConfig.banner.enable && <div id="banner-wrapper" class={`banner-eased-mask absolute z-10 w-full transition duration-700 overflow-hidden`} style={`top: -${BANNER_HEIGHT_EXTEND}vh`}>
     <ImageWrapper id="banner" alt="Banner image of the blog" class:list={["object-cover h-full transition duration-700"]}
                   src={siteConfig.banner.src} position={siteConfig.banner.position} loading="eager" fetchpriority="high" widths={bannerWidths} sizes="100vw"
     >
     </ImageWrapper>
-    <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-x-0 bottom-0 h-[22%] min-h-[5rem] max-h-[11rem] transition-colors duration-700"
-        style="background: linear-gradient(to bottom, transparent 0%, var(--page-bg) 100%);"
-    ></div>
 </div>}
 
 <!-- Main content -->
@@ -110,6 +108,20 @@ const mainPanelTop = siteConfig.banner.enable
     <div class="relative max-w-[var(--page-width)] mx-auto pointer-events-auto">
         <div id="main-grid" class="transition duration-700 w-full left-0 right-0 flex flex-col mx-auto gap-4 px-0 md:px-4"
         >
+            <!-- Homepage Editorial Masthead -->
+            {siteConfig.banner.enable && (
+                <div class="home-masthead absolute left-5 right-32 sm:left-6 sm:right-40 md:left-7 bottom-[calc(100%+1.15rem)] lg:bottom-[calc(100%+2.25rem)] z-20 text-white select-none">
+                    <div class="home-masthead-title font-medium leading-[1.12] tracking-[-0.015em] text-[clamp(1.5rem,3.6vw,3.1rem)] text-white/95">
+                        {siteConfig.title}
+                    </div>
+                    {siteSubtitle && siteSubtitle !== siteConfig.title && (
+                        <p class="m-0 mt-1.5 lg:mt-2 text-xs sm:text-sm font-normal tracking-[0.14em] text-white/75 truncate">
+                            {siteSubtitle}
+                        </p>
+                    )}
+                </div>
+            )}
+
             <!-- Banner image credit -->
             {hasBannerCredit && <a href={siteConfig.banner.credit.url} id="banner-credit" target="_blank" rel="noopener" aria-label="Visit image source"
                                    class:list={["group onload-animation absolute right-4 -top-[3.1rem] inline-flex h-8 items-center gap-1.5 rounded-full px-3",
@@ -147,6 +159,45 @@ const mainPanelTop = siteConfig.banner.enable
         <NewsletterSubscribe client:idle locale={getLocaleFromPath(Astro.url.pathname)} />
     </div>
 </div>
+
+<style is:global>
+	.banner-eased-mask {
+		-webkit-mask-image: linear-gradient(
+			to bottom,
+			#000 0%,
+			#000 58%,
+			rgba(0, 0, 0, 0.72) 70%,
+			rgba(0, 0, 0, 0.38) 82%,
+			rgba(0, 0, 0, 0.12) 92%,
+			transparent 100%
+		);
+		mask-image: linear-gradient(
+			to bottom,
+			#000 0%,
+			#000 58%,
+			rgba(0, 0, 0, 0.72) 70%,
+			rgba(0, 0, 0, 0.38) 82%,
+			rgba(0, 0, 0, 0.12) 92%,
+			transparent 100%
+		);
+	}
+	.home-masthead {
+		opacity: 0;
+		pointer-events: none;
+		font-family: "Newsreader Variable", "Newsreader", "Songti SC", "STSong", Georgia, serif;
+		text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45), 0 1px 4px rgba(0, 0, 0, 0.30);
+		transform: translateY(6px);
+		transition: opacity 400ms cubic-bezier(0.05, 0.7, 0.1, 1), transform 400ms cubic-bezier(0.22, 1.25, 0.36, 1);
+	}
+	.home-masthead-title {
+		font-family: "Newsreader Variable", "Newsreader", "Songti SC", "STSong", Georgia, serif;
+	}
+	body.lg\:is-home .home-masthead {
+		opacity: 1;
+		pointer-events: auto;
+		transform: translateY(0);
+	}
+</style>
 
 <!-- The things that should be under the banner, only the TOC for now -->
 <div class="absolute w-full z-0 hidden 2xl:block">

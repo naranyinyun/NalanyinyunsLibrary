@@ -35,7 +35,23 @@ export const en: FullTranslation = {
 
 	[Key.author]: "Author",
 	[Key.publishedAt]: "Published at",
+	[Key.updatedAt]: "Updated",
 	[Key.license]: "License",
+	[Key.creationStatement]: "Creation Statement",
+	[Key.previousPost]: "Previous",
+	[Key.nextPost]: "Next",
+
+	[Key.searchPlaceholder]: "Search posts and content...",
+	[Key.searchNoResults]: "No matching results",
+	[Key.searchEmptyHint]: "Type keywords to search",
+	[Key.searchNavigateHint]: "Navigate",
+	[Key.searchOpenHint]: "Open",
+	[Key.searchCloseHint]: "Close",
+
+	[Key.archiveFilterByTag]: "Filtered by tag",
+	[Key.archiveFilterByCategory]: "Filtered by category",
+	[Key.archiveClearFilter]: "Clear filter",
+	[Key.backToTop]: "Back to top",
 
 	[Key.siteSubtitle]: "Nalanyinyun's Library",
 	[Key.notes]: "Notes",

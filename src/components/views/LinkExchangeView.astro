@@ -5,6 +5,7 @@ import I18nKey from "@i18n/i18nKey";
 import { DEFAULT_LOCALE, i18n, type SiteLocale } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { getSpecEntry } from "@utils/content-utils";
+import { Icon } from "astro-icon/components";
 import friendsItems from "@/_data/friends.json";
 
 interface Props {
@@ -22,39 +23,65 @@ const items = friendsItems;
 ---
 <MainGridLayout title={i18n(I18nKey.linkExchange, locale)} description={i18n(I18nKey.linkExchange, locale)}>
     <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32 mb-4">
-        <div class="card-base z-10 px-9 py-6 relative w-full ">
+        <div class="card-base z-10 px-6 md:px-10 py-7 md:py-9 relative w-full">
+            <header class="mb-7 flex items-start justify-between gap-4 border-b border-black/[0.06] dark:border-white/[0.07] pb-5">
+                <div>
+                    <div class="mb-1.5 flex items-center gap-2 text-[var(--primary)]">
+                        <Icon name="material-symbols:link-rounded" class="text-xl" />
+                        <span class="text-[11px] font-bold uppercase tracking-[0.2em]">Friends</span>
+                    </div>
+                    <h1 class="m-0 text-2xl md:text-3xl font-bold tracking-tight text-90">
+                        {i18n(I18nKey.linkExchange, locale)}
+                    </h1>
+                </div>
+                <span class="shrink-0 rounded-full bg-[var(--btn-plain-bg-hover)] px-3 py-1 text-xs font-medium text-50 tabular-nums">
+                    {items.length}
+                </span>
+            </header>
+
             {isFallback && (
-                <div class="mb-4 rounded-xl bg-[var(--btn-plain-bg-hover)] px-4 py-2.5 text-sm text-75">
+                <div class="mb-6 rounded-xl border border-black/[0.06] dark:border-white/[0.08] bg-[var(--btn-plain-bg-hover)] px-4 py-2.5 text-sm text-75">
                     {i18n(I18nKey.fallbackNotice, locale)}
                 </div>
             )}
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8 my-4">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 md:gap-4">
                 {items.map((item) => (
-                        <div class="flex flex-nowrap items-stretch h-28 gap-4 rounded-[var(--radius-large)]">
-                            <div class="w-28 h-28 flex-shrink-0 rounded-lg overflow-hidden bg-zinc-200 dark:bg-zinc-900">
-                                <img src={item.siteIcon} alt={item.siteTitle} class="w-full h-full object-cover">
-                            </div>
-                            <div class="grow w-full">
-                                <div class="font-bold transition text-lg text-neutral-900 dark:text-neutral-100 mb-1">{item.siteTitle}</div>
-                                <div class="text-50 text-sm font-medium">{item.siteDesc}</div>
-                            </div>
-                            <a href={item.siteUrl} target="_blank" rel="noopener noreferrer" aria-label={item.siteTitle}
-                               class="flex btn-regular w-[3.25rem] rounded-lg bg-[var(--enter-btn-bg)] hover:bg-[var(--enter-btn-bg-hover)] active:bg-[var(--enter-btn-bg-active)] active:scale-95">
-                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-                                     aria-hidden="true" role="img"
-                                     class="transition text-[var(--primary)] text-4xl mx-auto iconify iconify--material-symbols"
-                                     width="1em" height="1em" viewBox="0 0 24 24">
-                                    <path fill="currentColor"
-                                          d="M12.6 12L8.7 8.1q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l4.6 4.6q.15.15.213.325t.062.375t-.062.375t-.213.325l-4.6 4.6q-.275.275-.7.275t-.7-.275t-.275-.7t.275-.7z"></path>
-                                </svg>
-                            </a>
+                    <a
+                        href={item.siteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="group flex items-center gap-4 rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.015] dark:bg-white/[0.025] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--primary)]/40 hover:bg-[var(--btn-plain-bg-hover)]/60 hover:shadow-sm active:scale-[0.99] min-w-0"
+                    >
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-xl overflow-hidden bg-black/[0.05] dark:bg-white/[0.06] ring-1 ring-black/[0.06] dark:ring-white/[0.08]">
+                            <img
+                                src={item.siteIcon}
+                                alt={item.siteTitle}
+                                loading="lazy"
+                                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                            />
                         </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="font-bold text-[0.98rem] text-90 group-hover:text-[var(--primary)] transition-colors truncate">
+                                {item.siteTitle}
+                            </div>
+                            <div class="text-xs sm:text-sm text-50 line-clamp-2 mt-0.5 leading-relaxed">
+                                {item.siteDesc}
+                            </div>
+                        </div>
+                        <Icon
+                            name="material-symbols:arrow-outward-rounded"
+                            class="shrink-0 self-start text-lg text-black/25 dark:text-white/25 group-hover:text-[var(--primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200"
+                        />
+                    </a>
                 ))}
             </div>
 
-            <Markdown class="mt-2">
-                <Content/>
-            </Markdown>
+            <div class="mt-8 pt-6 border-t border-black/[0.06] dark:border-white/[0.07]">
+                <Markdown>
+                    <Content/>
+                </Markdown>
+            </div>
         </div>
     </div>
 </MainGridLayout>

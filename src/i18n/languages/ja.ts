@@ -35,7 +35,23 @@ export const ja: FullTranslation = {
 
 	[Key.author]: "作者",
 	[Key.publishedAt]: "公開日",
+	[Key.updatedAt]: "更新",
 	[Key.license]: "ライセンス",
+	[Key.creationStatement]: "制作について",
+	[Key.previousPost]: "前の記事",
+	[Key.nextPost]: "次の記事",
+
+	[Key.searchPlaceholder]: "記事やコンテンツを検索...",
+	[Key.searchNoResults]: "一致する結果が見つかりません",
+	[Key.searchEmptyHint]: "キーワードを入力して検索",
+	[Key.searchNavigateHint]: "移動",
+	[Key.searchOpenHint]: "開く",
+	[Key.searchCloseHint]: "閉じる",
+
+	[Key.archiveFilterByTag]: "タグで絞り込み",
+	[Key.archiveFilterByCategory]: "カテゴリで絞り込み",
+	[Key.archiveClearFilter]: "絞り込みを解除",
+	[Key.backToTop]: "トップへ戻る",
 
 	[Key.siteSubtitle]: "納蘭音韻の大図書館",
 	[Key.notes]: "ノート",

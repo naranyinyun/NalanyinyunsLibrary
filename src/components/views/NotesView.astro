@@ -38,22 +38,26 @@ const notes = await Promise.all(
 		</div>
 
 		{notes.length > 0 ? (
-			<div class="relative pl-6 md:pl-28">
-				<div class="absolute left-[0.3rem] top-2 bottom-2 border-l-2 border-dashed border-[var(--line-color)] md:left-[6.3rem]"></div>
+			<div class="relative pl-6 md:pl-36">
+				<div class="absolute left-[0.3rem] top-2 bottom-2 border-l-2 border-dashed border-[var(--line-color)] md:left-[8.25rem]"></div>
 				{notes.map(({ entry, Content }) => (
-					<article class="group relative mb-8 last:mb-0">
-						<div class="absolute -left-[1.6rem] top-2 h-3 w-3 rounded-full border-[3px] border-[var(--card-bg)] bg-[var(--primary)] outline outline-1 outline-[var(--primary)] transition-transform group-hover:scale-125 md:-left-[1.1rem]"></div>
-						<time datetime={entry.data.published.toISOString()} class="mb-2 block text-sm text-50 md:absolute md:-left-28 md:top-1 md:mb-0 md:w-20 md:text-right">
+					<article class="group relative mb-7 last:mb-0">
+						<div class="absolute -left-[1.6rem] top-2.5 h-3 w-3 rounded-full border-[3px] border-[var(--card-bg)] bg-[var(--primary)] outline outline-1 outline-[var(--primary)] transition-transform group-hover:scale-125 md:-left-[1.12rem]"></div>
+						<time datetime={entry.data.published.toISOString()} class="mb-2 block text-xs md:text-sm font-medium text-50 tabular-nums md:absolute md:-left-36 md:top-1.5 md:mb-0 md:w-28 md:text-right">
 							{formatDateLocalized(entry.data.published, locale)}
 						</time>
-						<div class="rounded-[var(--radius-large)] bg-[var(--btn-plain-bg-hover)] px-5 py-5 transition group-hover:-translate-y-0.5 group-hover:shadow-sm md:px-6">
-							<h2 class="m-0 text-xl font-bold text-90">{entry.data.title}</h2>
-							<div class="custom-md mt-4 text-75">
+						<div class="rounded-[var(--radius-large)] border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.015] dark:bg-white/[0.025] px-5 py-5 transition-all duration-200 hover:border-[var(--primary)]/30 group-hover:-translate-y-0.5 group-hover:shadow-sm md:px-6">
+							<h2 class="m-0 text-lg md:text-xl font-bold tracking-tight text-90">{entry.data.title}</h2>
+							<div class="custom-md mt-3.5 text-75">
 								<Content />
 							</div>
 							{entry.data.tags.length > 0 && (
-								<div class="mt-4 flex flex-wrap gap-2">
-									{entry.data.tags.map((tag) => <span class="rounded-full bg-[var(--card-bg)] px-2.5 py-1 text-xs text-50">#{tag}</span>)}
+								<div class="mt-4 flex flex-wrap gap-1.5">
+									{entry.data.tags.map((tag) => (
+										<span class="rounded-full bg-black/[0.04] dark:bg-white/[0.06] px-2.5 py-0.5 text-xs text-50">
+											#{tag}
+										</span>
+									))}
 								</div>
 							)}
 						</div>

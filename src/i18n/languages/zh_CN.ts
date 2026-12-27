@@ -35,7 +35,23 @@ export const zh_CN: FullTranslation = {
 
 	[Key.author]: "作者",
 	[Key.publishedAt]: "发布于",
+	[Key.updatedAt]: "更新于",
 	[Key.license]: "许可协议",
+	[Key.creationStatement]: "创作声明",
+	[Key.previousPost]: "上一篇",
+	[Key.nextPost]: "下一篇",
+
+	[Key.searchPlaceholder]: "搜索文章与内容...",
+	[Key.searchNoResults]: "未找到相关内容",
+	[Key.searchEmptyHint]: "输入关键词开始搜索",
+	[Key.searchNavigateHint]: "选择",
+	[Key.searchOpenHint]: "打开",
+	[Key.searchCloseHint]: "关闭",
+
+	[Key.archiveFilterByTag]: "标签筛选",
+	[Key.archiveFilterByCategory]: "分类筛选",
+	[Key.archiveClearFilter]: "清除筛选",
+	[Key.backToTop]: "返回顶部",
 
 	[Key.siteSubtitle]: "纳兰音韵的大图书馆",
 	[Key.notes]: "随笔",

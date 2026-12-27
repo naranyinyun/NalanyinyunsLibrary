@@ -32,7 +32,23 @@ enum I18nKey {
 
 	author = "author",
 	publishedAt = "publishedAt",
+	updatedAt = "updatedAt",
 	license = "license",
+	creationStatement = "creationStatement",
+	previousPost = "previousPost",
+	nextPost = "nextPost",
+
+	searchPlaceholder = "searchPlaceholder",
+	searchNoResults = "searchNoResults",
+	searchEmptyHint = "searchEmptyHint",
+	searchNavigateHint = "searchNavigateHint",
+	searchOpenHint = "searchOpenHint",
+	searchCloseHint = "searchCloseHint",
+
+	archiveFilterByTag = "archiveFilterByTag",
+	archiveFilterByCategory = "archiveFilterByCategory",
+	archiveClearFilter = "archiveClearFilter",
+	backToTop = "backToTop",
 
 	siteSubtitle = "siteSubtitle",
 	notes = "notes",

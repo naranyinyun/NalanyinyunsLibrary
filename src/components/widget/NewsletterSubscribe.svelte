@@ -1,7 +1,7 @@
 <script lang="ts">
 import Icon from "@iconify/svelte";
 import { initBotId } from "botid/client/core";
-import { onMount } from "svelte";
+import { onMount, tick } from "svelte";
 import { cubicOut } from "svelte/easing";
 import { fade, scale } from "svelte/transition";
 
@@ -71,6 +71,7 @@ let email = $state("");
 let website = $state("");
 let status = $state<"idle" | "submitting" | "success" | "error">("idle");
 let message = $state("");
+let emailInput = $state<HTMLInputElement | undefined>(undefined);
 
 function portal(node: HTMLElement) {
 	document.body.appendChild(node);
@@ -112,6 +113,7 @@ onMount(() => {
 		if (isOpen && status !== "success") {
 			status = "idle";
 			message = "";
+			void tick().then(() => emailInput?.focus());
 		}
 	};
 	const handleKeydown = (e: KeyboardEvent) => {
@@ -181,8 +183,7 @@ async function handleSubmit(event: SubmitEvent) {
 		<div
 			transition:scale={{ duration: 220, start: 0.94, easing: cubicOut }}
 			class="relative w-full max-w-md rounded-2xl p-6 sm:p-7
-			bg-[var(--card-bg)] text-[var(--deep-text)]
-			border border-black/10 dark:border-white/10
+			float-panel-glass text-[var(--deep-text)]
 			shadow-2xl"
 		>
 			<button
@@ -206,7 +207,7 @@ async function handleSubmit(event: SubmitEvent) {
 					</div>
 					<h2
 						id="newsletter-modal-title"
-						class="text-lg font-bold text-black/85 dark:text-white/90 mb-2"
+						class="font-serif text-xl font-bold text-black/85 dark:text-white/90 mb-2"
 					>
 						{copy.successTitle}
 					</h2>
@@ -241,7 +242,7 @@ async function handleSubmit(event: SubmitEvent) {
 							</span>
 							<h2
 								id="newsletter-modal-title"
-								class="text-lg font-bold text-black/85 dark:text-white/90 leading-snug"
+								class="font-serif text-xl font-bold text-black/85 dark:text-white/90 leading-snug"
 							>
 								{copy.title}
 							</h2>
@@ -273,6 +274,7 @@ async function handleSubmit(event: SubmitEvent) {
 									class="absolute left-3.5 text-base text-black/35 dark:text-white/35 pointer-events-none"
 								/>
 								<input
+									bind:this={emailInput}
 									type="email"
 									required
 									bind:value={email}

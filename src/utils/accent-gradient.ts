@@ -27,13 +27,13 @@ function normalizeHue(hue: number): number {
 
 function parseHex(input: string): [number, number, number] | null {
 	const raw = input.trim().replace(/^#/, "");
-	if (/^[0-9a-fA-F]{3}$/.test(raw)) {
+	if (/^[0-9a-fA-F]{3,4}$/.test(raw)) {
 		const r = Number.parseInt(raw[0] + raw[0], 16) / 255;
 		const g = Number.parseInt(raw[1] + raw[1], 16) / 255;
 		const b = Number.parseInt(raw[2] + raw[2], 16) / 255;
 		return [r, g, b];
 	}
-	if (/^[0-9a-fA-F]{6}$/.test(raw)) {
+	if (/^[0-9a-fA-F]{6}$/.test(raw) || /^[0-9a-fA-F]{8}$/.test(raw)) {
 		const r = Number.parseInt(raw.slice(0, 2), 16) / 255;
 		const g = Number.parseInt(raw.slice(2, 4), 16) / 255;
 		const b = Number.parseInt(raw.slice(4, 6), 16) / 255;
