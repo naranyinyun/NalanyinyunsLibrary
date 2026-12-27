@@ -275,6 +275,7 @@ export default defineConfig({
 					/^\/sitemap/,
 					/^\/robots\.txt$/,
 					/^\/llms\.txt$/,
+					/\/[^/]+\.[a-z0-9]+$/i,
 				],
 			},
 		}),
