@@ -59,13 +59,25 @@ const websiteJsonLd = {
 	<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)}></script>
 	{hasSerifPost && (
 		<Fragment slot="head">
-			<link rel="stylesheet" href={serifNewsreaderUrl} />
+			{!isJapanese && !isEnglish && (
+				<link rel="preconnect" href="https://mirrors.nalanyinyun.work" crossorigin />
+			)}
+			<link rel="stylesheet" href={serifNewsreaderUrl} media="print" onload="this.media='all'" />
 			{isJapanese && (
-				<link rel="stylesheet" href={serifShipporiUrl} />
+				<link rel="stylesheet" href={serifShipporiUrl} media="print" onload="this.media='all'" />
 			)}
 			{!isJapanese && !isEnglish && (
-				<link rel="stylesheet" href={flyFlowerSongCss} />
+				<link rel="stylesheet" href={flyFlowerSongCss} media="print" onload="this.media='all'" />
 			)}
+			<noscript>
+				<link rel="stylesheet" href={serifNewsreaderUrl} />
+				{isJapanese && (
+					<link rel="stylesheet" href={serifShipporiUrl} />
+				)}
+				{!isJapanese && !isEnglish && (
+					<link rel="stylesheet" href={flyFlowerSongCss} />
+				)}
+			</noscript>
 		</Fragment>
 	)}
 	<FeaturedFilter count={page.total} />

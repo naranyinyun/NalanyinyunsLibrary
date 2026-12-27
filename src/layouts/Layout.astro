@@ -1014,13 +1014,25 @@ function showBanner() {
 	banner.classList.remove('opacity-0', 'scale-105');
 }
 
+function scheduleBodyScrollbar() {
+	if ('requestIdleCallback' in window) {
+		window.requestIdleCallback(() => initBodyScrollbar(), { timeout: 2000 });
+	} else {
+		setTimeout(() => initBodyScrollbar(), 200);
+	}
+}
+
 function init() {
 	// disableAnimation()()		// TODO
 	loadTheme();
 	loadHue();
-	initBodyScrollbar();
 	initKatexScrollbars();
 	showBanner();
+	if (document.readyState === 'complete') {
+		scheduleBodyScrollbar();
+	} else {
+		window.addEventListener('load', scheduleBodyScrollbar, { once: true });
+	}
 }
 
 /* Load settings when entering the site */

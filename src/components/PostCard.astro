@@ -167,7 +167,7 @@ const minuteLabel = i18n(
 
 	<div class="flex flex-col flex-1 h-full px-6 md:px-7 py-5 md:py-6">
 		{/* Eyebrow row: date · category · featured badge */}
-		<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-50 mb-2.5">
+		<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-black/60 dark:text-white/60 mb-2.5">
 			<time datetime={published.toISOString()} class="tabular-nums font-medium">
 				{formatDateToYYYYMMDD(published)}
 			</time>
@@ -208,7 +208,7 @@ const minuteLabel = i18n(
 		)}
 
 		{/* Footer bar */}
-		<div class="mt-auto flex items-center justify-between gap-4 text-xs text-black/40 dark:text-white/40">
+		<div class="mt-auto flex items-center justify-between gap-4 text-xs text-black/60 dark:text-white/60">
 			<div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
 				<span class="tabular-nums whitespace-nowrap">
 					{remarkPluginFrontmatter.words} {wordLabel}
@@ -258,7 +258,7 @@ const minuteLabel = i18n(
 >
 	<div class="relative flex flex-col flex-1 min-w-0 px-6 md:px-9 py-6 md:py-8">
 		{/* Eyebrow row: LATEST · date · category · featured */}
-		<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-50 mb-3.5">
+		<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-black/60 dark:text-white/60 mb-3.5">
 			<span class="font-bold uppercase tracking-[0.2em] text-[var(--primary)]">
 				Latest
 			</span>
@@ -303,7 +303,7 @@ const minuteLabel = i18n(
 		)}
 
 		{/* Footer bar */}
-		<div class="mt-auto flex items-center justify-between gap-4 border-t border-black/[0.06] dark:border-white/[0.07] pt-4 text-xs text-black/40 dark:text-white/40">
+		<div class="mt-auto flex items-center justify-between gap-4 border-t border-black/[0.06] dark:border-white/[0.07] pt-4 text-xs text-black/60 dark:text-white/60">
 			<div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
 				<span class="tabular-nums whitespace-nowrap">
 					{remarkPluginFrontmatter.words} {wordLabel}
@@ -398,7 +398,7 @@ const minuteLabel = i18n(
 	{/* Content body */}
 	<div class="flex flex-col flex-1 px-6 md:px-7 py-5 md:py-6">
 		{/* Eyebrow row: date · category · featured badge */}
-		<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-50 mb-2.5">
+		<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-black/60 dark:text-white/60 mb-2.5">
 			<time datetime={published.toISOString()} class="tabular-nums font-medium">
 				{formatDateToYYYYMMDD(published)}
 			</time>
@@ -439,7 +439,7 @@ const minuteLabel = i18n(
 		)}
 
 		{/* Footer bar */}
-		<div class="mt-auto flex items-center justify-between gap-4 text-xs text-black/40 dark:text-white/40">
+		<div class="mt-auto flex items-center justify-between gap-4 text-xs text-black/60 dark:text-white/60">
 			<div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
 				<span class="tabular-nums whitespace-nowrap">
 					{remarkPluginFrontmatter.words} {wordLabel}
