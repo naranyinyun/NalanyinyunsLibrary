@@ -8,8 +8,8 @@ import WidgetLayout from "./WidgetLayout.astro";
 const locale = getLocaleFromPath(Astro.url.pathname);
 const categories = await getCategoryList(locale);
 
-const COLLAPSED_HEIGHT = "7.5rem";
-const COLLAPSE_THRESHOLD = 5;
+const COLLAPSED_HEIGHT = "8.5rem";
+const COLLAPSE_THRESHOLD = 6;
 
 const isCollapsed = categories.length >= COLLAPSE_THRESHOLD;
 

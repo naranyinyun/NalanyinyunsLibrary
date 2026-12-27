@@ -71,4 +71,12 @@ export const en: FullTranslation = {
 	[Key.translationNotice]:
 		"This article is translated from the original Chinese version and may have been assisted by AI translation.",
 	[Key.viewOriginalChinese]: "View Chinese original",
+
+	[Key.pwaUpdateRegion]: "Site update",
+	[Key.pwaUpdateAvailable]: "New version available",
+	[Key.pwaUpdateHint]: "Refresh to get the latest content",
+	[Key.pwaUpdateRefresh]: "Refresh",
+	[Key.pwaUpdateUpdating]: "Updating…",
+	[Key.pwaUpdateLater]: "Update later",
+	[Key.pwaUpdateLaterTitle]: "Later",
 };

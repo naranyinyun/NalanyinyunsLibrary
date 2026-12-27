@@ -41,7 +41,10 @@ const isSerif = entry.data.serif === true;
 const lowerLang = articleLang.toLowerCase();
 const isJapanese = lowerLang.startsWith("ja");
 const isEnglish = lowerLang.startsWith("en");
-const flyFlowerSongCss = "https://fontsapi.zeoseven.com/11/main/result.css";
+const flyFlowerSongCss =
+	"https://mirrors.nalanyinyun.work/fonts/flyflowersong/result.css";
+const lxgwNeoZhiSongCss =
+	"https://mirrors.nalanyinyun.work/fonts/lxgw-neo-zhisong/result.css";
 
 const siteOrigin = Astro.site ?? Astro.url.origin;
 const canonicalPostUrl = new URL(Astro.url.pathname, siteOrigin).href;
@@ -139,7 +142,10 @@ const breadcrumbJsonLd = {
                 <link rel="stylesheet" href={serifShipporiUrl} />
             )}
             {!isJapanese && !isEnglish && (
-                <link rel="stylesheet" href={flyFlowerSongCss} />
+                <>
+                    <link rel="stylesheet" href={flyFlowerSongCss} />
+                    <link rel="stylesheet" href={lxgwNeoZhiSongCss} />
+                </>
             )}
         </Fragment>
     )}

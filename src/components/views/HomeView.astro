@@ -14,6 +14,8 @@ import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { url } from "@utils/url-utils";
 import type { Page } from "astro";
 import { profileConfig, siteConfig } from "@/config";
+import serifNewsreaderUrl from "../../styles/fonts/serif-newsreader.css?url";
+import serifShipporiUrl from "../../styles/fonts/serif-shippori-mincho.css?url";
 
 interface Props {
 	page: Page<CollectionEntry<"posts">>;
@@ -22,6 +24,11 @@ interface Props {
 
 const { page, locale = DEFAULT_LOCALE } = Astro.props;
 const len = page.data.length;
+const hasSerifPost = page.data.some((entry) => entry.data.serif === true);
+const isJapanese = locale === "ja";
+const isEnglish = locale === "en";
+const flyFlowerSongCss =
+	"https://mirrors.nalanyinyun.work/fonts/flyflowersong/result.css";
 const siteOrigin = Astro.site ?? Astro.url.origin;
 const subtitle = i18n(I18nKey.siteSubtitle, locale);
 const homeDescription =
@@ -50,6 +57,17 @@ const websiteJsonLd = {
 
 <MainGridLayout title={homeTitle} description={homeDescription}>
 	<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)}></script>
+	{hasSerifPost && (
+		<Fragment slot="head">
+			<link rel="stylesheet" href={serifNewsreaderUrl} />
+			{isJapanese && (
+				<link rel="stylesheet" href={serifShipporiUrl} />
+			)}
+			{!isJapanese && !isEnglish && (
+				<link rel="stylesheet" href={flyFlowerSongCss} />
+			)}
+		</Fragment>
+	)}
 	<FeaturedFilter count={page.total} />
 	{len > 0 ? (
 		<>

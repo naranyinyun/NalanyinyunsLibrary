@@ -17,11 +17,11 @@
 - 匿名化统计的国家和地区
 - 设备类型，操作系统，浏览器类型，网站客户端性能指标
 - CDN 技术指标，DNS 技术指标
-- 网络传输与安全防护所需的临时 IP 地址（仅由 Vercel CDN 与 Cloudflare 等基础设施在请求传输与防滥用过程中处理；**自建 Umami Analytics 不收集也不存储访客 IP 地址**）
+- 网络传输与安全防护所需的临时 IP 地址（仅由 Vercel CDN 与 Cloudflare 等基础设施在请求传输与防滥用过程中处理；**自建 Umami Analytics 仅在请求处理时临时使用 IP 地址以生成匿名化会话标识与解析粗略国家/地区，不会在数据库中存储原始 IP 地址**，并通过 `x-umami-cache` 等无 Cookie 机制实现访问去重）
 
 ### 2. Cookie 与本地存储
 
-本站**不使用**任何用于跨站追踪或广告投放的 Cookie。仅使用浏览器本地存储（`localStorage`）与 PWA Service Worker 缓存，用于保存您的主题偏好及离线阅读资源，相关数据仅保留在您的本地设备中。
+本站**不使用**任何用于跨站追踪或广告投放的 Cookie。仅使用浏览器本地存储（`localStorage`）与 PWA Service Worker 缓存，用于保存您的主题偏好（`theme` / `hue`）、站内通知弹窗关闭状态（`notification-dismissed-*`）及离线阅读资源，相关数据仅保留在您的本地设备中。
 
 ### 3. 邮件订阅服务
 
@@ -33,6 +33,13 @@
 - Resend：用户**主动填写**的邮箱、邮件送达率、订阅状态和退订状态
 
 除经匿名化处理的网站访问统计数据存储于 Neon 托管的数据库，以及邮件订阅相关信息存储于 Resend（及 Tally）外，上述其余数据本站均不做持久化存储。
+
+### 4. 第三方嵌入式资源与外部内容
+
+- **自托管字体说明**：本站中文衬线字体已通过自有 Cloudflare R2（`mirrors.nalanyinyun.work`）自托管分发，不再向第三方字体 CDN 发起请求。
+- **GitHub 仓库卡片**：部分文章及友链页面包含动态加载的 GitHub 仓库卡片，访问时您的浏览器会直接请求 `api.github.com`（已设置 `referrerPolicy: "no-referrer"`）并加载仓库所有者头像。该过程中 GitHub 可能会处理您的 IP 地址与基础浏览器信息。
+- **友链页面外部头像**：友链页面会直接加载第三方站点提供的头像图片，您的浏览器将向相应站点或其 CDN 发起请求。
+- **友链交换提交**：若您自愿通过 GitHub Pull Request 提交友链申请，您所填写的站点名称、链接、简介及头像地址将公开展示于 GitHub 与本站友链页面上。
 
 ## 处理的合法性基础
 
@@ -71,6 +78,7 @@
 - [Neon](https://neon.com/privacy-policy)
 - [Resend](https://resend.com/legal/privacy-policy)
 - [Tally](https://tally.so/help/privacy-policy)
+- [GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)
 
 本站使用第三方服务商提供基础设施、数据存储、邮件发送及安全防护等服务。
 
@@ -79,8 +87,6 @@
 对于本站无法直接控制的第三方基础设施及其独立处理的数据，本站无法代替相应服务商执行其内部数据管理操作，但这不影响您依法向相关责任主体行使权利。
 
 本站已尽到审慎选择义务，上述服务商均信誉良好，且 GDPR 合规。
-
-## 您的权利
 
 ## 您的权利
 
