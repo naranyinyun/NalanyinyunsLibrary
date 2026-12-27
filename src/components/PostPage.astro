@@ -11,8 +11,8 @@ const { entries = Astro.props.page?.data ?? [] } = Astro.props as {
 const locale = getLocaleFromPath(Astro.url.pathname);
 const isFirstPage = !Astro.props.page || Astro.props.page.currentPage === 1;
 
-let delay = 0;
-const interval = 50;
+let delay = 1;
+const interval = 45;
 
 function getTitleWeight(title: string): number {
 	let weight = 0;
