@@ -36,7 +36,7 @@ export const zh_CN: FullTranslation = {
 	[Key.author]: "作者",
 	[Key.publishedAt]: "发布于",
 	[Key.updatedAt]: "更新于",
-	[Key.license]: "",
+	[Key.license]: "License",
 	[Key.creationStatement]: "创作声明",
 	[Key.previousPost]: "上一篇",
 	[Key.nextPost]: "下一篇",

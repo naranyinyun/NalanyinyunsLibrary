@@ -248,6 +248,32 @@ export default defineConfig({
 				],
 				runtimeCaching: [
 					{
+						urlPattern: ({ request, url }) =>
+							request.mode === "navigate" &&
+							!url.pathname.startsWith("/api/") &&
+							!url.pathname.startsWith("/stats/") &&
+							url.pathname !== "/rss.xml" &&
+							!url.pathname.startsWith("/sitemap") &&
+							url.pathname !== "/robots.txt" &&
+							url.pathname !== "/llms.txt" &&
+							!/\/[^/]+\.[a-z0-9]+$/i.test(url.pathname),
+						handler: "NetworkFirst",
+						options: {
+							cacheName: "pages-cache",
+							networkTimeoutSeconds: 5,
+							expiration: {
+								maxEntries: 50,
+								maxAgeSeconds: 60 * 60 * 24 * 7,
+							},
+							cacheableResponse: {
+								statuses: [200],
+							},
+							precacheFallback: {
+								fallbackURL: "/offline/index.html",
+							},
+						},
+					},
+					{
 						urlPattern:
 							/\/_astro\/.*(?:shippori-mincho|newsreader|serif-shippori-mincho|serif-newsreader).*\.(?:woff2?|css)$/i,
 						handler: "CacheFirst",
@@ -267,16 +293,7 @@ export default defineConfig({
 				cleanupOutdatedCaches: true,
 				skipWaiting: false,
 				clientsClaim: true,
-				navigateFallback: "/offline/index.html",
-				navigateFallbackDenylist: [
-					/^\/api\//,
-					/^\/stats\//,
-					/^\/rss\.xml$/,
-					/^\/sitemap/,
-					/^\/robots\.txt$/,
-					/^\/llms\.txt$/,
-					/\/[^/]+\.[a-z0-9]+$/i,
-				],
+				navigateFallback: null,
 			},
 		}),
 		tailwind({
