@@ -10,6 +10,14 @@ export interface MusicRecommendation {
 
 export const musicRecommendations: MusicRecommendation[] = [
 	{
+		title: "I'm Here",
+		album: "I'm Here - Single",
+		artist: "YUKIYANAGI",
+		artwork: "/presenting/im-here.jpg",
+		url: "https://music.apple.com/cn/album/im-here/1570088628?i=1570088629&ls",
+		recommendedAt: "2026-12-29",
+	},
+	{
 		title: "雪の降る街で、あなたを待っている。",
 		album: "Snö",
 		artist: "Snail's House",
