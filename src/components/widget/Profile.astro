@@ -8,7 +8,7 @@ import ImageWrapper from "../misc/ImageWrapper.astro";
 const config = profileConfig;
 const locale = getLocaleFromPath(Astro.url.pathname);
 ---
-<div class="card-base relative p-5 md:px-7 md:py-5 border border-black/[0.05] dark:border-white/[0.06]">
+<div class="card-base card-shadow relative p-5 md:px-7 md:py-5">
     <div class="christmas-card-snow" aria-hidden="true">
         <svg viewBox="0 0 280 18" preserveAspectRatio="none" class="w-full h-3.5 block">
             <path d="M0 10 C22 14, 42 4, 68 8 C96 12, 118 16, 146 9 C174 2, 198 15, 224 10 C248 5, 266 13, 280 8 L280 0 L0 0 Z" fill="currentColor" />

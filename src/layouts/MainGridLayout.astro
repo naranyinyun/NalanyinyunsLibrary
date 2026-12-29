@@ -95,11 +95,14 @@ const mainPanelTop = siteConfig.banner.enable
 </div>
 
 <!-- Banner -->
-{siteConfig.banner.enable && <div id="banner-wrapper" class={`banner-eased-mask absolute z-10 w-full transition duration-700 overflow-hidden`} style={`top: -${BANNER_HEIGHT_EXTEND}vh`}>
-    <ImageWrapper id="banner" alt="Banner image of the blog" class:list={["object-cover h-full transition duration-700"]}
-                  src={siteConfig.banner.src} position={siteConfig.banner.position} loading="eager" fetchpriority="high" widths={bannerWidths} sizes="100vw"
-    >
-    </ImageWrapper>
+{siteConfig.banner.enable && <div id="banner-wrapper" class={`absolute z-10 w-full transition duration-700 overflow-hidden`} style={`top: -${BANNER_HEIGHT_EXTEND}vh`}>
+    <div id="banner-parallax-layer" class="banner-parallax-layer w-full h-full">
+        <ImageWrapper id="banner" alt="Banner image of the blog" class:list={["object-cover h-full transition duration-700"]}
+                      src={siteConfig.banner.src} position={siteConfig.banner.position} loading="eager" fetchpriority="high" widths={bannerWidths} sizes="100vw"
+        >
+        </ImageWrapper>
+    </div>
+    <div aria-hidden="true" class="banner-page-scrim pointer-events-none absolute inset-x-0 bottom-0 h-[46%] z-[5]"></div>
 </div>}
 
 <!-- Main content -->
@@ -124,10 +127,9 @@ const mainPanelTop = siteConfig.banner.enable
 
             <!-- Banner image credit -->
             {hasBannerCredit && <a href={siteConfig.banner.credit.url} id="banner-credit" target="_blank" rel="noopener" aria-label="Visit image source"
-                                   class:list={["group onload-animation absolute right-4 -top-[3.1rem] inline-flex h-8 items-center gap-1.5 rounded-full px-3",
+                                   class:list={["group onload-animation absolute right-5 sm:right-6 md:right-7 bottom-[calc(100%+1.15rem)] lg:bottom-[calc(100%+2.25rem)] inline-flex h-8 items-center gap-1.5 rounded-full px-3",
                                    "bg-black/35 hover:bg-black/50 backdrop-blur-md backdrop-saturate-150",
                                    "border border-white/25 hover:border-white/40",
-                                   "shadow-[0_4px_16px_rgba(0,0,0,0.18)]",
                                    "text-white/85 hover:text-white transition-all duration-200 active:scale-95"]}
             >
                 <Icon class="text-[0.95rem] text-white/75 group-hover:text-white transition-colors shrink-0" name="material-symbols:palette-outline" ></Icon>
@@ -161,24 +163,31 @@ const mainPanelTop = siteConfig.banner.enable
 </div>
 
 <style is:global>
-	.banner-eased-mask {
-		-webkit-mask-image: linear-gradient(
+	.banner-parallax-layer {
+		transform: translate3d(0, 0, 0) scale(1);
+		transform-origin: center top;
+		will-change: transform, opacity;
+	}
+	.banner-page-scrim {
+		background: linear-gradient(
 			to bottom,
-			#000 0%,
-			#000 58%,
-			rgba(0, 0, 0, 0.72) 70%,
-			rgba(0, 0, 0, 0.38) 82%,
-			rgba(0, 0, 0, 0.12) 92%,
-			transparent 100%
+			transparent 0%,
+			transparent 28%,
+			color-mix(in srgb, var(--primary) 12%, color-mix(in srgb, var(--page-bg) 22%, transparent)) 54%,
+			color-mix(in srgb, var(--primary) 10%, color-mix(in srgb, var(--page-bg) 60%, transparent)) 78%,
+			color-mix(in srgb, var(--page-bg) 90%, transparent) 92%,
+			var(--page-bg) 100%
 		);
-		mask-image: linear-gradient(
+	}
+	:root.dark .banner-page-scrim {
+		background: linear-gradient(
 			to bottom,
-			#000 0%,
-			#000 58%,
-			rgba(0, 0, 0, 0.72) 70%,
-			rgba(0, 0, 0, 0.38) 82%,
-			rgba(0, 0, 0, 0.12) 92%,
-			transparent 100%
+			transparent 0%,
+			transparent 28%,
+			color-mix(in srgb, var(--page-bg) 26%, transparent) 54%,
+			color-mix(in srgb, var(--page-bg) 64%, transparent) 78%,
+			color-mix(in srgb, var(--page-bg) 92%, transparent) 92%,
+			var(--page-bg) 100%
 		);
 	}
 	.home-masthead {
@@ -219,4 +228,49 @@ const mainPanelTop = siteConfig.banner.enable
         {!siteConfig.toc.enable && <div id="toc"></div>}
     </div>
 </div>
+<script is:inline>
+	(() => {
+		if (window.__bannerParallaxBound) return;
+		window.__bannerParallaxBound = true;
+
+		const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+		let ticking = false;
+
+		function updateBannerParallax() {
+			ticking = false;
+			const layer = document.getElementById("banner-parallax-layer");
+			const wrapper = document.getElementById("banner-wrapper");
+			if (!layer || !wrapper) return;
+
+			if (prefersReducedMotion.matches) {
+				layer.style.transform = "";
+				layer.style.opacity = "";
+				return;
+			}
+
+			const height = wrapper.offsetHeight || window.innerHeight * 0.65;
+			const scrollY = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+			if (scrollY > height * 1.4) return;
+
+			const progress = Math.min(1, scrollY / height);
+			const translateY = scrollY * 0.3;
+			const scale = 1 + progress * 0.045;
+			const opacity = 1 - progress * 0.25;
+
+			layer.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+			layer.style.opacity = opacity.toFixed(3);
+		}
+
+		function onScroll() {
+			if (ticking) return;
+			ticking = true;
+			window.requestAnimationFrame(updateBannerParallax);
+		}
+
+		updateBannerParallax();
+		window.addEventListener("scroll", onScroll, { passive: true });
+		window.addEventListener("resize", onScroll, { passive: true });
+		document.addEventListener("astro:page-load", updateBannerParallax);
+	})();
+</script>
 </Layout>

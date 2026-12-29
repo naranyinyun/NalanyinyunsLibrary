@@ -134,5 +134,7 @@ export function getHeroAccentStyle(accent: HeroAccent): string {
 		`--hero-b: ${formatOklch(bL, bC, bH, 0.88)}`,
 		`--hero-c: ${formatOklch(cL, cC, cH)}`,
 		`--hero-d: ${formatOklch(dL, dC, dH)}`,
+		`--mood-accent: ${formatOklch(clamp(aL, 0.56, 0.7), clamp(aC, 0.09, 0.16), aH)}`,
+		`--mood-accent-alt: ${formatOklch(clamp(bL, 0.54, 0.68), clamp(bC, 0.08, 0.15), bH)}`,
 	].join("; ");
 }

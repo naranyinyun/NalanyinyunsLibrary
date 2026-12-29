@@ -109,9 +109,9 @@ function formatCssVars(vars: Record<string, string>): string {
 function buildSchemeCss(light: DynamicScheme, dark: DynamicScheme): string {
 	const lightVars: Record<string, string> = {
 		"--primary": hexFromArgb(light.primary),
-		"--page-bg": hexFromArgb(light.surfaceContainer),
-		"--card-bg": hexFromArgb(light.surfaceContainerLowest),
-		"--float-panel-bg": hexFromArgb(light.surfaceContainerLowest),
+		"--page-bg": hexFromArgb(light.neutralVariantPalette.tone(93)),
+		"--card-bg": hexFromArgb(light.surface),
+		"--float-panel-bg": hexFromArgb(light.surface),
 
 		"--btn-content": hexFromArgb(light.onSecondaryContainer),
 		"--btn-regular-bg": hexFromArgb(light.secondaryContainer),
@@ -161,9 +161,9 @@ function buildSchemeCss(light: DynamicScheme, dark: DynamicScheme): string {
 
 	const darkVars: Record<string, string> = {
 		"--primary": hexFromArgb(dark.primary),
-		"--page-bg": hexFromArgb(dark.surface),
-		"--card-bg": hexFromArgb(dark.surfaceContainer),
-		"--float-panel-bg": hexFromArgb(dark.surfaceContainerLow),
+		"--page-bg": hexFromArgb(dark.neutralVariantPalette.tone(8)),
+		"--card-bg": hexFromArgb(dark.neutralVariantPalette.tone(13)),
+		"--float-panel-bg": hexFromArgb(dark.neutralVariantPalette.tone(11)),
 
 		"--btn-content": hexFromArgb(dark.onSecondaryContainer),
 		"--btn-regular-bg": hexFromArgb(dark.secondaryContainer),
@@ -282,8 +282,8 @@ export async function getBannerMonetTheme(
 			seedHex: hexFromArgb(seedArgb),
 			hue: argbToOklchHue(seedArgb),
 			variant,
-			themeColorLight: hexFromArgb(lightScheme.surfaceContainer),
-			themeColorDark: hexFromArgb(darkScheme.surface),
+			themeColorLight: hexFromArgb(lightScheme.neutralVariantPalette.tone(93)),
+			themeColorDark: hexFromArgb(darkScheme.neutralVariantPalette.tone(8)),
 			css: buildSchemeCss(lightScheme, darkScheme),
 		};
 

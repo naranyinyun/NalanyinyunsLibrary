@@ -80,10 +80,16 @@ const websiteJsonLd = {
 			</noscript>
 		</Fragment>
 	)}
-	<FeaturedFilter count={page.total} />
+	{!(page.currentPage === 1 && len > 0) && (
+		<FeaturedFilter count={page.total} class="mb-4" />
+	)}
 	{len > 0 ? (
 		<>
-			<PostPage page={page} />
+			<PostPage page={page}>
+				{page.currentPage === 1 && (
+					<FeaturedFilter slot="after-lead" count={page.total} class="md:col-span-12 mt-3 mb-0.5" />
+				)}
+			</PostPage>
 			<Pagination
 				class="mx-auto onload-animation"
 				page={page}

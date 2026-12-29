@@ -6,44 +6,24 @@ import { url } from "@utils/url-utils";
 interface Props {
 	active?: boolean;
 	count?: number;
+	class?: string;
 }
 
-const { active = false, count } = Astro.props;
+const { active = false, count, class: className } = Astro.props;
 const locale = getLocaleFromPath(Astro.url.pathname);
-const sectionTitle = active
-	? i18n(I18nKey.featured, locale)
-	: i18n(I18nKey.allPosts, locale);
 const sectionEyebrow = active ? "Curated Index" : "Journal Index";
 ---
 
 <nav
 	aria-label={i18n(I18nKey.allPosts, locale)}
-	class="card-base onload-animation mb-3 md:mb-4 px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+	class:list={[
+		"onload-animation flex items-center justify-between gap-4 py-1",
+		className,
+	]}
 	style="animation-delay: var(--content-delay);"
 >
-	<div class="flex items-center gap-3 min-w-0">
-		<span
-			aria-hidden="true"
-			class="h-7 w-1 shrink-0 rounded-full bg-[var(--primary)] opacity-85"
-		></span>
-		<div class="flex flex-col gap-0.5 min-w-0">
-			<span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--primary)] opacity-85 leading-none truncate">
-				{sectionEyebrow}
-			</span>
-			<div class="flex items-baseline gap-2 min-w-0">
-				<span class="text-sm sm:text-[15px] font-bold tracking-tight text-90 leading-tight truncate">
-					{sectionTitle}
-				</span>
-				{typeof count === "number" && (
-					<span class="shrink-0 text-xs font-medium text-50 tabular-nums leading-none whitespace-nowrap">
-						{count} {i18n(count === 1 ? I18nKey.postCount : I18nKey.postsCount, locale)}
-					</span>
-				)}
-			</div>
-		</div>
-	</div>
 	<div
-		class="grid grid-cols-2 w-full sm:w-auto sm:inline-flex items-center gap-0.5 rounded-xl bg-black/[0.045] dark:bg-white/[0.06] p-1 shrink-0"
+		class="inline-flex items-center gap-1.5 text-[13px] sm:text-[13.5px]"
 		role="group"
 		aria-label={i18n(I18nKey.allPosts, locale)}
 	>
@@ -51,25 +31,38 @@ const sectionEyebrow = active ? "Curated Index" : "Journal Index";
 			href={url("/", locale)}
 			aria-current={!active ? "page" : undefined}
 			class:list={[
-				"inline-flex items-center justify-center rounded-lg px-4 py-2 sm:py-1.5 text-xs sm:text-[13px] leading-none transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40",
+				"inline-flex items-center gap-1.5 rounded-full px-4 py-2 leading-none transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40",
 				!active
-					? "bg-white dark:bg-white/[0.14] text-[var(--primary)] dark:text-white font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.06),0_1px_4px_rgba(0,0,0,0.04)] dark:shadow-[0_1px_3px_rgba(0,0,0,0.28)]"
-					: "text-50 hover:text-90 font-medium",
+					? "bg-[var(--card-bg)] text-[var(--primary)] font-semibold"
+					: "text-black/45 dark:text-white/45 hover:text-90 font-medium",
 			]}
 		>
-			{i18n(I18nKey.allPosts, locale)}
+			<span>{i18n(I18nKey.allPosts, locale)}</span>
+			{!active && typeof count === "number" && (
+				<span class="text-[11px] font-normal text-black/40 dark:text-white/40 tabular-nums">
+					{count}
+				</span>
+			)}
 		</a>
 		<a
 			href={url("/featured/", locale)}
 			aria-current={active ? "page" : undefined}
 			class:list={[
-				"inline-flex items-center justify-center rounded-lg px-4 py-2 sm:py-1.5 text-xs sm:text-[13px] leading-none transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40",
+				"inline-flex items-center gap-1.5 rounded-full px-4 py-2 leading-none transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40",
 				active
-					? "bg-white dark:bg-white/[0.14] text-[var(--primary)] dark:text-white font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.06),0_1px_4px_rgba(0,0,0,0.04)] dark:shadow-[0_1px_3px_rgba(0,0,0,0.28)]"
-					: "text-50 hover:text-90 font-medium",
+					? "bg-[var(--card-bg)] text-[var(--primary)] font-semibold"
+					: "text-black/45 dark:text-white/45 hover:text-90 font-medium",
 			]}
 		>
-			{i18n(I18nKey.featuredOnly, locale)}
+			<span>{i18n(I18nKey.featuredOnly, locale)}</span>
+			{active && typeof count === "number" && (
+				<span class="text-[11px] font-normal text-black/40 dark:text-white/40 tabular-nums">
+					{count}
+				</span>
+			)}
 		</a>
 	</div>
+	<span class="hidden sm:inline text-[10.5px] font-medium uppercase tracking-[0.2em] text-black/35 dark:text-white/35 select-none whitespace-nowrap">
+		{sectionEyebrow}
+	</span>
 </nav>
