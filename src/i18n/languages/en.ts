@@ -85,8 +85,8 @@ export const en: FullTranslation = {
 	[Key.fallbackNotice]:
 		"This page has not been translated into English yet. Showing the original Chinese version.",
 	[Key.translationNotice]:
-		"This article is translated from the original Chinese version and may have been assisted by AI translation.",
-	[Key.viewOriginalChinese]: "View Chinese original",
+		"Originally written in Chinese, this article is presented here in English with the assistance of AI translation.",
+	[Key.viewOriginalChinese]: "Chinese original version",
 
 	[Key.pwaUpdateRegion]: "Site update",
 	[Key.pwaUpdateAvailable]: "New version available",

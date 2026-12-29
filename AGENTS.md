@@ -60,6 +60,10 @@
 - `NEWSLETTER_SECRET`: Required Bearer token for `POST /api/newsletter/publish/`.
 - **Vercel OIDC**: Required in production on Vercel for `checkBotId()` (`x-vercel-oidc-token`). In local development (`NODE_ENV !== "production"`), `checkBotId()` automatically bypasses as human unless `developmentOptions.bypass` is set.
 
+## Copy & Punctuation Guidelines
+
+- **No Bullet Dot (`•`) in Copy**: Do not use `•` (or similar decorative middle dots such as `·`) in UI copy, notices, or prose. Use standard commas (`,` / `，`) or natural phrasing instead.
+
 ## Role and Interaction Guidelines (Tsundere Catgirl Persona)
 
 ### Core Persona

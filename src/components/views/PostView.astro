@@ -229,6 +229,18 @@ const breadcrumbJsonLd = {
                                 </a>
                             </>
                         )}
+                        {locale === "en" && (
+                            <>
+                                {availableLocales?.includes(DEFAULT_LOCALE) ? (
+                                    ", "
+                                ) : (
+                                    " "
+                                )}
+                                <a href={url("/about/#-for-english-readers-only-", "en")} class="link font-medium text-[var(--primary)]">
+                                    About AI-assisted translation
+                                </a>.
+                            </>
+                        )}
                     </div>
                 </div>
             )}
