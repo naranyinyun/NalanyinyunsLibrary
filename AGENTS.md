@@ -2,7 +2,7 @@
 
 ## Tech Stack & Commands
 
-- **Framework**: Astro 6 (`astro@6.4.8`, `@astrojs/vercel@10.0.8`, `@astrojs/svelte@8.1.2`, `trailingSlash: "always"`), Svelte 5, Tailwind CSS 3, TypeScript 6
+- **Framework**: Astro 7 (`astro@7.5.5`, `@astrojs/vercel@12.0.3`, `@astrojs/svelte@9.1.7`, `trailingSlash: "always"`), Svelte 5, Tailwind CSS 3, TypeScript 6
 - **Package Manager**: Bun (`bun@1.3.14`)
 - **Checks & Build**:
   - Dev server: `bun run dev` / `bun run preview`
@@ -22,8 +22,7 @@
   - Configures HSTS on `/(.*)` and `Cache-Control: public, max-age=0, must-revalidate` for `/sw.js` and `/manifest.webmanifest`.
 - **Trailing Slashes**: `astro.config.mjs` enforces `trailingSlash: "always"`. Keep trailing slashes on internal links and API endpoints (except explicit non-slashed proxy paths like `/stats/api/send`).
 - **Astro & Markdown Pipeline**:
-  - Enables `experimental.queuedRendering`.
-  - Uses `markdown.processor: unified(...)` from `@astrojs/markdown-remark` instead of top-level `remarkPlugins`/`rehypePlugins` arrays.
+  - Uses `markdown.processor: unified(...)` from `@astrojs/markdown-remark` (explicit dependency, since Astro 7 defaults to Sätteri) instead of top-level `remarkPlugins`/`rehypePlugins` arrays.
   - Keeps `@material/material-color-utilities` in `vite.ssr.noExternal` (and `configEnvironment` for `ssr`/`prerender`).
 - **PWA & Search**: Configured with `@vite-pwa/astro` (`injectRegister: false`, `registerType: "prompt"`) and `astro-pagefind`. Precaches only the 5 newest non-draft posts, uses `NetworkFirst` runtime caching for navigation (with `/offline/index.html` fallback and exclusions for `/api/`, `/stats/`, `/rss.xml`, `/sitemap`, `/robots.txt`, `/llms.txt`, and bare file requests), and uses `CacheFirst` for serif fonts (`shippori-mincho`, `newsreader`).
 - **Content Collections (`src/content.config.ts`)**: Defines `posts`, `notes`, and `spec` with Astro's `glob` loader and `astro/zod`. Post frontmatter includes custom fields: `featured`, `serif`, `accent`, `author`, `creationStatement`, and `newsletter`.
@@ -49,7 +48,7 @@
 
 ### Key Files
 
-- `src/components/widget/NewsletterSubscribe.svelte`: Subscription modal UI (mounted in `src/layouts/MainGridLayout.astro` with `client:idle`, toggled via the `toggle-newsletter` window event).
+- `src/components/widget/NewsletterSubscribe.svelte`: Subscription modal UI (mounted in `src/layouts/MainGridLayout.astro` with `client:idle`, toggled via the `toggle-newsletter` window event or `#newsletter` URL hash).
 - `src/pages/api/newsletter/subscribe.ts`: `POST /api/newsletter/subscribe/` (`prerender = false`). Validates requests, adds the contact to Resend, and sends a best-effort welcome email.
 - `src/pages/api/newsletter/publish.ts`: `POST /api/newsletter/publish/` (`prerender = false`). Protected by `Authorization: Bearer <NEWSLETTER_SECRET>` (constant-time `timingSafeEqual`). Checks `/.noupdate`, frontmatter `newsletter: false`, and existing Resend broadcasts (`post:<slug>` / subject) to avoid duplicate sends before broadcasting the latest default-locale post.
 - `src/lib/newsletter.ts`: Resend REST API wrapper (`getResendConfig`, `getNewsletterSecret`, `escapeHtml`, `createSubscriber`, `sendWelcomeEmail`, `listBroadcasts`, `createAndSendBroadcast`, `renderPostBroadcastHtml`).

@@ -76,11 +76,6 @@ const latestPostCachePaths = getLatestPostCachePaths();
 
 // https://astro.build/config
 export default defineConfig({
-	experimental: {
-		queuedRendering: {
-			enabled: true,
-		},
-	},
 	site: "https://nalanyinyun.work/",
 	base: "/",
 	trailingSlash: "always",
