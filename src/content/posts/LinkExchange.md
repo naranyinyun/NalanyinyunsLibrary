@@ -1,6 +1,6 @@
 ---
 
-title: 友链交换系统的重新设计
+title: 为了不再害羞—友链交换系统的重新设计
 published: 2026-12-30
 tags: [web]
 category: '技术'
