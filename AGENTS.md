@@ -2,20 +2,31 @@
 
 ## Tech Stack & Commands
 
-- **Framework**: Astro 5 (`@astrojs/vercel` adapter, `trailingSlash: "always"`), Svelte 5, Tailwind CSS
-- **Package Manager**: Bun (`bun@1.x`)
+- **Framework**: Astro 6 (`astro@6.4.8`, `@astrojs/vercel@10.0.8`, `@astrojs/svelte@8.1.2`, `trailingSlash: "always"`), Svelte 5, Tailwind CSS 3, TypeScript 6
+- **Package Manager**: Bun (`bun@1.3.14`)
 - **Checks & Build**:
-  - Type check: `bun run check` (in sandboxed environments without `~/.config/astro` write access, prefix with `ASTRO_TELEMETRY_DISABLED=1`)
-  - Lint / Format: `bun run lint` / `bun run format` (Biome)
-  - Production build: `bun run build` (`astro build && pagefind --site dist`)
+  - Dev server: `bun run dev` / `bun run preview`
+  - Type check: `bun run check` (`astro check`; in sandboxed environments without `~/.config/astro` write access, prefix with `ASTRO_TELEMETRY_DISABLED=1`) and `bun run type-check` (`tsc --noEmit`)
+  - Lint / Format: `bun run lint` (`biome ci ./src`), `bun run lint:fix` (`biome check --write ./src`), `bun run format` (`biome format --write ./src`)
+  - Production build: `bun run build` (`bun --bun astro build`; `astro-pagefind` runs Pagefind automatically as an Astro integration)
+  - New post helper: `bun run new-post` (`scripts/new-post.js`)
 
 ## Customizations Over Upstream Fuwari
 
 ### Deployment, Routing & Core Integrations
 
 - **Vercel Adapter & Mixed Rendering**: Uses `@astrojs/vercel` in `astro.config.mjs` (static pages by default, `prerender = false` for dynamic API routes).
+- **Vercel Build Configuration (`vercel.json`)**:
+  - Sets `buildCommand: "bun --bun astro build"` and `bunVersion: "1.x"`. Keep `engines.node` unset in `package.json` so it does not override `bunVersion` on Vercel.
+  - Uses `ignoreCommand: "sh scripts/vercel-ignore.sh"` to skip Vercel builds when no build-relevant files (`src`, `public`, configs, `package.json`, `bun.lock`, `vercel.json`, `pagefind.yml`, etc.) changed.
+  - Configures HSTS on `/(.*)` and `Cache-Control: public, max-age=0, must-revalidate` for `/sw.js` and `/manifest.webmanifest`.
 - **Trailing Slashes**: `astro.config.mjs` enforces `trailingSlash: "always"`. Keep trailing slashes on internal links and API endpoints (except explicit non-slashed proxy paths like `/stats/api/send`).
-- **PWA & Search**: Configured with `@vite-pwa/astro` (including caching rules for recent posts) and `astro-pagefind` (`pagefind --site dist`).
+- **Astro & Markdown Pipeline**:
+  - Enables `experimental.queuedRendering`.
+  - Uses `markdown.processor: unified(...)` from `@astrojs/markdown-remark` instead of top-level `remarkPlugins`/`rehypePlugins` arrays.
+  - Keeps `@material/material-color-utilities` in `vite.ssr.noExternal` (and `configEnvironment` for `ssr`/`prerender`).
+- **PWA & Search**: Configured with `@vite-pwa/astro` (`injectRegister: false`, `registerType: "prompt"`) and `astro-pagefind`. Precaches only the 5 newest non-draft posts, uses `NetworkFirst` runtime caching for navigation (with `/offline/index.html` fallback and exclusions for `/api/`, `/stats/`, `/rss.xml`, `/sitemap`, `/robots.txt`, `/llms.txt`, and bare file requests), and uses `CacheFirst` for serif fonts (`shippori-mincho`, `newsreader`).
+- **Content Collections (`src/content.config.ts`)**: Defines `posts`, `notes`, and `spec` with Astro's `glob` loader and `astro/zod`. Post frontmatter includes custom fields: `featured`, `serif`, `accent`, `author`, `creationStatement`, and `newsletter`.
 
 ### Multilingual i18n (`zh` / `en` / `ja`)
 
@@ -25,8 +36,8 @@
 
 ### Custom Pages & Visual System
 
-- **Additional Pages**: `featured`, `notes`, `presenting-now`, `linkexchange`, and `privacy` (with localized routes under `src/pages/[lang]/`).
-- **UI & Theme Utilities**: Redesigned homepage/sidebar/navbar/footer, glass-style `src/components/widget/Notification.astro`, and dynamic color/gradient utilities in `src/utils/monet-theme.ts`, `src/utils/image-palette.ts`, and `src/utils/accent-gradient.ts`.
+- **Additional Pages & Endpoints**: `featured`, `notes`, `presenting-now`, `linkexchange`, and `privacy` (with localized routes under `src/pages/[lang]/`), plus `src/pages/offline.astro`, `src/pages/llms.txt.ts`, `src/pages/robots.txt.ts`, `src/pages/rss.xml.ts`, and `src/pages/[lang]/rss.xml.ts`.
+- **UI & Theme Utilities**: Redesigned homepage/sidebar/navbar/footer, glass-style `src/components/widget/Notification.astro`, seasonal snowfall effect (`src/components/widget/Snowfall.astro` and `seasonalThemeConfig` in `src/config.ts`), and dynamic color/gradient utilities in `src/utils/monet-theme.ts`, `src/utils/image-palette.ts`, and `src/utils/accent-gradient.ts`.
 
 ### Proxied Umami Analytics
 
@@ -41,12 +52,13 @@
 - `src/components/widget/NewsletterSubscribe.svelte`: Subscription modal UI (mounted in `src/layouts/MainGridLayout.astro` with `client:idle`, toggled via the `toggle-newsletter` window event).
 - `src/pages/api/newsletter/subscribe.ts`: `POST /api/newsletter/subscribe/` (`prerender = false`). Validates requests, adds the contact to Resend, and sends a best-effort welcome email.
 - `src/pages/api/newsletter/publish.ts`: `POST /api/newsletter/publish/` (`prerender = false`). Protected by `Authorization: Bearer <NEWSLETTER_SECRET>` (constant-time `timingSafeEqual`). Checks `/.noupdate`, frontmatter `newsletter: false`, and existing Resend broadcasts (`post:<slug>` / subject) to avoid duplicate sends before broadcasting the latest default-locale post.
-- `src/lib/newsletter.ts`: Resend REST API wrapper (`createSubscriber`, `sendWelcomeEmail`, `listBroadcasts`, `createAndSendBroadcast`, `renderPostBroadcastHtml`).
+- `src/lib/newsletter.ts`: Resend REST API wrapper (`getResendConfig`, `getNewsletterSecret`, `escapeHtml`, `createSubscriber`, `sendWelcomeEmail`, `listBroadcasts`, `createAndSendBroadcast`, `renderPostBroadcastHtml`).
+- `.github/workflows/rss.yml`: Triggers `POST https://nalanyinyun.work/api/newsletter/publish/` with `NEWSLETTER_SECRET` on successful Vercel `Production` deployments (or via `workflow_dispatch`).
 
 ### Bot Protection & Security Conventions
 
-- **Vercel BotID (Targeted to Subscription Only)**:
-  - Client: `NewsletterSubscribe.svelte` calls `initBotId()` inside `onMount` protecting only `{ path: "/api/newsletter/subscribe/", method: "POST" }`.
+- **Vercel BotID (Shared Initialization for API Form Submissions)**:
+  - Client: `NewsletterSubscribe.svelte` (mounted globally in `MainGridLayout.astro`) calls `initBotId()` inside `onMount` protecting both `{ path: "/api/newsletter/subscribe/", method: "POST" }` and `{ path: "/api/friends/submit/", method: "POST" }` in a single call.
   - Server: `src/pages/api/newsletter/subscribe.ts` calls `checkBotId({ advancedOptions: { headers: Object.fromEntries(request.headers.entries()) } })` at the start of `POST` and rejects bots with `403`.
   - Because `astro.config.mjs` enforces `trailingSlash: "always"`, keep the trailing slash on `/api/newsletter/subscribe/` in both `fetch()` and `initBotId()`.
   - Keep Vercel Dashboard Firewall managed rulesets (`Bot Protection` / `AI Bots`) in `Log` mode so other pages and verified bots are not blocked.
@@ -64,9 +76,10 @@
 
 ### Key Files
 
+- `src/_data/friends.json`: Active source of truth for friend links (used by `LinkExchangeView.astro`, `submit.ts`, `src/lib/friends.ts`, and `scripts/check-friends.ts`). Note that a separate root `friends.json` also exists and is listed in `scripts/vercel-ignore.sh` (`src/` changes already trigger builds).
 - `src/components/widget/FriendApplyForm.svelte`: Collapsible self-service application form (mounted inside the static `src/components/views/LinkExchangeView.astro` with `client:idle`). Supports `zh` / `en` / `ja`, Monet CSS token styling (`var(--primary)`, `color-mix()`), warning confirmation state, and direct PR link display.
 - `src/pages/api/friends/submit.ts`: `POST /api/friends/submit/` (`prerender = false`, keep trailing slash). Runs `checkBotId()`, honeypot (`website`), field/URL validation, local duplicate check, server-side backlink verification, and GitHub PR creation.
-- `src/lib/friends.ts`: Shared SSRF-safe fetcher and verification engine (`checkFriendSite`, `checkFriendIcon`, `assertSafePublicUrl`) using `node-html-parser`, plus GitHub REST API PR automation (`createFriendPullRequest`).
+- `src/lib/friends.ts`: Shared SSRF-safe fetcher and verification engine (`SITE_HOSTS`, `normalizeSiteUrlKey`, `normalizeUrl`, `assertSafePublicUrl`, `checkFriendIcon`, `checkFriendSite`) using `node-html-parser`, plus GitHub REST API PR automation (`getGitHubConfig`, `createFriendPullRequest`).
 - `scripts/check-friends.ts` & `.github/workflows/check-friends.yml`: Weekly scheduled health check (Mondays 03:00 UTC / 11:00 CST, plus `workflow_dispatch`) reusing `checkFriendSite()`. Reports anomalies in a single GitHub Issue (`友链定期巡检报告`) and auto-closes it when resolved; never auto-deletes entries from `src/_data/friends.json`.
 
 ### Verification & Security Conventions
@@ -82,6 +95,14 @@
 - `GITHUB_TOKEN`: Required on Vercel (Fine-grained PAT scoped to `naranyinyun/NalanyinyunsLibrary` with `Contents: Read and write` and `Pull requests: Read and write`). Weekly GitHub Actions uses the built-in `secrets.GITHUB_TOKEN` (`contents: read`, `issues: write`).
 - `GITHUB_REPO`: Optional override (defaults to `naranyinyun/NalanyinyunsLibrary`).
 - `GITHUB_BASE_BRANCH`: Optional override (defaults to `main`).
+
+## CI & Automation Workflows
+
+- `.github/workflows/build.yml`: Runs `bun run check` and `bun run build` on pushes and PRs to `main` (Bun `1.3.14`).
+- `.github/workflows/biome.yml`: Runs `biome ci ./src --reporter=github` on pushes and PRs to `main`.
+- `.github/workflows/rss.yml`: Calls `POST /api/newsletter/publish/` after successful Vercel `Production` deployments (or manually via `workflow_dispatch`).
+- `.github/workflows/check-friends.yml`: Runs weekly friend link health checks via `bun run scripts/check-friends.ts`.
+- `.github/workflows/dependabot-auto-merge.yml` & `.github/dependabot.yml`: Daily grouped `bun` patch/minor updates (ignores semver-major) with automatic squash merge for patch and minor PRs.
 
 ## Copy & Punctuation Guidelines
 

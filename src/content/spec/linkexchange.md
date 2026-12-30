@@ -13,7 +13,7 @@
 
 就行啦，不要玩 `nofollow` 的小把戏哦
 
-直接在上方点击「自助申请友链」填写表单即可，系统会自动检查本站链接与 `nofollow` 情况，并在校验后为你发起 PR。当然，你也可以直接修改这个[文件](https://github.com/naranyinyun/NalanyinyunsLibrary/blob/main/src/_data/friends.json)手动提交 PR，我都会亲自看的。
+直接在上方「来交换友链吧」展开表单填写即可，系统会自动检查本站链接与 `nofollow` 情况，并在校验后为你发起 PR。当然，你也可以直接修改这个[文件](https://github.com/naranyinyun/NalanyinyunsLibrary/blob/main/src/_data/friends.json)手动提交 PR，我都会亲自看的。
 
 # 本站信息
 

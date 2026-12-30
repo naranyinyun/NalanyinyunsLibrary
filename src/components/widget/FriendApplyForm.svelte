@@ -284,21 +284,13 @@ function resetForm() {
 		aria-expanded={expanded}
 		onclick={() => (expanded = !expanded)}
 	>
-		<div class="flex items-center gap-3.5 min-w-0">
-			<div
-				aria-hidden="true"
-				class="friend-badge-icon shrink-0 flex h-10 w-10 items-center justify-center rounded-xl text-[var(--primary)]"
-			>
-				<Icon icon="material-symbols:add-link-rounded" class="text-[1.3rem]" />
-			</div>
-			<div class="min-w-0">
-				<h2 class="m-0 font-serif text-[1.05rem] font-bold text-90 leading-snug">
-					{copy.ctaTitle}
-				</h2>
-				<p class="m-0 mt-0.5 text-xs sm:text-[0.82rem] text-50 leading-relaxed">
-					{copy.ctaDesc}
-				</p>
-			</div>
+		<div class="min-w-0">
+			<h2 class="m-0 font-serif text-[1.05rem] font-bold text-90 leading-snug">
+				{copy.ctaTitle}
+			</h2>
+			<p class="m-0 mt-0.5 text-xs sm:text-[0.82rem] text-50 leading-relaxed">
+				{copy.ctaDesc}
+			</p>
 		</div>
 		<span
 			class="shrink-0 inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] hover:bg-[color-mix(in_srgb,var(--primary)_16%,transparent)] px-3.5 py-1.5 text-xs font-semibold text-[var(--primary)] transition-colors"
@@ -319,7 +311,7 @@ function resetForm() {
 			{#if status === "success"}
 				<div class="flex flex-col items-center text-center py-3">
 					<div
-						class="friend-badge-icon w-12 h-12 rounded-2xl flex items-center justify-center mb-3.5 text-[var(--primary)]"
+						class="w-12 h-12 rounded-2xl flex items-center justify-center mb-3.5 bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
 					>
 						<Icon icon="material-symbols:check-circle-outline-rounded" class="text-[1.7rem]" />
 					</div>
@@ -355,7 +347,7 @@ function resetForm() {
 					<div class="flex items-start gap-3">
 						<div
 							aria-hidden="true"
-							class="friend-badge-icon shrink-0 mt-0.5 flex h-9 w-9 items-center justify-center rounded-xl text-[var(--primary)]"
+							class="shrink-0 mt-0.5 flex h-9 w-9 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
 						>
 							<Icon icon="material-symbols:info-outline-rounded" class="text-xl" />
 						</div>
@@ -522,15 +514,6 @@ function resetForm() {
 </section>
 
 <style>
-	.friend-badge-icon {
-		background: linear-gradient(
-			135deg,
-			color-mix(in srgb, var(--primary) 16%, transparent),
-			color-mix(in srgb, var(--md-sys-color-tertiary, var(--primary)) 16%, transparent)
-		);
-		box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--primary) 26%, transparent);
-	}
-
 	.friend-input {
 		width: 100%;
 		border-radius: 0.75rem;
