@@ -4,5 +4,11 @@
 		"siteDesc": "写代码，也写自己",
 		"siteUrl": "https://hejunjie.life",
 		"siteIcon": "https://cdn.hejunjie.life/avatar.jpg"
+	},
+	{
+		"siteTitle": "Test",
+		"siteDesc": "This is a user test",
+		"siteUrl": "https://example.com/",
+		"siteIcon": "https://mirrors.nalanyinyun.work/91950505.png"
 	}
 ]
