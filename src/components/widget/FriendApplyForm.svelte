@@ -21,43 +21,41 @@ let { locale = "zh" }: Props = $props();
 const copy = $derived(
 	locale === "ja"
 		? {
-				ctaTitle: "相互リンクを申請する",
+				ctaTitle: "相互リンクしませんか",
 				ctaDesc:
-					"フォームから送信すると、自動でリンクと nofollow を確認し PR を作成します。",
+					"サイト情報を送ってくれれば、リンクを確認して自動で PR を作ります。",
 				toggleOpen: "フォームを開く",
 				toggleClose: "閉じる",
 				siteTitle: "サイト名",
-				siteTitlePlaceholder: "例: 星河避難所",
+				siteTitlePlaceholder: "どんな名前ですか？",
 				siteDesc: "サイト紹介",
-				siteDescPlaceholder: "簡単な紹介文を入力してください",
+				siteDescPlaceholder: "ひとことで紹介してください",
 				siteUrl: "サイト URL",
 				siteUrlPlaceholder: "https://example.com/",
 				siteIcon: "アイコン URL",
 				siteIconPlaceholder: "https://example.com/avatar.png",
-				backlinkPageUrl: "当サイトへのリンクがあるページ（省略時はサイト URL）",
-				backlinkPageUrlPlaceholder: "https://example.com/friends/",
-				contactEmail: "連絡用メール（任意、公開 JSON には保存されません）",
-				contactEmailPlaceholder: "you@example.com",
-				submit: "チェックして申請",
-				submitting: "チェック中...",
-				confirmTitle: "自動チェックで注意点が見つかりました",
+				backlinkPageUrl: "当サイトへのリンクがあるページ",
+				backlinkPageUrlPlaceholder: "空欄ならトップページを見に行きます",
+				contactEmail: "連絡用メール（任意）",
+				contactEmailPlaceholder: "PR 内でのみ見え、公開はされません",
+				submit: "確認して送信",
+				submitting: "少し見てみますね...",
+				confirmTitle: "先にいくつか確認させてください",
 				confirmDesc:
-					"問題ない場合や誤検知（SPA や Cloudflare など）と思われる場合は、このまま PR を作成して手動確認に回せます。",
-				confirmProceed: "確認して PR を作成",
-				confirmBack: "戻って修正",
-				successTitle: "PR を作成しました！",
-				successDesc:
-					"管理者が確認のうえマージすると、このページに反映されます。",
-				viewPr: "GitHub で PR を見る",
-				reset: "別のサイトを申請",
-				invalidUrl:
-					"http:// または https:// で始まる有効な URL を入力してください。",
-				required: "必須項目を入力してください。",
+					"フロントエンド描画やボット対策で見つけられなかっただけなら大丈夫です。そのまま送ってくれれば、あとで自分の目で確認します。",
+				confirmProceed: "大丈夫、このまま送る",
+				confirmBack: "少し直す",
+				successTitle: "申請が届きました",
+				successDesc: "PR を見てマージしたら、このページに並ぶようになります。",
+				viewPr: "PR を見てみる",
+				reset: "もうひとつ送る",
+				invalidUrl: "URL には http:// か https:// を付けてくださいね。",
+				required: "必須の項目がまだ空いていますよ。",
 				networkError:
-					"送信に失敗しました。しばらくしてからもう一度お試しください。",
-				labelBacklink: "被リンク",
+					"うまく送れませんでした。少し待ってから試してみてください。",
+				labelBacklink: "当サイトへのリンク",
 				labelNofollow: "nofollow",
-				labelChallenge: "Bot 認証 / WAF",
+				labelChallenge: "ボット対策",
 				labelHidden: "非表示スタイル",
 				labelIcon: "アイコン",
 				statusPass: "問題なし",
@@ -65,86 +63,85 @@ const copy = $derived(
 			}
 		: locale === "en"
 			? {
-					ctaTitle: "Apply for Link Exchange",
+					ctaTitle: "Let's exchange links",
 					ctaDesc:
-						"Submit the form to automatically verify your backlink and nofollow settings, then open a PR.",
-					toggleOpen: "Open Form",
-					toggleClose: "Close",
-					siteTitle: "Site Name",
-					siteTitlePlaceholder: "e.g. Example Blog",
-					siteDesc: "Description",
-					siteDescPlaceholder: "A short introduction to your site",
+						"Share your site details here. I will check the backlink and open a PR for you automatically.",
+					toggleOpen: "Open form",
+					toggleClose: "Collapse",
+					siteTitle: "Site name",
+					siteTitlePlaceholder: "What is your site called?",
+					siteDesc: "Short bio",
+					siteDescPlaceholder: "Describe it in a sentence",
 					siteUrl: "Site URL",
 					siteUrlPlaceholder: "https://example.com/",
 					siteIcon: "Avatar URL",
 					siteIconPlaceholder: "https://example.com/avatar.png",
-					backlinkPageUrl: "Page linking back to us (defaults to Site URL)",
-					backlinkPageUrlPlaceholder: "https://example.com/friends/",
-					contactEmail: "Contact Email (optional, not saved to public JSON)",
-					contactEmailPlaceholder: "you@example.com",
-					submit: "Verify & Submit",
-					submitting: "Checking...",
-					confirmTitle: "Automated check found warnings",
+					backlinkPageUrl: "Page linking to us",
+					backlinkPageUrlPlaceholder: "Leave blank to check your homepage",
+					contactEmail: "Contact email (optional)",
+					contactEmailPlaceholder: "Only visible in the PR, never published",
+					submit: "Check and submit",
+					submitting: "Taking a quick look...",
+					confirmTitle: "A few small things to double check",
 					confirmDesc:
-						"If you believe this is a false positive (such as a client-rendered page or Cloudflare challenge), you can still continue to open a PR for manual review.",
-					confirmProceed: "Continue & Create PR",
-					confirmBack: "Edit Details",
-					successTitle: "Pull Request Created!",
+						"If your page is client-rendered or behind bot protection, no worries. You can still go ahead and I will take a look myself.",
+					confirmProceed: "Go ahead and submit",
+					confirmBack: "Let me edit",
+					successTitle: "Your request is in",
 					successDesc:
-						"Once reviewed and merged, your site will appear on this page automatically.",
-					viewPr: "View PR on GitHub",
-					reset: "Submit Another",
-					invalidUrl:
-						"Please enter a valid URL starting with http:// or https://.",
-					required: "Please fill in all required fields.",
-					networkError: "Submission failed. Please try again later.",
+						"Once I review and merge the PR, your site will show up above.",
+					viewPr: "View this PR",
+					reset: "Submit another",
+					invalidUrl: "Remember to start links with http:// or https://.",
+					required: "Some required fields are still empty.",
+					networkError:
+						"Could not send that just now. Please try again in a bit.",
 					labelBacklink: "Backlink",
 					labelNofollow: "nofollow",
-					labelChallenge: "Bot Check / WAF",
-					labelHidden: "Hidden Style",
+					labelChallenge: "Bot check",
+					labelHidden: "Hidden style",
 					labelIcon: "Avatar",
-					statusPass: "Passed",
-					statusWarn: "Needs Review",
+					statusPass: "Looks good",
+					statusWarn: "Check needed",
 				}
 			: {
-					ctaTitle: "自助申请友链",
-					ctaDesc:
-						"填写表单后自动检测本站反链与 nofollow，校验通过自动发起 GitHub PR。",
-					toggleOpen: "填写申请",
+					ctaTitle: "来交换友链吧",
+					ctaDesc: "填一下你的站点信息，确认互相挂好链接就能自动提 PR 啦。",
+					toggleOpen: "展开表单",
 					toggleClose: "收起",
 					siteTitle: "网站名称",
-					siteTitlePlaceholder: "例如：星河避难所",
+					siteTitlePlaceholder: "你的小站叫什么？",
 					siteDesc: "网站简介",
-					siteDescPlaceholder: "一句话介绍你的网站",
+					siteDescPlaceholder: "一句话介绍一下吧",
 					siteUrl: "网站链接",
 					siteUrlPlaceholder: "https://example.com/",
 					siteIcon: "头像链接",
 					siteIconPlaceholder: "https://example.com/avatar.png",
-					backlinkPageUrl: "挂有本站链接的页面（留空则检查网站首页）",
-					backlinkPageUrlPlaceholder: "https://example.com/friends/",
-					contactEmail: "联系邮箱（选填，仅 PR 可见，不会写入公开 JSON）",
-					contactEmailPlaceholder: "you@example.com",
-					submit: "自动检查并提交",
-					submitting: "正在检查...",
-					confirmTitle: "自动检查发现以下提示",
+					backlinkPageUrl: "挂有本站链接的页面",
+					backlinkPageUrlPlaceholder: "留空就默认查首页",
+					contactEmail: "联系邮箱（选填）",
+					contactEmailPlaceholder: "仅在 PR 里可见，不会公开展示",
+					submit: "检查并提交",
+					submitting: "正在帮你看一眼...",
+					confirmTitle: "有几个小地方想先跟你确认一下",
 					confirmDesc:
-						"如果已确认添加，或者属于前端动态渲染、人机验证拦截等误判情况，可以确认后继续创建 PR 等待人工复核。",
-					confirmProceed: "确认继续提交 PR",
-					confirmBack: "返回修改",
-					successTitle: "已成功创建友链 PR",
-					successDesc: "合并后你的网站就会自动出现在上方友链列表中啦。",
-					viewPr: "在 GitHub 查看 PR",
-					reset: "继续申请其他站点",
-					invalidUrl: "请输入以 http:// 或 https:// 开头的有效链接。",
-					required: "请完整填写必填项。",
-					networkError: "提交失败，请稍后再试。",
-					labelBacklink: "反链检测",
-					labelNofollow: "nofollow 检查",
-					labelChallenge: "人机验证 / WAF",
+						"如果是前端渲染或者开了人机验证没扫到，没关系，点下面继续提交就行，我会亲自看一遍的。",
+					confirmProceed: "没关系，继续提交",
+					confirmBack: "我再改改",
+					successTitle: "申请已经递上去啦",
+					successDesc: "我看到 PR 合并之后，你的小站就会出现在上面。",
+					viewPr: "看看这个 PR",
+					reset: "再填一个",
+					invalidUrl: "链接记得带上 http:// 或 https:// 呀。",
+					required: "还有必填的地方没写完哦。",
+					networkError: "刚刚没发出去，稍后再试试吧。",
+					labelBacklink: "反链",
+					labelNofollow: "nofollow",
+					labelChallenge: "人机验证",
 					labelHidden: "隐藏样式",
-					labelIcon: "头像可用性",
-					statusPass: "通过",
-					statusWarn: "需注意",
+					labelIcon: "头像",
+					statusPass: "没问题",
+					statusWarn: "需留意",
 				},
 );
 
@@ -164,6 +161,18 @@ let errorMessage = $state("");
 let report = $state<CheckReport | null>(null);
 let prUrl = $state("");
 let prNumber = $state(0);
+
+const checkItems = $derived(
+	report
+		? [
+				{ label: copy.labelBacklink, ok: report.backlinkFound },
+				{ label: copy.labelNofollow, ok: !report.hasNofollow },
+				{ label: copy.labelChallenge, ok: !report.botChallengeDetected },
+				{ label: copy.labelHidden, ok: !report.hasHiddenStyle },
+				{ label: copy.labelIcon, ok: report.iconOk },
+			]
+		: [],
+);
 
 function isValidHttpUrl(value: string): boolean {
 	try {
@@ -268,24 +277,33 @@ function resetForm() {
 }
 </script>
 
-<div class="mt-8 rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.015] dark:bg-white/[0.025] overflow-hidden">
+<section class="mt-8 rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.012] dark:bg-white/[0.02] overflow-hidden transition-colors">
 	<button
 		type="button"
-		class="w-full flex items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.03]"
+		class="w-full flex items-center justify-between gap-4 px-5 py-4 sm:px-6 text-left transition-colors hover:bg-[color-mix(in_srgb,var(--btn-plain-bg-hover)_45%,transparent)] cursor-pointer"
 		aria-expanded={expanded}
 		onclick={() => (expanded = !expanded)}
 	>
-		<div class="min-w-0">
-			<div class="flex items-center gap-2 font-bold text-90">
-				<Icon icon="material-symbols:add-link-rounded" class="text-xl text-[var(--primary)] shrink-0" />
-				<span>{copy.ctaTitle}</span>
+		<div class="flex items-center gap-3.5 min-w-0">
+			<div
+				aria-hidden="true"
+				class="friend-badge-icon shrink-0 flex h-10 w-10 items-center justify-center rounded-xl text-[var(--primary)]"
+			>
+				<Icon icon="material-symbols:add-link-rounded" class="text-[1.3rem]" />
 			</div>
-			<p class="mt-0.5 text-xs sm:text-sm text-50 leading-relaxed">
-				{copy.ctaDesc}
-			</p>
+			<div class="min-w-0">
+				<h2 class="m-0 font-serif text-[1.05rem] font-bold text-90 leading-snug">
+					{copy.ctaTitle}
+				</h2>
+				<p class="m-0 mt-0.5 text-xs sm:text-[0.82rem] text-50 leading-relaxed">
+					{copy.ctaDesc}
+				</p>
+			</div>
 		</div>
-		<span class="shrink-0 inline-flex items-center gap-1 rounded-xl bg-[var(--primary)]/12 px-3 py-1.5 text-xs font-semibold text-[var(--primary)]">
-			{expanded ? copy.toggleClose : copy.toggleOpen}
+		<span
+			class="shrink-0 inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] hover:bg-[color-mix(in_srgb,var(--primary)_16%,transparent)] px-3.5 py-1.5 text-xs font-semibold text-[var(--primary)] transition-colors"
+		>
+			<span>{expanded ? copy.toggleClose : copy.toggleOpen}</span>
 			<Icon
 				icon="material-symbols:keyboard-arrow-down-rounded"
 				class="text-base transition-transform duration-200 {expanded ? 'rotate-180' : ''}"
@@ -294,101 +312,102 @@ function resetForm() {
 	</button>
 
 	{#if expanded}
-		<div transition:slide={{ duration: 220 }} class="border-t border-black/[0.06] dark:border-white/[0.08] px-5 py-5">
+		<div
+			transition:slide={{ duration: 220 }}
+			class="border-t border-black/[0.06] dark:border-white/[0.07] px-5 py-5 sm:px-6 sm:py-6"
+		>
 			{#if status === "success"}
-				<div class="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.07] p-4">
-					<div class="flex items-center gap-2 font-bold text-emerald-700 dark:text-emerald-300">
-						<Icon icon="material-symbols:check-circle-rounded" class="text-xl" />
-						<span>{copy.successTitle}</span>
+				<div class="flex flex-col items-center text-center py-3">
+					<div
+						class="friend-badge-icon w-12 h-12 rounded-2xl flex items-center justify-center mb-3.5 text-[var(--primary)]"
+					>
+						<Icon icon="material-symbols:check-circle-outline-rounded" class="text-[1.7rem]" />
 					</div>
-					<p class="mt-1 text-sm text-75">{copy.successDesc}</p>
-					<div class="mt-4 flex flex-wrap items-center gap-2.5">
+					<h3 class="m-0 font-serif text-lg font-bold text-90">
+						{copy.successTitle}
+					</h3>
+					<p class="m-0 mt-1.5 text-sm text-50 leading-relaxed max-w-md">
+						{copy.successDesc}
+					</p>
+					<div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
 						{#if prUrl}
 							<a
 								href={prUrl}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="inline-flex items-center gap-1.5 rounded-xl bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+								class="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-5 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 active:scale-[0.98]"
 							>
 								<span>{copy.viewPr}{prNumber ? ` #${prNumber}` : ""}</span>
-								<Icon icon="material-symbols:open-in-new-rounded" class="text-base" />
+								<Icon icon="material-symbols:arrow-outward-rounded" class="text-base" />
 							</a>
 						{/if}
 						<button
 							type="button"
 							onclick={resetForm}
-							class="rounded-xl border border-black/[0.1] dark:border-white/[0.14] px-4 py-2 text-sm font-medium text-75 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
+							class="rounded-full bg-[color-mix(in_srgb,var(--primary)_8%,transparent)] hover:bg-[color-mix(in_srgb,var(--primary)_14%,transparent)] px-4 py-2 text-sm font-medium text-[var(--primary)] transition-colors cursor-pointer"
 						>
 							{copy.reset}
 						</button>
 					</div>
 				</div>
 			{:else if status === "needs_confirmation" && report}
-				<div class="rounded-xl border border-amber-500/30 bg-amber-500/[0.08] p-4">
-					<div class="flex items-center gap-2 font-bold text-amber-800 dark:text-amber-300">
-						<Icon icon="material-symbols:warning-rounded" class="text-xl" />
-						<span>{copy.confirmTitle}</span>
+				<div class="space-y-4">
+					<div class="flex items-start gap-3">
+						<div
+							aria-hidden="true"
+							class="friend-badge-icon shrink-0 mt-0.5 flex h-9 w-9 items-center justify-center rounded-xl text-[var(--primary)]"
+						>
+							<Icon icon="material-symbols:info-outline-rounded" class="text-xl" />
+						</div>
+						<div class="min-w-0">
+							<h3 class="m-0 font-serif text-base font-bold text-90 leading-snug">
+								{copy.confirmTitle}
+							</h3>
+							<p class="m-0 mt-1 text-xs sm:text-sm text-50 leading-relaxed">
+								{copy.confirmDesc}
+							</p>
+						</div>
 					</div>
-					<p class="mt-1 text-xs sm:text-sm text-75 leading-relaxed">
-						{copy.confirmDesc}
-					</p>
 
-					<div class="mt-3 grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
-						<div class="rounded-lg bg-white/60 dark:bg-black/20 px-2.5 py-2">
-							<div class="text-50">{copy.labelBacklink}</div>
-							<div class="mt-0.5 font-semibold {report.backlinkFound ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-300'}">
-								{report.backlinkFound ? copy.statusPass : copy.statusWarn}
+					<div class="rounded-xl border border-black/[0.06] dark:border-white/[0.08] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)] divide-y divide-black/[0.05] dark:divide-white/[0.06]">
+						{#each checkItems as item}
+							<div class="flex items-center justify-between gap-3 px-3.5 py-2 text-xs sm:text-[0.82rem]">
+								<span class="text-75">{item.label}</span>
+								<span
+									class="inline-flex items-center gap-1.5 font-medium {item.ok ? 'text-[var(--primary)]' : 'text-75'}"
+								>
+									<span
+										class="h-1.5 w-1.5 rounded-full {item.ok ? 'bg-[var(--primary)]' : 'bg-black/30 dark:bg-white/35'}"
+									></span>
+									{item.ok ? copy.statusPass : copy.statusWarn}
+								</span>
 							</div>
-						</div>
-						<div class="rounded-lg bg-white/60 dark:bg-black/20 px-2.5 py-2">
-							<div class="text-50">{copy.labelNofollow}</div>
-							<div class="mt-0.5 font-semibold {!report.hasNofollow ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-300'}">
-								{!report.hasNofollow ? copy.statusPass : copy.statusWarn}
-							</div>
-						</div>
-						<div class="rounded-lg bg-white/60 dark:bg-black/20 px-2.5 py-2">
-							<div class="text-50">{copy.labelChallenge}</div>
-							<div class="mt-0.5 font-semibold {!report.botChallengeDetected ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-300'}">
-								{!report.botChallengeDetected ? copy.statusPass : copy.statusWarn}
-							</div>
-						</div>
-						<div class="rounded-lg bg-white/60 dark:bg-black/20 px-2.5 py-2">
-							<div class="text-50">{copy.labelHidden}</div>
-							<div class="mt-0.5 font-semibold {!report.hasHiddenStyle ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-300'}">
-								{!report.hasHiddenStyle ? copy.statusPass : copy.statusWarn}
-							</div>
-						</div>
-						<div class="rounded-lg bg-white/60 dark:bg-black/20 px-2.5 py-2">
-							<div class="text-50">{copy.labelIcon}</div>
-							<div class="mt-0.5 font-semibold {report.iconOk ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-300'}">
-								{report.iconOk ? copy.statusPass : copy.statusWarn}
-							</div>
-						</div>
+						{/each}
 					</div>
 
 					{#if report.warnings.length > 0}
-						<ul class="mt-3 space-y-1 text-xs sm:text-sm text-75 list-disc pl-5">
+						<ul class="m-0 space-y-1.5 pl-4 text-xs sm:text-[0.82rem] text-75 leading-relaxed list-disc marker:text-[var(--primary)]/50">
 							{#each report.warnings as warning}
 								<li>{warning}</li>
 							{/each}
 						</ul>
 					{/if}
 
-					<div class="mt-4 flex flex-wrap items-center gap-2.5">
-						<button
-							type="button"
-							onclick={() => submitApplication(true)}
-							class="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-						>
-							<Icon icon="material-symbols:check-rounded" class="text-base" />
-							<span>{copy.confirmProceed}</span>
-						</button>
+					<div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
 						<button
 							type="button"
 							onclick={() => (status = "idle")}
-							class="rounded-xl border border-black/[0.1] dark:border-white/[0.14] px-4 py-2 text-sm font-medium text-75 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
+							class="rounded-full bg-[color-mix(in_srgb,var(--btn-plain-bg-hover)_75%,transparent)] hover:bg-[var(--btn-plain-bg-hover)] px-4 py-2 text-sm font-medium text-75 transition-colors cursor-pointer"
 						>
 							{copy.confirmBack}
+						</button>
+						<button
+							type="button"
+							onclick={() => submitApplication(true)}
+							class="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-5 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 active:scale-[0.98] cursor-pointer"
+						>
+							<span>{copy.confirmProceed}</span>
+							<Icon icon="material-symbols:arrow-forward-rounded" class="text-base" />
 						</button>
 					</div>
 				</div>
@@ -404,77 +423,79 @@ function resetForm() {
 
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 						<label class="block">
-							<span class="block text-xs font-semibold text-75 mb-1.5">{copy.siteTitle} *</span>
+							<span class="block text-xs font-medium text-75 mb-1.5">{copy.siteTitle}</span>
 							<input
 								type="text"
 								required
 								maxlength="60"
 								placeholder={copy.siteTitlePlaceholder}
 								bind:value={siteTitle}
-								class="w-full rounded-xl border border-black/[0.1] dark:border-white/[0.12] bg-white/70 dark:bg-black/20 px-3.5 py-2 text-sm text-90 placeholder:text-black/30 dark:placeholder:text-white/30 outline-none focus:border-[var(--primary)]"
+								class="friend-input"
 							/>
 						</label>
 
 						<label class="block">
-							<span class="block text-xs font-semibold text-75 mb-1.5">{copy.siteUrl} *</span>
+							<span class="block text-xs font-medium text-75 mb-1.5">{copy.siteUrl}</span>
 							<input
 								type="url"
 								required
 								placeholder={copy.siteUrlPlaceholder}
 								bind:value={siteUrl}
-								class="w-full rounded-xl border border-black/[0.1] dark:border-white/[0.12] bg-white/70 dark:bg-black/20 px-3.5 py-2 text-sm text-90 placeholder:text-black/30 dark:placeholder:text-white/30 outline-none focus:border-[var(--primary)]"
+								class="friend-input"
 							/>
 						</label>
 					</div>
 
 					<label class="block">
-						<span class="block text-xs font-semibold text-75 mb-1.5">{copy.siteDesc} *</span>
+						<span class="block text-xs font-medium text-75 mb-1.5">{copy.siteDesc}</span>
 						<input
 							type="text"
 							required
 							maxlength="160"
 							placeholder={copy.siteDescPlaceholder}
 							bind:value={siteDesc}
-							class="w-full rounded-xl border border-black/[0.1] dark:border-white/[0.12] bg-white/70 dark:bg-black/20 px-3.5 py-2 text-sm text-90 placeholder:text-black/30 dark:placeholder:text-white/30 outline-none focus:border-[var(--primary)]"
+							class="friend-input"
 						/>
 					</label>
 
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 						<label class="block">
-							<span class="block text-xs font-semibold text-75 mb-1.5">{copy.siteIcon} *</span>
+							<span class="block text-xs font-medium text-75 mb-1.5">{copy.siteIcon}</span>
 							<input
 								type="url"
 								required
 								placeholder={copy.siteIconPlaceholder}
 								bind:value={siteIcon}
-								class="w-full rounded-xl border border-black/[0.1] dark:border-white/[0.12] bg-white/70 dark:bg-black/20 px-3.5 py-2 text-sm text-90 placeholder:text-black/30 dark:placeholder:text-white/30 outline-none focus:border-[var(--primary)]"
+								class="friend-input"
 							/>
 						</label>
 
 						<label class="block">
-							<span class="block text-xs font-semibold text-75 mb-1.5">{copy.backlinkPageUrl}</span>
+							<span class="block text-xs font-medium text-75 mb-1.5">{copy.backlinkPageUrl}</span>
 							<input
 								type="url"
 								placeholder={copy.backlinkPageUrlPlaceholder}
 								bind:value={backlinkPageUrl}
-								class="w-full rounded-xl border border-black/[0.1] dark:border-white/[0.12] bg-white/70 dark:bg-black/20 px-3.5 py-2 text-sm text-90 placeholder:text-black/30 dark:placeholder:text-white/30 outline-none focus:border-[var(--primary)]"
+								class="friend-input"
 							/>
 						</label>
 					</div>
 
 					<label class="block">
-						<span class="block text-xs font-semibold text-75 mb-1.5">{copy.contactEmail}</span>
+						<span class="block text-xs font-medium text-75 mb-1.5">{copy.contactEmail}</span>
 						<input
 							type="email"
 							placeholder={copy.contactEmailPlaceholder}
 							bind:value={contactEmail}
-							class="w-full rounded-xl border border-black/[0.1] dark:border-white/[0.12] bg-white/70 dark:bg-black/20 px-3.5 py-2 text-sm text-90 placeholder:text-black/30 dark:placeholder:text-white/30 outline-none focus:border-[var(--primary)]"
+							class="friend-input"
 						/>
 					</label>
 
 					{#if status === "error" && errorMessage}
-						<div class="flex items-start gap-2 rounded-xl border border-red-500/25 bg-red-500/[0.07] px-3.5 py-2.5 text-sm text-red-700 dark:text-red-300">
-							<Icon icon="material-symbols:error-outline-rounded" class="text-lg shrink-0 mt-0.5" />
+						<div
+							class="flex items-start gap-2 rounded-xl border border-[color-mix(in_srgb,var(--primary)_24%,transparent)] bg-[color-mix(in_srgb,var(--primary)_7%,transparent)] px-3.5 py-2.5 text-sm text-75"
+						>
+							<Icon icon="material-symbols:info-outline-rounded" class="text-lg shrink-0 mt-0.5 text-[var(--primary)]" />
 							<span>{errorMessage}</span>
 						</div>
 					{/if}
@@ -483,14 +504,14 @@ function resetForm() {
 						<button
 							type="submit"
 							disabled={status === "submitting"}
-							class="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+							class="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-60 cursor-pointer"
 						>
 							{#if status === "submitting"}
 								<Icon icon="svg-spinners:ring-resize" class="text-base" />
 								<span>{copy.submitting}</span>
 							{:else}
-								<Icon icon="material-symbols:send-rounded" class="text-base" />
 								<span>{copy.submit}</span>
+								<Icon icon="material-symbols:arrow-forward-rounded" class="text-base" />
 							{/if}
 						</button>
 					</div>
@@ -498,4 +519,56 @@ function resetForm() {
 			{/if}
 		</div>
 	{/if}
-</div>
+</section>
+
+<style>
+	.friend-badge-icon {
+		background: linear-gradient(
+			135deg,
+			color-mix(in srgb, var(--primary) 16%, transparent),
+			color-mix(in srgb, var(--md-sys-color-tertiary, var(--primary)) 16%, transparent)
+		);
+		box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--primary) 26%, transparent);
+	}
+
+	.friend-input {
+		width: 100%;
+		border-radius: 0.75rem;
+		border: 1px solid rgb(0 0 0 / 0.08);
+		background: rgb(255 255 255 / 0.6);
+		padding: 0.55rem 0.85rem;
+		font-size: 0.875rem;
+		color: rgb(0 0 0 / 0.85);
+		outline: none;
+		transition:
+			border-color 180ms ease,
+			box-shadow 180ms ease,
+			background-color 180ms ease;
+	}
+
+	.friend-input::placeholder {
+		color: rgb(0 0 0 / 0.32);
+	}
+
+	.friend-input:focus {
+		border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent);
+		background: rgb(255 255 255 / 0.88);
+	}
+
+	:global(.dark) .friend-input {
+		border-color: rgb(255 255 255 / 0.1);
+		background: rgb(0 0 0 / 0.18);
+		color: rgb(255 255 255 / 0.9);
+	}
+
+	:global(.dark) .friend-input::placeholder {
+		color: rgb(255 255 255 / 0.32);
+	}
+
+	:global(.dark) .friend-input:focus {
+		border-color: color-mix(in srgb, var(--primary) 60%, transparent);
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+		background: rgb(0 0 0 / 0.28);
+	}
+</style>

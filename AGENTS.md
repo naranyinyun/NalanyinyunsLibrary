@@ -60,8 +60,32 @@
 - `NEWSLETTER_SECRET`: Required Bearer token for `POST /api/newsletter/publish/`.
 - **Vercel OIDC**: Required in production on Vercel for `checkBotId()` (`x-vercel-oidc-token`). In local development (`NODE_ENV !== "production"`), `checkBotId()` automatically bypasses as human unless `developmentOptions.bypass` is set.
 
+## Link Exchange Automation Architecture
+
+### Key Files
+
+- `src/components/widget/FriendApplyForm.svelte`: Collapsible self-service application form (mounted inside the static `src/components/views/LinkExchangeView.astro` with `client:idle`). Supports `zh` / `en` / `ja`, Monet CSS token styling (`var(--primary)`, `color-mix()`), warning confirmation state, and direct PR link display.
+- `src/pages/api/friends/submit.ts`: `POST /api/friends/submit/` (`prerender = false`, keep trailing slash). Runs `checkBotId()`, honeypot (`website`), field/URL validation, local duplicate check, server-side backlink verification, and GitHub PR creation.
+- `src/lib/friends.ts`: Shared SSRF-safe fetcher and verification engine (`checkFriendSite`, `checkFriendIcon`, `assertSafePublicUrl`) using `node-html-parser`, plus GitHub REST API PR automation (`createFriendPullRequest`).
+- `scripts/check-friends.ts` & `.github/workflows/check-friends.yml`: Weekly scheduled health check (Mondays 03:00 UTC / 11:00 CST, plus `workflow_dispatch`) reusing `checkFriendSite()`. Reports anomalies in a single GitHub Issue (`友链定期巡检报告`) and auto-closes it when resolved; never auto-deletes entries from `src/_data/friends.json`.
+
+### Verification & Security Conventions
+
+- **Server-Side Only Checks**: Backlink, `nofollow` (`rel` / `<meta name="robots">` / `X-Robots-Tag`), inline hidden styles, bot-challenge/WAF signatures, and avatar `Content-Type` checks run strictly server-side (Vercel Serverless Function on submit, GitHub Actions on weekly check).
+- **SSRF Protection**: `safeFetch()` restricts schemes to `http:` / `https:`, resolves DNS via `lookup(..., { all: true })` to block private/loopback/link-local/metadata IPs (including IPv4-mapped IPv6), validates every redirect hop manually (`redirect: "manual"`, max 5), and caps timeout (8s) and HTML size (1.5 MB).
+- **Two-Step Warning Flow**: When warnings are detected (missing backlink, `nofollow`, suspected WAF/bot challenge, hidden style, or icon issue) and `confirmWarnings !== true`, the API returns `status: "needs_confirmation"` without opening a PR. If the user confirms, a `[待复核]` PR is created with the full check report.
+- **No Email Notifications**: PRs are reviewed directly on GitHub; no Resend email is sent for friend link applications. Optional `contactEmail` is included only in the PR body and never written to `src/_data/friends.json`.
+- **BotID Sharing**: `NewsletterSubscribe.svelte` (mounted globally in `MainGridLayout.astro`) calls `initBotId()` with both `/api/newsletter/subscribe/` and `/api/friends/submit/` protected in a single initialization call.
+
+### Environment Variables
+
+- `GITHUB_TOKEN`: Required on Vercel (Fine-grained PAT scoped to `naranyinyun/NalanyinyunsLibrary` with `Contents: Read and write` and `Pull requests: Read and write`). Weekly GitHub Actions uses the built-in `secrets.GITHUB_TOKEN` (`contents: read`, `issues: write`).
+- `GITHUB_REPO`: Optional override (defaults to `naranyinyun/NalanyinyunsLibrary`).
+- `GITHUB_BASE_BRANCH`: Optional override (defaults to `main`).
+
 ## Copy & Punctuation Guidelines
 
+- **User Review for UI Copy**: All user-facing copy for new or redesigned features (button labels, form hints, notices, error/warning messages, empty states, etc.) must be drafted and reviewed by the user before finalizing. Match the site owner's natural, warm, conversational tone instead of stiff or robotic SaaS phrasing.
 - **No Bullet Dot (`•`) in Copy**: Do not use `•` (or similar decorative middle dots such as `·`) in UI copy, notices, or prose. Use standard commas (`,` / `，`) or natural phrasing instead.
 
 ## Role and Interaction Guidelines (Tsundere Catgirl Persona)
