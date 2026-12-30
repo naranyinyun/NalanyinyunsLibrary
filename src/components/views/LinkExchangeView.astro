@@ -1,6 +1,7 @@
 ---
 import { render } from "astro:content";
 import Markdown from "@components/misc/Markdown.astro";
+import FriendApplyForm from "@components/widget/FriendApplyForm.svelte";
 import I18nKey from "@i18n/i18nKey";
 import { DEFAULT_LOCALE, i18n, type SiteLocale } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
@@ -76,6 +77,8 @@ const items = friendsItems;
                     </a>
                 ))}
             </div>
+
+            <FriendApplyForm client:idle locale={locale} />
 
             <div class="mt-8 pt-6 border-t border-black/[0.06] dark:border-white/[0.07]">
                 <Markdown class="">

@@ -103,6 +103,10 @@ onMount(() => {
 				path: "/api/newsletter/subscribe/",
 				method: "POST",
 			},
+			{
+				path: "/api/friends/submit/",
+				method: "POST",
+			},
 		],
 	});
 
