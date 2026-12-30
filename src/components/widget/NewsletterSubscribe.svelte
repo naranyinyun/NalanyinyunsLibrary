@@ -75,10 +75,8 @@ let emailInput = $state<HTMLInputElement | undefined>(undefined);
 
 function portal(node: HTMLElement) {
 	document.body.appendChild(node);
-	return {
-		destroy() {
-			node.remove();
-		},
+	return () => {
+		node.remove();
 	};
 }
 
@@ -168,16 +166,20 @@ async function handleSubmit(event: SubmitEvent) {
 
 {#if isOpen}
 	<div
-		use:portal
+		{@attach portal}
 		transition:fade={{ duration: 180 }}
 		role="dialog"
 		aria-modal="true"
 		aria-labelledby="newsletter-modal-title"
+		tabindex="-1"
 		class="fixed inset-0 z-[9999] flex items-center justify-center p-4
 		bg-black/45 dark:bg-black/65 backdrop-blur-sm
 		pointer-events-auto overscroll-contain overflow-y-auto"
 		onclick={(e) => {
 			if (e.target === e.currentTarget) closeModal();
+		}}
+		onkeydown={(e) => {
+			if (e.key === "Escape") closeModal();
 		}}
 	>
 		<div
@@ -229,7 +231,7 @@ async function handleSubmit(event: SubmitEvent) {
 					<div class="flex items-center gap-3 mb-3">
 						<div
 							class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0
-							bg-[var(--primary)]/12 text-[var(--primary)]"
+							bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] text-[var(--primary)]"
 						>
 							<Icon icon="material-symbols:mail-outline-rounded" class="text-2xl" />
 						</div>
@@ -285,7 +287,7 @@ async function handleSubmit(event: SubmitEvent) {
 									text-black/85 dark:text-white/90
 									placeholder:text-black/35 dark:placeholder:text-white/35
 									border border-black/10 dark:border-white/10
-									focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20
+									focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_20%,transparent)]
 									transition-all"
 								/>
 							</div>

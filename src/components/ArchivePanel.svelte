@@ -21,20 +21,29 @@ interface Group {
 	posts: Post[];
 }
 
-export let tags: string[] = [];
-export let categories: string[] = [];
-export let sortedPosts: Post[] = [];
-export let locale: SiteLocale = DEFAULT_LOCALE;
+interface Props {
+	tags?: string[];
+	categories?: string[];
+	sortedPosts?: Post[];
+	locale?: SiteLocale;
+}
+
+let {
+	tags: initialTags = [],
+	categories: initialCategories = [],
+	sortedPosts = [],
+	locale = DEFAULT_LOCALE,
+}: Props = $props();
 
 const params = new URLSearchParams(window.location.search);
-tags = params.has("tag") ? params.getAll("tag") : [];
-categories = params.has("category") ? params.getAll("category") : [];
+const tags = params.has("tag") ? params.getAll("tag") : [];
+const categories = params.has("category") ? params.getAll("category") : [];
 const uncategorized = params.get("uncategorized");
 const hasActiveFilter =
 	tags.length > 0 || categories.length > 0 || Boolean(uncategorized);
 
-let groups: Group[] = [];
-let matchedCount = 0;
+let groups = $state<Group[]>([]);
+let matchedCount = $state(0);
 
 function formatDate(date: Date) {
 	const d = date instanceof Date ? date : new Date(date);
@@ -119,12 +128,12 @@ onMount(async () => {
 
 	<!-- Active filter banner -->
 	{#if hasActiveFilter}
-		<div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--primary)]/20 bg-[var(--primary)]/[0.06] px-4 py-3 text-xs sm:text-sm">
+		<div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[color-mix(in_srgb,var(--primary)_20%,transparent)] bg-[color-mix(in_srgb,var(--primary)_6%,transparent)] px-4 py-3 text-xs sm:text-sm">
 			<div class="flex flex-wrap items-center gap-2 min-w-0">
 				{#if tags.length > 0}
 					<span class="font-medium text-50">{i18n(I18nKey.archiveFilterByTag, locale)}:</span>
 					{#each tags as tag}
-						<span class="inline-flex items-center rounded-full bg-[var(--primary)]/12 px-2.5 py-0.5 text-xs font-semibold text-[var(--primary)]">
+						<span class="inline-flex items-center rounded-full bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] px-2.5 py-0.5 text-xs font-semibold text-[var(--primary)]">
 							#{tag}
 						</span>
 					{/each}
@@ -132,21 +141,21 @@ onMount(async () => {
 				{#if categories.length > 0}
 					<span class="font-medium text-50">{i18n(I18nKey.archiveFilterByCategory, locale)}:</span>
 					{#each categories as cat}
-						<span class="inline-flex items-center rounded-full bg-[var(--primary)]/12 px-2.5 py-0.5 text-xs font-semibold text-[var(--primary)]">
+						<span class="inline-flex items-center rounded-full bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] px-2.5 py-0.5 text-xs font-semibold text-[var(--primary)]">
 							{cat}
 						</span>
 					{/each}
 				{/if}
 				{#if uncategorized}
 					<span class="font-medium text-50">{i18n(I18nKey.archiveFilterByCategory, locale)}:</span>
-					<span class="inline-flex items-center rounded-full bg-[var(--primary)]/12 px-2.5 py-0.5 text-xs font-semibold text-[var(--primary)]">
+					<span class="inline-flex items-center rounded-full bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] px-2.5 py-0.5 text-xs font-semibold text-[var(--primary)]">
 						{i18n(I18nKey.uncategorized, locale)}
 					</span>
 				{/if}
 			</div>
 			<a
 				href={url("/archive/", locale)}
-				class="shrink-0 inline-flex items-center gap-1 rounded-full bg-[var(--card-bg)] border border-black/[0.08] dark:border-white/[0.1] px-3 py-1 text-xs font-semibold text-75 hover:text-[var(--primary)] hover:border-[var(--primary)]/40 transition-colors"
+				class="shrink-0 inline-flex items-center gap-1 rounded-full bg-[var(--card-bg)] border border-black/[0.08] dark:border-white/[0.1] px-3 py-1 text-xs font-semibold text-75 hover:text-[var(--primary)] hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] transition-colors"
 			>
 				<Icon icon="material-symbols:close-rounded" class="text-sm" />
 				<span>{i18n(I18nKey.archiveClearFilter, locale)}</span>

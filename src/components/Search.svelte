@@ -47,10 +47,8 @@ const fakeResult: SearchResult[] = [
 
 function portal(node: HTMLElement) {
 	document.body.appendChild(node);
-	return {
-		destroy() {
-			node.remove();
-		},
+	return () => {
+		node.remove();
 	};
 }
 
@@ -283,7 +281,7 @@ onMount(() => {
 <!-- Centered Command Palette -->
 {#if isOpen}
 	<div
-		use:portal
+		{@attach portal}
 		id="search-panel"
 		transition:fade={{ duration: 150 }}
 		role="dialog"
@@ -390,7 +388,7 @@ onMount(() => {
 								}}
 								class="group flex items-start justify-between gap-3 rounded-xl px-3.5 py-2.5 transition-colors {i === selectedIndex
 									? 'bg-[var(--btn-plain-bg-hover)]'
-									: 'hover:bg-[var(--btn-plain-bg-hover)]/70'}"
+									: 'hover:bg-[color-mix(in_srgb,var(--btn-plain-bg-hover)_70%,transparent)]'}"
 							>
 								<div class="min-w-0 flex-1">
 									<div
