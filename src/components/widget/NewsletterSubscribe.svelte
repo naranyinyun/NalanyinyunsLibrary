@@ -66,6 +66,8 @@ const copy = $derived(
 				},
 );
 
+const NEWSLETTER_HASH = "#newsletter";
+
 let isOpen = $state(false);
 let email = $state("");
 let website = $state("");
@@ -80,8 +82,24 @@ function portal(node: HTMLElement) {
 	};
 }
 
+function openModal() {
+	isOpen = true;
+	if (status !== "success") {
+		status = "idle";
+		message = "";
+		void tick().then(() => emailInput?.focus());
+	}
+}
+
 function closeModal() {
 	isOpen = false;
+	if (window.location.hash === NEWSLETTER_HASH) {
+		history.replaceState(
+			null,
+			"",
+			window.location.pathname + window.location.search,
+		);
+	}
 }
 
 $effect(() => {
@@ -111,11 +129,15 @@ onMount(() => {
 	});
 
 	const handleToggle = () => {
-		isOpen = !isOpen;
-		if (isOpen && status !== "success") {
-			status = "idle";
-			message = "";
-			void tick().then(() => emailInput?.focus());
+		if (isOpen) {
+			closeModal();
+		} else {
+			openModal();
+		}
+	};
+	const syncFromHash = () => {
+		if (window.location.hash === NEWSLETTER_HASH) {
+			openModal();
 		}
 	};
 	const handleKeydown = (e: KeyboardEvent) => {
@@ -124,9 +146,12 @@ onMount(() => {
 		}
 	};
 	window.addEventListener("toggle-newsletter", handleToggle);
+	window.addEventListener("hashchange", syncFromHash);
 	window.addEventListener("keydown", handleKeydown);
+	syncFromHash();
 	return () => {
 		window.removeEventListener("toggle-newsletter", handleToggle);
+		window.removeEventListener("hashchange", syncFromHash);
 		window.removeEventListener("keydown", handleKeydown);
 	};
 });
