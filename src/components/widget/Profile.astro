@@ -58,12 +58,12 @@ const locale = getLocaleFromPath(Astro.url.pathname);
         <div class="flex flex-wrap gap-2 justify-start sm:justify-end shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-black/[0.06] dark:border-white/[0.07] w-full sm:w-auto">
             {config.links.length > 1 && config.links.map(item =>
                     <a rel="me" aria-label={item.name} href={item.url} target="_blank"
-                       class="flex items-center justify-center h-9 w-9 rounded-full border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.04] text-75 hover:border-[var(--primary)]/40 hover:bg-[var(--primary)]/10 hover:text-[var(--primary)] active:scale-90 transition-all duration-200">
+                       class="flex items-center justify-center h-9 w-9 rounded-full border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.04] text-75 hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] hover:text-[var(--primary)] active:scale-90 transition-all duration-200">
                         <Icon name={item.icon} class="text-[1.15rem]"></Icon>
                     </a>
             )}
             {config.links.length == 1 && <a rel="me" aria-label={config.links[0].name} href={config.links[0].url} target="_blank"
-                                            class="flex items-center justify-center h-9 gap-2 px-4 rounded-full border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.04] text-75 hover:border-[var(--primary)]/40 hover:bg-[var(--primary)]/10 hover:text-[var(--primary)] font-semibold text-sm active:scale-95 transition-all duration-200">
+                                            class="flex items-center justify-center h-9 gap-2 px-4 rounded-full border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.04] text-75 hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] hover:text-[var(--primary)] font-semibold text-sm active:scale-95 transition-all duration-200">
                 <Icon name={config.links[0].icon} class="text-[1.15rem]"></Icon>
                 {config.links[0].name}
             </a>}

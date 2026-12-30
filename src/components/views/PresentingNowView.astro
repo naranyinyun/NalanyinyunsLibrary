@@ -74,7 +74,7 @@ const presentingDescription = latest
 				</div>
 				<div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
 					{previousRecommendations.map((recommendation) => (
-						<article class="group flex min-w-0 gap-4 rounded-2xl border border-black/10 bg-[var(--card-bg)] p-4 transition hover:-translate-y-1 hover:border-[var(--primary)]/50 dark:border-white/10">
+						<article class="group flex min-w-0 gap-4 rounded-2xl border border-black/10 bg-[var(--card-bg)] p-4 transition hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] dark:border-white/10">
 							<a href={recommendation.url} target="_blank" rel="noreferrer" aria-label={`${i18n(I18nKey.presentingNowListenAppleMusic, locale)} ${recommendation.title}`} class="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-black/5">
 								<img src={recommendation.artwork} alt={`${recommendation.album} ${i18n(I18nKey.presentingNowCoverAlt, locale)}`} loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
 							</a>

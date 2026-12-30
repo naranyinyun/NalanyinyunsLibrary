@@ -201,7 +201,7 @@ const breadcrumbJsonLd = {
                             <a
                                 href={getTagUrl(tag, locale)}
                                 aria-label={`View all posts with the ${tag.trim()} tag`}
-                                class="rounded-full px-2.5 py-0.5 text-xs font-medium bg-black/[0.04] dark:bg-white/[0.06] text-50 hover:text-[var(--primary)] hover:bg-[var(--primary)]/10 transition-colors whitespace-nowrap"
+                                class="rounded-full px-2.5 py-0.5 text-xs font-medium bg-black/[0.04] dark:bg-white/[0.06] text-50 hover:text-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] transition-colors whitespace-nowrap"
                             >
                                 #{tag.trim()}
                             </a>
@@ -260,7 +260,7 @@ const breadcrumbJsonLd = {
             {entry.data.nextSlug ? (
                 <a
                     href={getPostUrlBySlug(entry.data.nextSlug, locale)}
-                    class="btn-card group rounded-[var(--radius-large)] px-5 py-4 !flex !flex-col !items-start gap-1.5 text-left hover:border-[var(--primary)]/35 dark:hover:border-[var(--primary)]/30 active:scale-[0.99] transition-all min-w-0"
+                    class="btn-card group rounded-[var(--radius-large)] px-5 py-4 !flex !flex-col !items-start gap-1.5 text-left hover:border-[color-mix(in_srgb,var(--primary)_35%,transparent)] dark:hover:border-[color-mix(in_srgb,var(--primary)_30%,transparent)] active:scale-[0.99] transition-all min-w-0"
                 >
                     <span class="inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-black/45 dark:text-white/45 group-hover:text-[var(--primary)] transition-colors">
                         <Icon name="material-symbols:arrow-back-rounded" class="text-sm transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -277,7 +277,7 @@ const breadcrumbJsonLd = {
             {entry.data.prevSlug ? (
                 <a
                     href={getPostUrlBySlug(entry.data.prevSlug, locale)}
-                    class="btn-card group rounded-[var(--radius-large)] px-5 py-4 !flex !flex-col !items-end gap-1.5 text-right hover:border-[var(--primary)]/35 dark:hover:border-[var(--primary)]/30 active:scale-[0.99] transition-all min-w-0"
+                    class="btn-card group rounded-[var(--radius-large)] px-5 py-4 !flex !flex-col !items-end gap-1.5 text-right hover:border-[color-mix(in_srgb,var(--primary)_35%,transparent)] dark:hover:border-[color-mix(in_srgb,var(--primary)_30%,transparent)] active:scale-[0.99] transition-all min-w-0"
                 >
                     <span class="inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-black/45 dark:text-white/45 group-hover:text-[var(--primary)] transition-colors">
                         <span>{i18n(I18nKey.nextPost, locale)}</span>

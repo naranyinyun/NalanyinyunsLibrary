@@ -46,7 +46,7 @@ const notes = await Promise.all(
 						<time datetime={entry.data.published.toISOString()} class="mb-2 block text-xs md:text-sm font-medium text-50 tabular-nums md:absolute md:-left-36 md:top-1.5 md:mb-0 md:w-28 md:text-right">
 							{formatDateLocalized(entry.data.published, locale)}
 						</time>
-						<div class="rounded-[var(--radius-large)] border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.015] dark:bg-white/[0.025] px-5 py-5 transition-all duration-200 hover:border-[var(--primary)]/30 group-hover:-translate-y-0.5 group-hover:shadow-sm md:px-6">
+						<div class="rounded-[var(--radius-large)] border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.015] dark:bg-white/[0.025] px-5 py-5 transition-all duration-200 hover:border-[color-mix(in_srgb,var(--primary)_30%,transparent)] group-hover:-translate-y-0.5 group-hover:shadow-sm md:px-6">
 							<h2 class="m-0 text-lg md:text-xl font-bold tracking-tight text-90">{entry.data.title}</h2>
 							<div class="custom-md mt-3.5 text-75">
 								<Content />

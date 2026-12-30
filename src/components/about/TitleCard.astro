@@ -11,12 +11,12 @@ const { index, organization, title, titleReading } = Astro.props;
 const indexStr = String(index).padStart(2, "0");
 ---
 
-<article class="title-card group relative isolate overflow-hidden rounded-[calc(var(--radius-large)-0.25rem)] border border-black/[0.08] bg-[var(--btn-regular-bg)] transition duration-300 hover:-translate-y-0.5 hover:border-[var(--primary)]/50 hover:shadow-[0_12px_28px_-18px_var(--primary)] dark:border-white/[0.1]">
+<article class="title-card group relative isolate overflow-hidden rounded-[calc(var(--radius-large)-0.25rem)] border border-black/[0.08] bg-[var(--btn-regular-bg)] transition duration-300 hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] hover:shadow-[0_12px_28px_-18px_var(--primary)] dark:border-white/[0.1]">
   <div class="card-pattern pointer-events-none absolute inset-0 z-0 opacity-40 transition-opacity duration-300 group-hover:opacity-70 dark:opacity-25 dark:group-hover:opacity-45"></div>
   <div class="absolute inset-y-0 left-0 z-0 w-1 bg-gradient-to-b from-transparent via-[var(--primary)] to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-100"></div>
 
   {titleReading && (
-    <div class="title-reading-bg pointer-events-none absolute right-4 top-1/2 z-0 hidden select-none whitespace-nowrap font-serif text-6xl font-bold leading-none tracking-[0.18em] text-[var(--primary)]/[0.09] transition-colors duration-300 group-hover:text-[var(--primary)]/[0.16] sm:block dark:text-[var(--primary)]/[0.14] dark:group-hover:text-[var(--primary)]/[0.22]">
+    <div class="title-reading-bg pointer-events-none absolute right-4 top-1/2 z-0 hidden select-none whitespace-nowrap font-serif text-6xl font-bold leading-none tracking-[0.18em] text-[color:color-mix(in_srgb,var(--primary)_9%,transparent)] transition-colors duration-300 group-hover:text-[color:color-mix(in_srgb,var(--primary)_16%,transparent)] sm:block dark:text-[color:color-mix(in_srgb,var(--primary)_14%,transparent)] dark:group-hover:text-[color:color-mix(in_srgb,var(--primary)_22%,transparent)]">
       {titleReading}
     </div>
   )}
@@ -27,7 +27,7 @@ const indexStr = String(index).padStart(2, "0");
       <span class="mt-1 font-mono text-xl font-bold leading-none text-black/80 transition-colors duration-300 group-hover:text-[var(--primary)] dark:text-white/85 sm:text-2xl">{indexStr}</span>
     </div>
 
-    <div class="mt-1 h-10 w-px shrink-0 bg-[var(--primary)]/25 transition-colors duration-300 group-hover:bg-[var(--primary)]/55 sm:mt-0"></div>
+    <div class="mt-1 h-10 w-px shrink-0 bg-[color-mix(in_srgb,var(--primary)_25%,transparent)] transition-colors duration-300 group-hover:bg-[color-mix(in_srgb,var(--primary)_55%,transparent)] sm:mt-0"></div>
 
     <div class="min-w-0 flex-1">
       <div class="break-words text-[0.6875rem] font-medium leading-relaxed tracking-[0.08em] text-black/60 transition-colors duration-300 group-hover:text-black/80 dark:text-white/60 dark:group-hover:text-white/80 sm:text-xs sm:tracking-[0.12em]">
@@ -39,7 +39,7 @@ const indexStr = String(index).padStart(2, "0");
     </div>
   </div>
 
-  <div class="absolute bottom-0 left-4 right-4 z-10 h-px bg-gradient-to-r from-transparent via-[var(--primary)]/25 to-transparent transition-all duration-300 group-hover:via-[var(--primary)]/60 sm:left-6 sm:right-6"></div>
+  <div class="absolute bottom-0 left-4 right-4 z-10 h-px bg-gradient-to-r from-transparent via-[color-mix(in_srgb,var(--primary)_25%,transparent)] to-transparent transition-all duration-300 group-hover:via-[color-mix(in_srgb,var(--primary)_60%,transparent)] sm:left-6 sm:right-6"></div>
 </article>
 
 <style>

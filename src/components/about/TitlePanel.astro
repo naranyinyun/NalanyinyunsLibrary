@@ -18,13 +18,13 @@ const { entries } = Astro.props;
   <div class="pointer-events-none absolute inset-0 opacity-40 dark:opacity-25 title-panel-pattern"></div>
 
   <header class="relative mb-5 flex items-center gap-2 sm:gap-3">
-    <div class="h-px min-w-4 flex-1 bg-gradient-to-r from-transparent to-[var(--primary)]/40"></div>
+    <div class="h-px min-w-4 flex-1 bg-gradient-to-r from-transparent to-[color-mix(in_srgb,var(--primary)_40%,transparent)]"></div>
     <div class="flex shrink-0 items-center gap-2 text-[var(--primary)]">
       <span class="h-1.5 w-1.5 rotate-45 bg-current opacity-70"></span>
       <span class="font-mono text-[0.625rem] font-semibold uppercase tracking-[0.18em] sm:text-xs sm:tracking-[0.3em]">Roles &amp; Titles</span>
       <span class="h-1.5 w-1.5 rotate-45 bg-current opacity-70"></span>
     </div>
-    <div class="h-px min-w-4 flex-1 bg-gradient-to-l from-transparent to-[var(--primary)]/40"></div>
+    <div class="h-px min-w-4 flex-1 bg-gradient-to-l from-transparent to-[color-mix(in_srgb,var(--primary)_40%,transparent)]"></div>
   </header>
 
   <div class="relative flex flex-col gap-3 sm:gap-4">
@@ -39,9 +39,9 @@ const { entries } = Astro.props;
   </div>
 
   <div class="relative mt-5 flex items-center gap-3" aria-hidden="true">
-    <div class="h-px flex-1 bg-gradient-to-r from-transparent to-[var(--primary)]/25"></div>
-    <div class="h-1 w-1 rotate-45 bg-[var(--primary)]/50"></div>
-    <div class="h-px flex-1 bg-gradient-to-l from-transparent to-[var(--primary)]/25"></div>
+    <div class="h-px flex-1 bg-gradient-to-r from-transparent to-[color-mix(in_srgb,var(--primary)_25%,transparent)]"></div>
+    <div class="h-1 w-1 rotate-45 bg-[color-mix(in_srgb,var(--primary)_50%,transparent)]"></div>
+    <div class="h-px flex-1 bg-gradient-to-l from-transparent to-[color-mix(in_srgb,var(--primary)_25%,transparent)]"></div>
   </div>
 </section>
 

@@ -31,7 +31,7 @@ const sectionEyebrow = active ? "Curated Index" : "Journal Index";
 			href={url("/", locale)}
 			aria-current={!active ? "page" : undefined}
 			class:list={[
-				"inline-flex items-center gap-1.5 rounded-full px-4 py-2 leading-none transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40",
+				"inline-flex items-center gap-1.5 rounded-full px-4 py-2 leading-none transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]",
 				!active
 					? "bg-[var(--card-bg)] text-[var(--primary)] font-semibold"
 					: "text-black/45 dark:text-white/45 hover:text-90 font-medium",
@@ -48,7 +48,7 @@ const sectionEyebrow = active ? "Curated Index" : "Journal Index";
 			href={url("/featured/", locale)}
 			aria-current={active ? "page" : undefined}
 			class:list={[
-				"inline-flex items-center gap-1.5 rounded-full px-4 py-2 leading-none transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40",
+				"inline-flex items-center gap-1.5 rounded-full px-4 py-2 leading-none transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]",
 				active
 					? "bg-[var(--card-bg)] text-[var(--primary)] font-semibold"
 					: "text-black/45 dark:text-white/45 hover:text-90 font-medium",
