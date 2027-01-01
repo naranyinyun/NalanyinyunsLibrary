@@ -1,0 +1,196 @@
+---
+import {
+	getLocaleFromPath,
+	LOCALE_META,
+	type SiteLocale,
+	SUPPORTED_LOCALES,
+} from "@i18n/translation";
+import { switchLocalePath, url } from "@utils/url-utils";
+
+interface Props {
+	class?: string;
+	availableLocales?: SiteLocale[];
+}
+
+const { class: className = "", availableLocales } = Astro.props;
+const currentLocale = getLocaleFromPath(Astro.url.pathname);
+
+const SUGGEST_COPY: Record<
+	SiteLocale,
+	{ message: string; action: string; close: string }
+> = {
+	zh: {
+		message: "馆藏也提供简体中文版本。",
+		action: `切换至${LOCALE_META.zh.label}`,
+		close: "关闭提示",
+	},
+	en: {
+		message: "This collection is also available in English.",
+		action: `Switch to ${LOCALE_META.en.label}`,
+		close: "Dismiss",
+	},
+	ja: {
+		message: "当館の蔵書は日本語版もご用意しています。",
+		action: `${LOCALE_META.ja.label}に切り替える`,
+		close: "閉じる",
+	},
+};
+
+const options = Object.fromEntries(
+	SUPPORTED_LOCALES.filter((loc) => loc !== currentLocale).map((loc) => {
+		const hasTranslatedPage =
+			!availableLocales || availableLocales.includes(loc);
+		return [
+			loc,
+			{
+				available: hasTranslatedPage,
+				href: hasTranslatedPage
+					? switchLocalePath(Astro.url.pathname, loc)
+					: url("/", loc),
+				...SUGGEST_COPY[loc],
+			},
+		];
+	}),
+);
+---
+
+<aside
+	id="language-suggest-bar"
+	role="status"
+	aria-live="polite"
+	data-current-locale={currentLocale}
+	data-lang-options={JSON.stringify(options)}
+	class:list={[
+		"language-suggest-strip hidden w-full rounded-[var(--radius-large)] overflow-hidden bg-[var(--card-bg)]",
+		className,
+	]}
+>
+	<div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 px-5 py-3.5 md:px-6 md:py-3.5">
+		<p
+			id="language-suggest-message"
+			class="m-0 min-w-0 flex-1 text-[0.9rem] leading-relaxed text-75 break-words"
+		></p>
+
+		<div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+			<a
+				id="language-suggest-link"
+				href="#"
+				class="inline-flex items-center text-[0.85rem] font-medium text-[var(--primary)] underline decoration-[color-mix(in_srgb,var(--primary)_40%,transparent)] underline-offset-4 hover:decoration-[var(--primary)] transition-colors duration-200 whitespace-nowrap"
+			></a>
+
+			<button
+				id="language-suggest-close-btn"
+				type="button"
+				aria-label="Dismiss"
+				class="shrink-0 -mr-1.5 inline-flex h-7 w-7 items-center justify-center rounded-md text-50 hover:text-90 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] text-base leading-none transition-colors duration-200 active:scale-95 cursor-pointer"
+			>
+				×
+			</button>
+		</div>
+	</div>
+</aside>
+
+<style>
+	.language-suggest-strip {
+		transition:
+			opacity 200ms cubic-bezier(0.3, 0, 0.8, 0.15),
+			max-height 240ms cubic-bezier(0.3, 0, 0.8, 0.15),
+			margin 240ms cubic-bezier(0.3, 0, 0.8, 0.15);
+	}
+
+	.language-suggest-strip.is-leaving {
+		opacity: 0;
+		max-height: 0;
+		margin-top: 0;
+		margin-bottom: -1rem;
+		pointer-events: none;
+	}
+</style>
+
+<script is:inline>
+	(() => {
+		const STORAGE_KEY = "lang-suggest-dismissed";
+
+		function detectPreferredLocale() {
+			const preferred =
+				(Array.isArray(navigator.languages) && navigator.languages[0]) ||
+				navigator.language ||
+				"";
+			const normalized = preferred.toLowerCase();
+			if (normalized.startsWith("zh")) return "zh";
+			if (normalized.startsWith("en")) return "en";
+			if (normalized.startsWith("ja")) return "ja";
+			return null;
+		}
+
+		function initLanguageSuggest() {
+			const el = document.getElementById("language-suggest-bar");
+			if (!el) return;
+
+			let isDismissed = false;
+			try {
+				isDismissed = localStorage.getItem(STORAGE_KEY) === "true";
+			} catch {
+				// Ignore storage access errors in restricted contexts
+			}
+
+			if (isDismissed) {
+				el.classList.add("hidden");
+				return;
+			}
+
+			const currentLocale = el.dataset.currentLocale;
+			const targetLocale = detectPreferredLocale();
+			if (!targetLocale || targetLocale === currentLocale) return;
+
+			let options = {};
+			try {
+				options = JSON.parse(el.dataset.langOptions || "{}");
+			} catch {
+				return;
+			}
+
+			const option = options[targetLocale];
+			if (!option || !option.available || !option.href) return;
+
+			const messageEl = document.getElementById("language-suggest-message");
+			const linkEl = document.getElementById("language-suggest-link");
+			const closeBtn = document.getElementById("language-suggest-close-btn");
+			if (!messageEl || !linkEl || !closeBtn) return;
+
+			messageEl.textContent = option.message;
+			linkEl.textContent = option.action;
+			linkEl.setAttribute("href", option.href);
+			closeBtn.setAttribute("aria-label", option.close);
+			el.classList.remove("hidden");
+
+			if (el.dataset.bound === "true") return;
+			el.dataset.bound = "true";
+
+			linkEl.addEventListener("click", () => {
+				try {
+					localStorage.setItem(STORAGE_KEY, "true");
+				} catch {
+					// Ignore storage access errors
+				}
+			});
+
+			closeBtn.addEventListener("click", () => {
+				el.style.maxHeight = `${el.offsetHeight}px`;
+				void el.offsetHeight;
+				el.classList.add("is-leaving");
+				try {
+					localStorage.setItem(STORAGE_KEY, "true");
+				} catch {
+					// Ignore storage access errors
+				}
+				window.setTimeout(() => {
+					el.classList.add("hidden");
+				}, 250);
+			});
+		}
+
+		initLanguageSuggest();
+		document.addEventListener("astro:page-load", initLanguageSuggest);
+	})();
+</script>

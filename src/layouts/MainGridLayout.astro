@@ -4,7 +4,6 @@ import BackToTop from "@components/control/BackToTop.astro";
 import Footer from "@components/Footer.astro";
 import Navbar from "@components/Navbar.astro";
 import NewsletterSubscribe from "@components/widget/NewsletterSubscribe.svelte";
-import Notification from "@components/widget/Notification.astro";
 import SideBar from "@components/widget/SideBar.astro";
 import I18nKey from "@i18n/i18nKey";
 import { getLocaleFromPath, i18n, type SiteLocale } from "@i18n/translation";
@@ -157,7 +156,6 @@ const mainPanelTop = siteConfig.banner.enable
         </div>
 
         <BackToTop></BackToTop>
-        <Notification></Notification>
         <NewsletterSubscribe client:idle locale={getLocaleFromPath(Astro.url.pathname)} />
     </div>
 </div>

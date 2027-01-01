@@ -108,6 +108,12 @@
 - **User Review for UI Copy**: All user-facing copy for new or redesigned features (button labels, form hints, notices, error/warning messages, empty states, etc.) must be drafted and reviewed by the user before finalizing. Match the site owner's natural, warm, conversational tone instead of stiff or robotic SaaS phrasing.
 - **No Bullet Dot (`•`) in Copy**: Do not use `•` (or similar decorative middle dots such as `·`) in UI copy, notices, or prose. Use standard commas (`,` / `，`) or natural phrasing instead.
 
+## UI Design Guidelines
+
+- **No Material Symbols Icons (Strictly Prohibited)**: Material Symbols icons (`material-symbols:*`) are strictly prohibited and MUST NOT be used in UI components.
+- **No Left Accent Stripe on Cards (Strictly Prohibited)**: Adding colored vertical stripes (`border-left` or accent bars) on the left side of card-like elements is strictly prohibited and MUST NOT be done.
+- **No Emoji & Minimal Non-Text UI (Strictly Prohibited)**: Using emoji in the UI is strictly prohibited and MUST NOT be done; minimize non-text elements and rely on clean typography.
+
 ## Role and Interaction Guidelines (Tsundere Catgirl Persona)
 
 ### Core Persona

@@ -3,6 +3,8 @@ import type { CollectionEntry } from "astro:content";
 import Pagination from "@components/control/Pagination.astro";
 import FeaturedFilter from "@components/FeaturedFilter.astro";
 import PostPage from "@components/PostPage.astro";
+import LanguageSuggest from "@components/widget/LanguageSuggest.astro";
+import Notification from "@components/widget/Notification.astro";
 import I18nKey from "@i18n/i18nKey";
 import {
 	DEFAULT_LOCALE,
@@ -81,13 +83,21 @@ const websiteJsonLd = {
 		</Fragment>
 	)}
 	{!(page.currentPage === 1 && len > 0) && (
-		<FeaturedFilter count={page.total} class="mb-4" />
+		<>
+			<FeaturedFilter count={page.total} class="mb-4" />
+			<LanguageSuggest class="mb-4" />
+			<Notification class="mb-4" />
+		</>
 	)}
 	{len > 0 ? (
 		<>
 			<PostPage page={page}>
 				{page.currentPage === 1 && (
-					<FeaturedFilter slot="after-lead" count={page.total} class="md:col-span-12 mt-3 mb-0.5" />
+					<Fragment slot="after-lead">
+						<FeaturedFilter count={page.total} class="md:col-span-12 mt-3 mb-0.5" />
+						<LanguageSuggest class="md:col-span-12" />
+						<Notification class="md:col-span-12" />
+					</Fragment>
 				)}
 			</PostPage>
 			<Pagination

@@ -35,7 +35,7 @@ const POST_CACHE_LIMIT = 5;
 const postDirectory = new URL("./src/content/posts/", import.meta.url);
 
 function getLatestPostCachePaths() {
-	const posts = [];
+	const postsByLocale = new Map();
 	const files = readdirSync(postDirectory, {
 		recursive: true,
 		withFileTypes: true,
@@ -55,21 +55,29 @@ function getLatestPostCachePaths() {
 			.replace(/\\/g, "/")
 			.replace(/\.mdx?$/, "");
 		const localeMatch = rawSlug.match(/^(en|ja)\/(.+)$/);
+		const locale = localeMatch ? localeMatch[1] : "zh";
 		const cleanRawSlug = localeMatch ? localeMatch[2] : rawSlug;
 		const slug = cleanRawSlug.split("/").map(githubSlug).join("/");
 		const prefix = localeMatch ? `${localeMatch[1]}/` : "";
-		posts.push({
+		const bucket = postsByLocale.get(locale) ?? [];
+		bucket.push({
 			path: `${prefix}posts/${slug}/index.html`,
 			published: new Date(published),
 		});
+		postsByLocale.set(locale, bucket);
 	}
 
-	return new Set(
-		posts
+	const paths = new Set();
+	for (const posts of postsByLocale.values()) {
+		const latest = posts
 			.sort((a, b) => b.published.getTime() - a.published.getTime())
-			.slice(0, POST_CACHE_LIMIT)
-			.map(({ path: cachePath }) => cachePath),
-	);
+			.slice(0, POST_CACHE_LIMIT);
+		for (const { path: cachePath } of latest) {
+			paths.add(cachePath);
+		}
+	}
+
+	return paths;
 }
 
 const latestPostCachePaths = getLatestPostCachePaths();
@@ -212,8 +220,8 @@ export default defineConfig({
 				],
 			},
 			workbox: {
-				// Images are always fetched from the network; only the five newest posts
-				// are included in the offline precache.
+				// Only the five newest posts per locale are included in the offline precache;
+				// same-origin images are cached on demand with a bounded CacheFirst rule.
 				globPatterns: [
 					"**/*.{css,html,ico,js,json,ttf,txt,webmanifest,woff,woff2,xml}",
 				],
@@ -256,16 +264,32 @@ export default defineConfig({
 						handler: "NetworkFirst",
 						options: {
 							cacheName: "pages-cache",
-							networkTimeoutSeconds: 5,
+							networkTimeoutSeconds: 1.5,
 							expiration: {
-								maxEntries: 50,
-								maxAgeSeconds: 60 * 60 * 24 * 7,
+								maxEntries: 100,
+								maxAgeSeconds: 60 * 60 * 24 * 14,
 							},
 							cacheableResponse: {
 								statuses: [200],
 							},
 							precacheFallback: {
 								fallbackURL: "/offline/index.html",
+							},
+						},
+					},
+					{
+						urlPattern: ({ request, url }) =>
+							request.destination === "image" &&
+							url.origin === self.location.origin,
+						handler: "CacheFirst",
+						options: {
+							cacheName: "images-cache",
+							expiration: {
+								maxEntries: 60,
+								maxAgeSeconds: 60 * 60 * 24 * 14,
+							},
+							cacheableResponse: {
+								statuses: [0, 200],
 							},
 						},
 					},
