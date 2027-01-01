@@ -83,21 +83,21 @@ const websiteJsonLd = {
 		</Fragment>
 	)}
 	{!(page.currentPage === 1 && len > 0) && (
-		<>
-			<FeaturedFilter count={page.total} class="mb-4" />
-			<LanguageSuggest class="mb-4" />
-			<Notification class="mb-4" />
-		</>
+		<div class="mb-4 flex flex-col">
+			<FeaturedFilter count={page.total} />
+			<LanguageSuggest />
+			<Notification />
+		</div>
 	)}
 	{len > 0 ? (
 		<>
 			<PostPage page={page}>
 				{page.currentPage === 1 && (
-					<Fragment slot="after-lead">
-						<FeaturedFilter count={page.total} class="md:col-span-12 mt-3 mb-0.5" />
-						<LanguageSuggest class="md:col-span-12" />
-						<Notification class="md:col-span-12" />
-					</Fragment>
+					<div slot="after-lead" class="md:col-span-12 mt-3 mb-0.5 flex flex-col">
+						<FeaturedFilter count={page.total} />
+						<LanguageSuggest />
+						<Notification />
+					</div>
 				)}
 			</PostPage>
 			<Pagination

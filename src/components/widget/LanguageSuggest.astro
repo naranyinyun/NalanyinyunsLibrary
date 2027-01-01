@@ -61,48 +61,70 @@ const options = Object.fromEntries(
 	data-current-locale={currentLocale}
 	data-lang-options={JSON.stringify(options)}
 	class:list={[
-		"language-suggest-strip hidden w-full rounded-[var(--radius-large)] overflow-hidden bg-[var(--card-bg)]",
+		"language-suggest-strip is-dismissed w-full",
 		className,
 	]}
 >
-	<div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 px-5 py-3.5 md:px-6 md:py-3.5">
-		<p
-			id="language-suggest-message"
-			class="m-0 min-w-0 flex-1 text-[0.9rem] leading-relaxed text-75 break-words"
-		></p>
+	<div class="language-suggest-clip">
+		<div class="w-full rounded-[var(--radius-large)] overflow-hidden bg-[var(--card-bg)]">
+			<div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 px-5 py-3.5 md:px-6 md:py-3.5">
+				<p
+					id="language-suggest-message"
+					class="m-0 min-w-0 flex-1 text-[0.9rem] leading-relaxed text-75 break-words"
+				></p>
 
-		<div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
-			<a
-				id="language-suggest-link"
-				href="#"
-				class="inline-flex items-center text-[0.85rem] font-medium text-[var(--primary)] underline decoration-[color-mix(in_srgb,var(--primary)_40%,transparent)] underline-offset-4 hover:decoration-[var(--primary)] transition-colors duration-200 whitespace-nowrap"
-			></a>
+				<div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+					<a
+						id="language-suggest-link"
+						href="#"
+						class="inline-flex items-center text-[0.85rem] font-medium text-[var(--primary)] underline decoration-[color-mix(in_srgb,var(--primary)_40%,transparent)] underline-offset-4 hover:decoration-[var(--primary)] transition-colors duration-200 whitespace-nowrap"
+					></a>
 
-			<button
-				id="language-suggest-close-btn"
-				type="button"
-				aria-label="Dismiss"
-				class="shrink-0 -mr-1.5 inline-flex h-7 w-7 items-center justify-center rounded-md text-50 hover:text-90 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] text-base leading-none transition-colors duration-200 active:scale-95 cursor-pointer"
-			>
-				×
-			</button>
+					<button
+						id="language-suggest-close-btn"
+						type="button"
+						aria-label="Dismiss"
+						class="shrink-0 -mr-1.5 inline-flex h-7 w-7 items-center justify-center rounded-md text-50 hover:text-90 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] text-base leading-none transition-colors duration-200 active:scale-95 cursor-pointer"
+					>
+						×
+					</button>
+				</div>
+			</div>
 		</div>
 	</div>
 </aside>
 
 <style>
 	.language-suggest-strip {
+		display: grid;
+		grid-template-rows: 1fr;
+		opacity: 1;
+		margin-top: 0.75rem;
 		transition:
-			opacity 200ms cubic-bezier(0.3, 0, 0.8, 0.15),
-			max-height 240ms cubic-bezier(0.3, 0, 0.8, 0.15),
-			margin 240ms cubic-bezier(0.3, 0, 0.8, 0.15);
+			grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 180ms cubic-bezier(0.4, 0, 0.2, 1),
+			margin-top 260ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	@media (min-width: 768px) {
+		.language-suggest-strip {
+			margin-top: 1rem;
+		}
+	}
+
+	.language-suggest-clip {
+		overflow: hidden;
+		min-height: 0;
+	}
+
+	.language-suggest-strip.is-dismissed {
+		display: none;
 	}
 
 	.language-suggest-strip.is-leaving {
+		grid-template-rows: 0fr;
 		opacity: 0;
-		max-height: 0;
 		margin-top: 0;
-		margin-bottom: -1rem;
 		pointer-events: none;
 	}
 </style>
@@ -135,7 +157,7 @@ const options = Object.fromEntries(
 			}
 
 			if (isDismissed) {
-				el.classList.add("hidden");
+				el.classList.add("is-dismissed");
 				return;
 			}
 
@@ -162,7 +184,7 @@ const options = Object.fromEntries(
 			linkEl.textContent = option.action;
 			linkEl.setAttribute("href", option.href);
 			closeBtn.setAttribute("aria-label", option.close);
-			el.classList.remove("hidden");
+			el.classList.remove("is-dismissed");
 
 			if (el.dataset.bound === "true") return;
 			el.dataset.bound = "true";
@@ -176,8 +198,6 @@ const options = Object.fromEntries(
 			});
 
 			closeBtn.addEventListener("click", () => {
-				el.style.maxHeight = `${el.offsetHeight}px`;
-				void el.offsetHeight;
 				el.classList.add("is-leaving");
 				try {
 					localStorage.setItem(STORAGE_KEY, "true");
@@ -185,8 +205,8 @@ const options = Object.fromEntries(
 					// Ignore storage access errors
 				}
 				window.setTimeout(() => {
-					el.classList.add("hidden");
-				}, 250);
+					el.classList.add("is-dismissed");
+				}, 270);
 			});
 		}
 
