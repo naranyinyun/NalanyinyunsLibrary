@@ -44,9 +44,8 @@ async function getRawSortedPosts(locale: SiteLocale = DEFAULT_LOCALE) {
 			};
 		})
 		.sort((a, b) => {
-			const dateA = new Date(a.data.published);
-			const dateB = new Date(b.data.published);
-			return dateA > dateB ? -1 : 1;
+			const diff = b.data.published.getTime() - a.data.published.getTime();
+			return diff !== 0 ? diff : a.slug.localeCompare(b.slug);
 		});
 	return sorted;
 }

@@ -71,6 +71,10 @@ export const GET: APIRoute = async ({ site }) => {
 			(loc) =>
 				`- [RSS (${LOCALE_META[loc].label})](${abs(url("/rss.xml", loc))})`,
 		),
+		...SUPPORTED_LOCALES.map(
+			(loc) =>
+				`- [Atom (${LOCALE_META[loc].label})](${abs(url("/atom.xml", loc))})`,
+		),
 		`- [Sitemap](${abs(url("/sitemap-index.xml"))})`,
 	];
 

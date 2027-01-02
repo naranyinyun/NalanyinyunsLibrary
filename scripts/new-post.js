@@ -4,56 +4,94 @@ import fs from "fs";
 import path from "path";
 
 function getDate() {
-	const today = new Date();
-	const year = today.getFullYear();
-	const month = String(today.getMonth() + 1).padStart(2, "0");
-	const day = String(today.getDate()).padStart(2, "0");
+	const parts = new Intl.DateTimeFormat("en-CA", {
+		timeZone: "Asia/Shanghai",
+		year: "numeric",
+		month: "2-digit",
+		day: "2-digit",
+		hour: "2-digit",
+		minute: "2-digit",
+		second: "2-digit",
+		hourCycle: "h23",
+	}).formatToParts(new Date());
+	const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
 
-	return `${year}-${month}-${day}`;
+	return `${map.year}-${map.month}-${map.day}T${map.hour}:${map.minute}:${map.second}+08:00`;
 }
 
-const args = process.argv.slice(2);
+function parseArgs(argv) {
+	let fileName = "";
+	let draft = false;
+	let lang = "";
+	let category = "";
 
-if (args.length === 0) {
+	for (let i = 0; i < argv.length; i++) {
+		const arg = argv[i];
+		if (arg === "--draft") {
+			draft = true;
+		} else if (arg === "--lang" && argv[i + 1]) {
+			lang = argv[++i];
+		} else if (arg.startsWith("--lang=")) {
+			lang = arg.slice("--lang=".length);
+		} else if (arg === "--category" && argv[i + 1]) {
+			category = argv[++i];
+		} else if (arg.startsWith("--category=")) {
+			category = arg.slice("--category=".length);
+		} else if (!fileName) {
+			fileName = arg;
+		}
+	}
+
+	return { fileName, draft, lang, category };
+}
+
+const { fileName: rawFileName, draft, lang, category } = parseArgs(
+	process.argv.slice(2),
+);
+
+if (!rawFileName) {
 	console.error(`Error: No filename argument provided
-Usage: bun run new-post -- <filename>`);
-	process.exit(1); // Terminate the script and return error code 1
+Usage: bun run new-post -- <filename> [--draft] [--lang en|ja] [--category <name>]`);
+	process.exit(1);
 }
 
-let fileName = args[0];
-
-// Add .md extension if not present
+let fileName = rawFileName;
 const fileExtensionRegex = /\.(md|mdx)$/i;
 if (!fileExtensionRegex.test(fileName)) {
 	fileName += ".md";
 }
 
-const targetDir = "./src/content/posts/";
+const normalizedLang = lang.trim();
+const baseDir = "./src/content/posts/";
+const targetDir =
+	normalizedLang === "en" || normalizedLang === "ja"
+		? path.join(baseDir, normalizedLang)
+		: baseDir;
 const fullPath = path.join(targetDir, fileName);
 
 if (fs.existsSync(fullPath)) {
-	console.error(`Error: File ${fullPath} already exists `);
+	console.error(`Error: File ${fullPath} already exists`);
 	process.exit(1);
 }
 
-// recursive mode creates multi-level directories
 const dirPath = path.dirname(fullPath);
 if (!fs.existsSync(dirPath)) {
 	fs.mkdirSync(dirPath, { recursive: true });
 }
 
+const title = rawFileName.replace(fileExtensionRegex, "");
 const content = `---
-title: ${args[0]}
+title: ${title}
 published: ${getDate()}
 description: ''
 image: ''
 tags: []
-category: ''
-draft: false 
-lang: ''
+category: '${category.replace(/'/g, "''")}'
+draft: ${draft}
+lang: '${normalizedLang}'
 ---
 `;
 
-fs.writeFileSync(path.join(targetDir, fileName), content);
+fs.writeFileSync(fullPath, content);
 
 console.log(`Post ${fullPath} created`);

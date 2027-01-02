@@ -257,6 +257,7 @@ export default defineConfig({
 							!url.pathname.startsWith("/api/") &&
 							!url.pathname.startsWith("/stats/") &&
 							url.pathname !== "/rss.xml" &&
+							url.pathname !== "/atom.xml" &&
 							!url.pathname.startsWith("/sitemap") &&
 							url.pathname !== "/robots.txt" &&
 							url.pathname !== "/llms.txt" &&

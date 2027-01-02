@@ -4,6 +4,7 @@ import { onMount } from "svelte";
 
 import I18nKey from "../i18n/i18nKey";
 import { DEFAULT_LOCALE, i18n, type SiteLocale } from "../i18n/translation";
+import { getSiteDateParts } from "../utils/date-utils";
 import { getPostUrlBySlug, url } from "../utils/url-utils";
 
 interface Post {
@@ -47,8 +48,7 @@ let matchedCount = $state(0);
 
 function formatDate(date: Date) {
 	const d = date instanceof Date ? date : new Date(date);
-	const month = (d.getMonth() + 1).toString().padStart(2, "0");
-	const day = d.getDate().toString().padStart(2, "0");
+	const { month, day } = getSiteDateParts(d);
 	return `${month}-${day}`;
 }
 
@@ -88,7 +88,7 @@ onMount(async () => {
 				post.data.published instanceof Date
 					? post.data.published
 					: new Date(post.data.published);
-			const year = d.getFullYear();
+			const { year } = getSiteDateParts(d);
 			if (!acc[year]) {
 				acc[year] = [];
 			}

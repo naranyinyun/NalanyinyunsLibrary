@@ -194,8 +194,16 @@ const bannerOffset =
 			<link
 				rel="alternate"
 				type="application/rss+xml"
-				title={`${siteConfig.title} (${LOCALE_META[loc].label})`}
+				title={`${siteConfig.title} RSS (${LOCALE_META[loc].label})`}
 				href={new URL(url("/rss.xml", loc), siteOrigin).href}
+			/>
+		))}
+		{activeLocales.map((loc) => (
+			<link
+				rel="alternate"
+				type="application/atom+xml"
+				title={`${siteConfig.title} Atom (${LOCALE_META[loc].label})`}
+				href={new URL(url("/atom.xml", loc), siteOrigin).href}
 			/>
 		))}
 
