@@ -75,7 +75,7 @@
 
 ### Key Files
 
-- `src/_data/friends.json`: Active source of truth for friend links (used by `LinkExchangeView.astro`, `submit.ts`, `src/lib/friends.ts`, and `scripts/check-friends.ts`). Note that a separate root `friends.json` also exists and is listed in `scripts/vercel-ignore.sh` (`src/` changes already trigger builds).
+- `src/_data/friends.json`: Active source of truth for friend links (used by `LinkExchangeView.astro`, `submit.ts`, `src/lib/friends.ts`, and `scripts/check-friends.ts`).
 - `src/components/widget/FriendApplyForm.svelte`: Collapsible self-service application form (mounted inside the static `src/components/views/LinkExchangeView.astro` with `client:idle`). Supports `zh` / `en` / `ja`, Monet CSS token styling (`var(--primary)`, `color-mix()`), warning confirmation state, and direct PR link display.
 - `src/pages/api/friends/submit.ts`: `POST /api/friends/submit/` (`prerender = false`, keep trailing slash). Runs `checkBotId()`, honeypot (`website`), field/URL validation, local duplicate check, server-side backlink verification, and GitHub PR creation.
 - `src/lib/friends.ts`: Shared SSRF-safe fetcher and verification engine (`SITE_HOSTS`, `normalizeSiteUrlKey`, `normalizeUrl`, `assertSafePublicUrl`, `checkFriendIcon`, `checkFriendSite`) using `node-html-parser`, plus GitHub REST API PR automation (`getGitHubConfig`, `createFriendPullRequest`).

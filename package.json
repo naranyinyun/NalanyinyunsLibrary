@@ -73,14 +73,12 @@
 	"devDependencies": {
 		"@astrojs/ts-plugin": "^1.11.1",
 		"@biomejs/biome": "2.6.12",
-		"@rollup/plugin-yaml": "^4.1.2",
 		"@types/hast": "^3.0.5",
 		"@types/markdown-it": "^14.2.0",
 		"@types/mdast": "^4.0.4",
 		"@types/sanitize-html": "^2.16.2",
 		"@vite-pwa/astro": "1.2.0",
-		"postcss-import": "^16.2.0",
-		"postcss-nesting": "^13.0.2"
+		"postcss-import": "^16.2.0"
 	},
 	"overrides": {
 		"caniuse-lite": "^1.0.30001827",

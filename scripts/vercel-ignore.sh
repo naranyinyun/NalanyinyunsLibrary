@@ -21,8 +21,7 @@ if git diff --quiet "$PREV" "$CURR" -- \
 	postcss.config.mjs \
 	svelte.config.js \
 	tailwind.config.cjs \
-	tsconfig.json \
-	friends.json
+	tsconfig.json
 then
 	echo "No build-relevant changes detected; skipping Vercel build."
 	exit 0
