@@ -642,6 +642,21 @@ function slugifyHost(url: string): string {
 	}
 }
 
+function sanitizeSingleLine(value: string): string {
+	return value.replace(/[\r\n\u2028\u2029]+/g, " ").trim();
+}
+
+function sanitizeMarkdownInline(value: string): string {
+	return sanitizeSingleLine(value)
+		.replaceAll("\\", "\\\\")
+		.replaceAll("|", "\\|")
+		.replaceAll("`", "\\`")
+		.replaceAll("<", "&lt;")
+		.replaceAll(">", "&gt;")
+		.replaceAll("[", "\\[")
+		.replaceAll("]", "\\]");
+}
+
 function formatPrBody(
 	app: FriendApplicationInput,
 	report: FriendCheckReport,
@@ -652,15 +667,17 @@ function formatPrBody(
 		"",
 		"| 字段 | 内容 |",
 		"| --- | --- |",
-		`| 网站名称 | ${app.siteTitle.replaceAll("|", "\\|")} |`,
-		`| 网站简介 | ${app.siteDesc.replaceAll("|", "\\|")} |`,
-		`| 网站链接 | ${app.siteUrl} |`,
-		`| 头像链接 | ${app.siteIcon} |`,
-		`| 反链页面 | ${app.backlinkPageUrl} |`,
+		`| 网站名称 | ${sanitizeMarkdownInline(app.siteTitle)} |`,
+		`| 网站简介 | ${sanitizeMarkdownInline(app.siteDesc)} |`,
+		`| 网站链接 | ${sanitizeMarkdownInline(app.siteUrl)} |`,
+		`| 头像链接 | ${sanitizeMarkdownInline(app.siteIcon)} |`,
+		`| 反链页面 | ${sanitizeMarkdownInline(app.backlinkPageUrl)} |`,
 	];
 
 	if (app.contactEmail) {
-		lines.push(`| 联系邮箱（仅 PR 可见，不入库） | ${app.contactEmail} |`);
+		lines.push(
+			`| 联系邮箱（仅 PR 可见，不入库） | ${sanitizeMarkdownInline(app.contactEmail)} |`,
+		);
 	}
 
 	lines.push(
@@ -673,15 +690,18 @@ function formatPrBody(
 		`- nofollow 检查: **${statusIcon(!report.hasNofollow)}**`,
 		`- 人机验证/WAF: **${report.botChallengeDetected ? "WARN (疑似检出)" : "PASS"}**`,
 		`- 隐藏样式检查: **${statusIcon(!report.hasHiddenStyle)}**`,
-		`- 头像检查: **${statusIcon(report.iconOk)}** (${report.iconStatus ?? "N/A"}, \`${report.iconContentType ?? "unknown"}\`)`,
+		`- 头像检查: **${statusIcon(report.iconOk)}** (${report.iconStatus ?? "N/A"}, \`${sanitizeMarkdownInline(report.iconContentType ?? "unknown")}\`)`,
 	);
 
 	if (report.matchedLinks.length > 0) {
 		lines.push("", "### 匹配到的链接");
 		for (const link of report.matchedLinks.slice(0, 5)) {
-			const relText = link.rel.length > 0 ? link.rel.join(", ") : "无";
+			const relText =
+				link.rel.length > 0
+					? sanitizeMarkdownInline(link.rel.join(", "))
+					: "无";
 			lines.push(
-				`- \`${link.href}\` (rel: \`${relText}\`${link.hidden ? ", 疑似隐藏" : ""})`,
+				`- \`${sanitizeMarkdownInline(link.href)}\` (rel: \`${relText}\`${link.hidden ? ", 疑似隐藏" : ""})`,
 			);
 		}
 	}
@@ -689,7 +709,7 @@ function formatPrBody(
 	if (report.warnings.length > 0) {
 		lines.push("", "### 需要注意的问题");
 		for (const warning of report.warnings) {
-			lines.push(`- ${warning}`);
+			lines.push(`- ${sanitizeMarkdownInline(warning)}`);
 		}
 	}
 
@@ -810,7 +830,7 @@ export async function createFriendPullRequest(
 		{
 			method: "PUT",
 			body: JSON.stringify({
-				message: `feat(friends): add ${app.siteTitle}`,
+				message: `feat(friends): add ${sanitizeSingleLine(app.siteTitle)}`,
 				content: Buffer.from(nextContent, "utf8").toString("base64"),
 				sha: fileRes.data.sha,
 				branch: branchName,
@@ -831,7 +851,7 @@ export async function createFriendPullRequest(
 		{
 			method: "POST",
 			body: JSON.stringify({
-				title: `${titlePrefix} ${app.siteTitle}`,
+				title: `${titlePrefix} ${sanitizeSingleLine(app.siteTitle)}`,
 				head: branchName,
 				base: baseBranch,
 				body: formatPrBody(app, report),

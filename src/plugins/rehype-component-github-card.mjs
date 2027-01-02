@@ -15,7 +15,12 @@ export function GithubCardComponent(properties, children) {
 			'Invalid directive. ("github" directive must be leaf type "::github{repo="owner/repo"}")',
 		]);
 
-	if (!properties.repo?.includes("/"))
+	const GITHUB_REPO_PATTERN = /^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/;
+
+	if (
+		typeof properties.repo !== "string" ||
+		!GITHUB_REPO_PATTERN.test(properties.repo)
+	)
 		return h(
 			"div",
 			{ class: "hidden" },
@@ -64,8 +69,11 @@ export function GithubCardComponent(properties, children) {
         document.getElementById('${cardUuid}-forks').innerText = Intl.NumberFormat('en-us', { notation: "compact", maximumFractionDigits: 1 }).format(data.forks).replaceAll("\u202f", '');
         document.getElementById('${cardUuid}-stars').innerText = Intl.NumberFormat('en-us', { notation: "compact", maximumFractionDigits: 1 }).format(data.stargazers_count).replaceAll("\u202f", '');
         const avatarEl = document.getElementById('${cardUuid}-avatar');
-        avatarEl.style.backgroundImage = 'url(' + data.owner.avatar_url + ')';
-        avatarEl.style.backgroundColor = 'transparent';
+        const avatarUrl = data.owner?.avatar_url;
+        if (typeof avatarUrl === 'string' && avatarUrl.startsWith('https://')) {
+          avatarEl.style.backgroundImage = 'url(' + JSON.stringify(avatarUrl) + ')';
+          avatarEl.style.backgroundColor = 'transparent';
+        }
         document.getElementById('${cardUuid}-license').innerText = data.license?.spdx_id || "no-license";
         document.getElementById('${cardUuid}-card').classList.remove("fetch-waiting");
         console.log("[GITHUB-CARD] Loaded card for ${repo} | ${cardUuid}.")

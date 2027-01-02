@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { DEFAULT_LOCALE } from "@i18n/translation";
 import { getSortedPosts } from "@utils/content-utils";
+import { formatDateToYYYYMMDD } from "@utils/date-utils";
 import { getPostUrlBySlug } from "@utils/url-utils";
 import type { APIRoute } from "astro";
 import {
@@ -84,25 +85,33 @@ export const POST: APIRoute = async ({ request, site }) => {
 
 	try {
 		const existing = await listBroadcasts();
-		if (existing.ok) {
-			const alreadySent = existing.data.data.some(
-				(item) => item.name === broadcastName || item.subject === subject,
+		if (!existing.ok) {
+			console.error(
+				`[newsletter] Failed to list broadcasts (${latest.slug}):`,
+				existing.error,
 			);
-			if (alreadySent) {
-				console.log(`[newsletter] Skipped: already_sent (${latest.slug})`);
-				return jsonResponse({
-					ok: true,
-					skipped: true,
-					reason: "already_sent",
-					slug: latest.slug,
-				});
-			}
+			return jsonResponse(
+				{ ok: false, error: "Failed to verify broadcast deduplication state" },
+				502,
+			);
+		}
+		const alreadySent = existing.data.data.some(
+			(item) => item.name === broadcastName || item.subject === subject,
+		);
+		if (alreadySent) {
+			console.log(`[newsletter] Skipped: already_sent (${latest.slug})`);
+			return jsonResponse({
+				ok: true,
+				skipped: true,
+				reason: "already_sent",
+				slug: latest.slug,
+			});
 		}
 
 		const baseSite = site?.toString() ?? "https://nalanyinyun.work/";
 		const postPath = getPostUrlBySlug(latest.slug, DEFAULT_LOCALE);
 		const postUrl = new URL(postPath, baseSite).toString();
-		const published = latest.data.published.toISOString().slice(0, 10);
+		const published = formatDateToYYYYMMDD(latest.data.published);
 
 		const html = renderPostBroadcastHtml({
 			title: latest.data.title,

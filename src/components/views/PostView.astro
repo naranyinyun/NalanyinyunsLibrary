@@ -133,8 +133,8 @@ const breadcrumbJsonLd = {
 		tags: entry.data.tags,
 	}}
 >
-    <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
-    <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)}></script>
+    <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}></script>
+    <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd).replaceAll("<", "\\u003c")}></script>
     {isSerif && (
         <Fragment slot="head">
             <link rel="stylesheet" href={serifNewsreaderUrl} />
